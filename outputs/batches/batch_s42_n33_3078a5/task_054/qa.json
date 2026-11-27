@@ -1,0 +1,18 @@
+{
+  "task_id": "task_054",
+  "family": "blueprint_cad",
+  "difficulty": "easy",
+  "question_type": "room_area_lookup",
+  "question": "What is the floor area (in square meters, m²) of 'Lobby'?",
+  "answer": "48",
+  "answer_type": "number",
+  "unit": "m^2",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Read dimensions of Lobby: 8m × 6m.",
+    "Area = 8 * 6 = 48 m²."
+  ],
+  "referenced_entities": [
+    "Lobby"
+  ]
+}

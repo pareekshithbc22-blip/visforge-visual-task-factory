@@ -1,0 +1,21 @@
+{
+  "task_id": "task_035",
+  "family": "topology_graph",
+  "difficulty": "hard",
+  "question_type": "failure_disconnect_count",
+  "question": "If node RATE-LIM fails completely and cannot forward any traffic, how many other nodes in the topology become completely unreachable from INGRESS (excluding RATE-LIM itself)?",
+  "answer": "0",
+  "answer_type": "number",
+  "unit": "",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Remove node RATE-LIM and all its incident edges from the graph.",
+    "Run reachability from INGRESS; reachable nodes = ['CACHE-R', 'CDN-POP', 'CORE-DB', 'EDGE-LB', 'EGRESS', 'EVENT-BUS', 'INGRESS', 'ML-INF', 'ROUTER-A', 'WAF-1'].",
+    "Remaining nodes disconnected from INGRESS (excluding RATE-LIM): [].",
+    "Disconnected count = 0."
+  ],
+  "referenced_entities": [
+    "INGRESS",
+    "RATE-LIM"
+  ]
+}

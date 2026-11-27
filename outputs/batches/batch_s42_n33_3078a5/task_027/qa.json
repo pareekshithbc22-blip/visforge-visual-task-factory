@@ -1,0 +1,20 @@
+{
+  "task_id": "task_027",
+  "family": "blueprint_cad",
+  "difficulty": "medium",
+  "question_type": "sensor_area_sum",
+  "question": "What is the combined floor area (in m²) of all rooms equipped with a 'Access' sensor?",
+  "answer": "120",
+  "answer_type": "number",
+  "unit": "m^2",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Rooms with 'Access' sensor: Control Lab (90 m²), Workshop (30 m²).",
+    "Combined area = 120 m²."
+  ],
+  "referenced_entities": [
+    "Control Lab",
+    "Workshop",
+    "Access"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "task_id": "task_051",
+  "family": "financial_chart",
+  "difficulty": "easy",
+  "question_type": "exact_lookup",
+  "question": "In the top Gross Throughput chart (VF-844), what is the exact Cloud Compute value (in k-ops) for period Q2-25?",
+  "answer": "62",
+  "answer_type": "number",
+  "unit": "k-ops",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Locate the top panel showing Gross Throughput (k-ops) for VF-844.",
+    "Find period 'Q2-25' on the horizontal axis and the 'Cloud Compute' bar series.",
+    "Read the bar value label for Cloud Compute in Q2-25: 62 k-ops."
+  ],
+  "referenced_entities": [
+    "VF-844",
+    "Cloud Compute",
+    "Q2-25"
+  ]
+}

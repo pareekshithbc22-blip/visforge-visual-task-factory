@@ -1,0 +1,153 @@
+{
+  "task_id": "task_079",
+  "family": "visual_3d",
+  "difficulty": "easy",
+  "seed": 1755266690,
+  "layout_attempt": 0,
+  "title": "3D-265 — 3D Isometric Compute Load (TFLOPS)",
+  "image_width": 1830,
+  "image_height": 1230,
+  "entities": [
+    "3D-265",
+    "Q1",
+    "Q2",
+    "Q3",
+    "NA-East",
+    "EU-West",
+    "AP-South"
+  ],
+  "data": {
+    "mode": "bar3d",
+    "code": "3D-265",
+    "metric_name": "Compute Load",
+    "unit": "TFLOPS",
+    "x_labels": [
+      "Q1",
+      "Q2",
+      "Q3"
+    ],
+    "y_labels": [
+      "NA-East",
+      "EU-West",
+      "AP-South"
+    ],
+    "values": {
+      "NA-East": [
+        24,
+        92,
+        86
+      ],
+      "EU-West": [
+        84,
+        25,
+        76
+      ],
+      "AP-South": [
+        54,
+        80,
+        75
+      ]
+    }
+  },
+  "bounding_boxes": [
+    {
+      "label": "title",
+      "x0": 525.75,
+      "y0": 55.35,
+      "x1": 1304.25,
+      "y1": 84.52,
+      "kind": "title",
+      "check_overlap": true
+    },
+    {
+      "label": "legend",
+      "x0": 668.88,
+      "y0": 114.13,
+      "x1": 1161.12,
+      "y1": 148.63,
+      "kind": "legend",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q1_NA-East",
+      "x0": 566.6,
+      "y0": 774.18,
+      "x1": 592.6,
+      "y1": 792.09,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q2_NA-East",
+      "x0": 754.49,
+      "y0": 606.76,
+      "x1": 780.49,
+      "y1": 624.67,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q3_NA-East",
+      "x0": 961.81,
+      "y0": 711.45,
+      "x1": 987.81,
+      "y1": 729.36,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q1_EU-West",
+      "x0": 721.34,
+      "y0": 463.99,
+      "x1": 747.34,
+      "y1": 481.91,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q2_EU-West",
+      "x0": 915.63,
+      "y0": 748.5,
+      "x1": 941.63,
+      "y1": 766.42,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q3_EU-West",
+      "x0": 1119.13,
+      "y0": 644.16,
+      "x1": 1145.13,
+      "y1": 662.08,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q1_AP-South",
+      "x0": 874.85,
+      "y0": 479.62,
+      "x1": 900.85,
+      "y1": 497.54,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q2_AP-South",
+      "x0": 1066.19,
+      "y0": 458.38,
+      "x1": 1092.19,
+      "y1": 476.3,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q3_AP-South",
+      "x0": 1266.63,
+      "y0": 549.14,
+      "x1": 1292.63,
+      "y1": 567.05,
+      "kind": "text",
+      "check_overlap": true
+    }
+  ]
+}

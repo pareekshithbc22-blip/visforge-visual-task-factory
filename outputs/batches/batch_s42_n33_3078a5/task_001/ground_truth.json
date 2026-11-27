@@ -1,0 +1,1009 @@
+{
+  "task_id": "task_001",
+  "family": "spatial_grid",
+  "difficulty": "medium",
+  "seed": 420307,
+  "layout_attempt": 0,
+  "title": "Warehouse Spatial Inventory Grid — TASK_001",
+  "image_width": 1520,
+  "image_height": 1000,
+  "entities": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "Crate",
+    "Sensor",
+    "Pallet",
+    "Drum",
+    "Red",
+    "Blue",
+    "Green",
+    "Amber",
+    "P1",
+    "P2",
+    "P3",
+    "R1-C1",
+    "R1-C2",
+    "R1-C5",
+    "R1-C6",
+    "R2-C1",
+    "R2-C2",
+    "R2-C3",
+    "R2-C4",
+    "R2-C5",
+    "R2-C6",
+    "R3-C1",
+    "R3-C2",
+    "R3-C3",
+    "R3-C4",
+    "R3-C5",
+    "R4-C1",
+    "R4-C2",
+    "R4-C3",
+    "R4-C4",
+    "R4-C5",
+    "R5-C1",
+    "R5-C2",
+    "R5-C3",
+    "R5-C4",
+    "R5-C6"
+  ],
+  "data": {
+    "rows": 5,
+    "cols": 6,
+    "row_labels": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "col_labels": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "cells": [
+      {
+        "row": 0,
+        "col": 0,
+        "coord": "R1-C1",
+        "shape": "Pallet",
+        "color": "Red",
+        "priority": "P2",
+        "quantity": 15
+      },
+      {
+        "row": 0,
+        "col": 1,
+        "coord": "R1-C2",
+        "shape": "Crate",
+        "color": "Blue",
+        "priority": "P2",
+        "quantity": 2
+      },
+      {
+        "row": 0,
+        "col": 4,
+        "coord": "R1-C5",
+        "shape": "Crate",
+        "color": "Blue",
+        "priority": "P2",
+        "quantity": 3
+      },
+      {
+        "row": 0,
+        "col": 5,
+        "coord": "R1-C6",
+        "shape": "Pallet",
+        "color": "Green",
+        "priority": "P3",
+        "quantity": 17
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "coord": "R2-C1",
+        "shape": "Pallet",
+        "color": "Red",
+        "priority": "P1",
+        "quantity": 9
+      },
+      {
+        "row": 1,
+        "col": 1,
+        "coord": "R2-C2",
+        "shape": "Drum",
+        "color": "Red",
+        "priority": "P2",
+        "quantity": 3
+      },
+      {
+        "row": 1,
+        "col": 2,
+        "coord": "R2-C3",
+        "shape": "Drum",
+        "color": "Red",
+        "priority": "P1",
+        "quantity": 3
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "coord": "R2-C4",
+        "shape": "Drum",
+        "color": "Amber",
+        "priority": "P2",
+        "quantity": 7
+      },
+      {
+        "row": 1,
+        "col": 4,
+        "coord": "R2-C5",
+        "shape": "Pallet",
+        "color": "Red",
+        "priority": "P2",
+        "quantity": 21
+      },
+      {
+        "row": 1,
+        "col": 5,
+        "coord": "R2-C6",
+        "shape": "Sensor",
+        "color": "Green",
+        "priority": "P2",
+        "quantity": 4
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "coord": "R3-C1",
+        "shape": "Pallet",
+        "color": "Red",
+        "priority": "P2",
+        "quantity": 15
+      },
+      {
+        "row": 2,
+        "col": 1,
+        "coord": "R3-C2",
+        "shape": "Crate",
+        "color": "Blue",
+        "priority": "P1",
+        "quantity": 10
+      },
+      {
+        "row": 2,
+        "col": 2,
+        "coord": "R3-C3",
+        "shape": "Drum",
+        "color": "Red",
+        "priority": "P1",
+        "quantity": 17
+      },
+      {
+        "row": 2,
+        "col": 3,
+        "coord": "R3-C4",
+        "shape": "Pallet",
+        "color": "Red",
+        "priority": "P3",
+        "quantity": 13
+      },
+      {
+        "row": 2,
+        "col": 4,
+        "coord": "R3-C5",
+        "shape": "Drum",
+        "color": "Red",
+        "priority": "P1",
+        "quantity": 8
+      },
+      {
+        "row": 3,
+        "col": 0,
+        "coord": "R4-C1",
+        "shape": "Drum",
+        "color": "Green",
+        "priority": "P2",
+        "quantity": 5
+      },
+      {
+        "row": 3,
+        "col": 1,
+        "coord": "R4-C2",
+        "shape": "Drum",
+        "color": "Green",
+        "priority": "P2",
+        "quantity": 21
+      },
+      {
+        "row": 3,
+        "col": 2,
+        "coord": "R4-C3",
+        "shape": "Crate",
+        "color": "Blue",
+        "priority": "P3",
+        "quantity": 12
+      },
+      {
+        "row": 3,
+        "col": 3,
+        "coord": "R4-C4",
+        "shape": "Crate",
+        "color": "Red",
+        "priority": "P3",
+        "quantity": 23
+      },
+      {
+        "row": 3,
+        "col": 4,
+        "coord": "R4-C5",
+        "shape": "Pallet",
+        "color": "Green",
+        "priority": "P2",
+        "quantity": 11
+      },
+      {
+        "row": 4,
+        "col": 0,
+        "coord": "R5-C1",
+        "shape": "Sensor",
+        "color": "Green",
+        "priority": "P3",
+        "quantity": 14
+      },
+      {
+        "row": 4,
+        "col": 1,
+        "coord": "R5-C2",
+        "shape": "Crate",
+        "color": "Blue",
+        "priority": "P3",
+        "quantity": 2
+      },
+      {
+        "row": 4,
+        "col": 2,
+        "coord": "R5-C3",
+        "shape": "Pallet",
+        "color": "Amber",
+        "priority": "P3",
+        "quantity": 7
+      },
+      {
+        "row": 4,
+        "col": 3,
+        "coord": "R5-C4",
+        "shape": "Crate",
+        "color": "Amber",
+        "priority": "P3",
+        "quantity": 13
+      },
+      {
+        "row": 4,
+        "col": 5,
+        "coord": "R5-C6",
+        "shape": "Drum",
+        "color": "Blue",
+        "priority": "P1",
+        "quantity": 2
+      }
+    ]
+  },
+  "bounding_boxes": [
+    {
+      "label": "title",
+      "x0": 40.0,
+      "y0": 24.0,
+      "x1": 731.0,
+      "y1": 50.0,
+      "kind": "title",
+      "check_overlap": true
+    },
+    {
+      "label": "subtitle",
+      "x0": 40.0,
+      "y0": 58.0,
+      "x1": 527.0,
+      "y1": 73.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "col_C1",
+      "x0": 170.0,
+      "y0": 99.0,
+      "x1": 196.0,
+      "y1": 112.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "col_C2",
+      "x0": 344.0,
+      "y0": 99.0,
+      "x1": 370.0,
+      "y1": 112.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "col_C3",
+      "x0": 518.0,
+      "y0": 99.0,
+      "x1": 544.0,
+      "y1": 112.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "col_C4",
+      "x0": 692.0,
+      "y0": 99.0,
+      "x1": 718.0,
+      "y1": 112.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "col_C5",
+      "x0": 866.0,
+      "y0": 99.0,
+      "x1": 892.0,
+      "y1": 112.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "col_C6",
+      "x0": 1040.0,
+      "y0": 99.0,
+      "x1": 1066.0,
+      "y1": 112.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "row_R1",
+      "x0": 52.0,
+      "y0": 205.0,
+      "x1": 79.0,
+      "y1": 218.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "row_R2",
+      "x0": 52.0,
+      "y0": 369.0,
+      "x1": 79.0,
+      "y1": 382.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "row_R3",
+      "x0": 52.0,
+      "y0": 533.0,
+      "x1": 79.0,
+      "y1": 546.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "row_R4",
+      "x0": 52.0,
+      "y0": 697.0,
+      "x1": 79.0,
+      "y1": 710.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "row_R5",
+      "x0": 52.0,
+      "y0": 861.0,
+      "x1": 79.0,
+      "y1": 874.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R1-C1",
+      "x0": 111.0,
+      "y0": 146.0,
+      "x1": 130.0,
+      "y1": 155.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R1-C1",
+      "x0": 233.0,
+      "y0": 267.0,
+      "x1": 253.0,
+      "y1": 278.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R1-C2",
+      "x0": 285.0,
+      "y0": 146.0,
+      "x1": 304.0,
+      "y1": 155.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R1-C2",
+      "x0": 412.0,
+      "y0": 267.0,
+      "x1": 422.0,
+      "y1": 278.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R1-C5",
+      "x0": 807.0,
+      "y0": 146.0,
+      "x1": 826.0,
+      "y1": 155.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R1-C5",
+      "x0": 934.0,
+      "y0": 267.0,
+      "x1": 944.0,
+      "y1": 278.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R1-C6",
+      "x0": 981.0,
+      "y0": 146.0,
+      "x1": 1000.0,
+      "y1": 155.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R1-C6",
+      "x0": 1103.0,
+      "y0": 267.0,
+      "x1": 1123.0,
+      "y1": 278.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R2-C1",
+      "x0": 111.0,
+      "y0": 310.0,
+      "x1": 130.0,
+      "y1": 319.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R2-C1",
+      "x0": 238.0,
+      "y0": 431.0,
+      "x1": 248.0,
+      "y1": 442.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R2-C2",
+      "x0": 285.0,
+      "y0": 310.0,
+      "x1": 304.0,
+      "y1": 319.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R2-C2",
+      "x0": 412.0,
+      "y0": 431.0,
+      "x1": 422.0,
+      "y1": 442.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R2-C3",
+      "x0": 459.0,
+      "y0": 310.0,
+      "x1": 478.0,
+      "y1": 319.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R2-C3",
+      "x0": 586.0,
+      "y0": 431.0,
+      "x1": 596.0,
+      "y1": 442.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R2-C4",
+      "x0": 633.0,
+      "y0": 310.0,
+      "x1": 652.0,
+      "y1": 319.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R2-C4",
+      "x0": 760.0,
+      "y0": 431.0,
+      "x1": 770.0,
+      "y1": 442.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R2-C5",
+      "x0": 807.0,
+      "y0": 310.0,
+      "x1": 826.0,
+      "y1": 319.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R2-C5",
+      "x0": 929.0,
+      "y0": 431.0,
+      "x1": 949.0,
+      "y1": 442.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R2-C6",
+      "x0": 981.0,
+      "y0": 310.0,
+      "x1": 1000.0,
+      "y1": 319.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R2-C6",
+      "x0": 1108.0,
+      "y0": 431.0,
+      "x1": 1118.0,
+      "y1": 442.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R3-C1",
+      "x0": 111.0,
+      "y0": 474.0,
+      "x1": 130.0,
+      "y1": 483.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R3-C1",
+      "x0": 233.0,
+      "y0": 595.0,
+      "x1": 253.0,
+      "y1": 606.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R3-C2",
+      "x0": 285.0,
+      "y0": 474.0,
+      "x1": 304.0,
+      "y1": 483.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R3-C2",
+      "x0": 407.0,
+      "y0": 595.0,
+      "x1": 427.0,
+      "y1": 606.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R3-C3",
+      "x0": 459.0,
+      "y0": 474.0,
+      "x1": 478.0,
+      "y1": 483.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R3-C3",
+      "x0": 581.0,
+      "y0": 595.0,
+      "x1": 601.0,
+      "y1": 606.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R3-C4",
+      "x0": 633.0,
+      "y0": 474.0,
+      "x1": 652.0,
+      "y1": 483.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R3-C4",
+      "x0": 755.0,
+      "y0": 595.0,
+      "x1": 775.0,
+      "y1": 606.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R3-C5",
+      "x0": 807.0,
+      "y0": 474.0,
+      "x1": 826.0,
+      "y1": 483.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R3-C5",
+      "x0": 934.0,
+      "y0": 595.0,
+      "x1": 944.0,
+      "y1": 606.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R4-C1",
+      "x0": 111.0,
+      "y0": 638.0,
+      "x1": 130.0,
+      "y1": 647.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R4-C1",
+      "x0": 238.0,
+      "y0": 759.0,
+      "x1": 248.0,
+      "y1": 770.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R4-C2",
+      "x0": 285.0,
+      "y0": 638.0,
+      "x1": 304.0,
+      "y1": 647.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R4-C2",
+      "x0": 407.0,
+      "y0": 759.0,
+      "x1": 427.0,
+      "y1": 770.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R4-C3",
+      "x0": 459.0,
+      "y0": 638.0,
+      "x1": 478.0,
+      "y1": 647.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R4-C3",
+      "x0": 581.0,
+      "y0": 759.0,
+      "x1": 601.0,
+      "y1": 770.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R4-C4",
+      "x0": 633.0,
+      "y0": 638.0,
+      "x1": 652.0,
+      "y1": 647.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R4-C4",
+      "x0": 755.0,
+      "y0": 759.0,
+      "x1": 775.0,
+      "y1": 770.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R4-C5",
+      "x0": 807.0,
+      "y0": 638.0,
+      "x1": 826.0,
+      "y1": 647.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R4-C5",
+      "x0": 929.0,
+      "y0": 759.0,
+      "x1": 949.0,
+      "y1": 770.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R5-C1",
+      "x0": 111.0,
+      "y0": 802.0,
+      "x1": 130.0,
+      "y1": 811.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R5-C1",
+      "x0": 233.0,
+      "y0": 923.0,
+      "x1": 253.0,
+      "y1": 934.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R5-C2",
+      "x0": 285.0,
+      "y0": 802.0,
+      "x1": 304.0,
+      "y1": 811.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R5-C2",
+      "x0": 412.0,
+      "y0": 923.0,
+      "x1": 422.0,
+      "y1": 934.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R5-C3",
+      "x0": 459.0,
+      "y0": 802.0,
+      "x1": 478.0,
+      "y1": 811.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R5-C3",
+      "x0": 586.0,
+      "y0": 923.0,
+      "x1": 596.0,
+      "y1": 934.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R5-C4",
+      "x0": 633.0,
+      "y0": 802.0,
+      "x1": 652.0,
+      "y1": 811.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R5-C4",
+      "x0": 755.0,
+      "y0": 923.0,
+      "x1": 775.0,
+      "y1": 934.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "pri_R5-C6",
+      "x0": 981.0,
+      "y0": 802.0,
+      "x1": 1000.0,
+      "y1": 811.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "qty_R5-C6",
+      "x0": 1108.0,
+      "y0": 923.0,
+      "x1": 1118.0,
+      "y1": 934.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "leg_hdr",
+      "x0": 1192.0,
+      "y0": 154.0,
+      "x1": 1386.0,
+      "y1": 166.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "leg_shapes",
+      "x0": 1192.0,
+      "y0": 198.0,
+      "x1": 1253.0,
+      "y1": 212.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "leg_Crate",
+      "x0": 1244.0,
+      "y0": 234.0,
+      "x1": 1284.0,
+      "y1": 245.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "leg_Sensor",
+      "x0": 1244.0,
+      "y0": 272.0,
+      "x1": 1297.0,
+      "y1": 283.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "leg_Pallet",
+      "x0": 1244.0,
+      "y0": 310.0,
+      "x1": 1285.0,
+      "y1": 321.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "leg_Drum",
+      "x0": 1244.0,
+      "y0": 348.0,
+      "x1": 1287.0,
+      "y1": 359.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "leg_colors",
+      "x0": 1192.0,
+      "y0": 396.0,
+      "x1": 1243.0,
+      "y1": 407.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "leg_Red",
+      "x0": 1244.0,
+      "y0": 432.0,
+      "x1": 1273.0,
+      "y1": 443.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "leg_Blue",
+      "x0": 1244.0,
+      "y0": 466.0,
+      "x1": 1277.0,
+      "y1": 477.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "leg_Green",
+      "x0": 1244.0,
+      "y0": 500.0,
+      "x1": 1290.0,
+      "y1": 511.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "leg_Amber",
+      "x0": 1244.0,
+      "y0": 534.0,
+      "x1": 1295.0,
+      "y1": 545.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "leg_pri",
+      "x0": 1192.0,
+      "y0": 578.0,
+      "x1": 1311.0,
+      "y1": 592.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "leg_P1",
+      "x0": 1248.0,
+      "y0": 615.0,
+      "x1": 1325.0,
+      "y1": 629.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "leg_P2",
+      "x0": 1248.0,
+      "y0": 649.0,
+      "x1": 1325.0,
+      "y1": 663.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "leg_P3",
+      "x0": 1248.0,
+      "y0": 683.0,
+      "x1": 1325.0,
+      "y1": 697.0,
+      "kind": "text",
+      "check_overlap": true
+    }
+  ]
+}

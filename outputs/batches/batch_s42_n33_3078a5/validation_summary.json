@@ -1,0 +1,530 @@
+{
+  "batch_id": "batch_s42_n33_3078a5",
+  "total_tasks": 40,
+  "passed_count": 40,
+  "failed_count": 0,
+  "total_retries": 0,
+  "pass_rate_pct": 100.0,
+  "tasks": [
+    {
+      "task_id": "task_001",
+      "family": "spatial_grid",
+      "difficulty": "medium",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 38.98,
+      "resolution": [
+        1520,
+        1000
+      ]
+    },
+    {
+      "task_id": "task_002",
+      "family": "topology_graph",
+      "difficulty": "medium",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 28.64,
+      "resolution": [
+        1740,
+        1110
+      ]
+    },
+    {
+      "task_id": "task_003",
+      "family": "medical_monitor",
+      "difficulty": "easy",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 27.96,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_004",
+      "family": "invoice_doc",
+      "difficulty": "easy",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 103.14,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_005",
+      "family": "retail_shelf",
+      "difficulty": "hard",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 40.56,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_006",
+      "family": "retail_shelf",
+      "difficulty": "easy",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 37.68,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_007",
+      "family": "blueprint_cad",
+      "difficulty": "easy",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 37.72,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_008",
+      "family": "spatial_grid",
+      "difficulty": "easy",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 34.05,
+      "resolution": [
+        1520,
+        1000
+      ]
+    },
+    {
+      "task_id": "task_009",
+      "family": "circuit_schematic",
+      "difficulty": "easy",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 23.1,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_010",
+      "family": "circuit_schematic",
+      "difficulty": "hard",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 26.86,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_011",
+      "family": "spatial_grid",
+      "difficulty": "hard",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 40.18,
+      "resolution": [
+        1520,
+        1000
+      ]
+    },
+    {
+      "task_id": "task_012",
+      "family": "kanban_board",
+      "difficulty": "medium",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 30.61,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_013",
+      "family": "financial_chart",
+      "difficulty": "easy",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 46.53,
+      "resolution": [
+        1800,
+        1140
+      ]
+    },
+    {
+      "task_id": "task_014",
+      "family": "kanban_board",
+      "difficulty": "hard",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 34.85,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_015",
+      "family": "traffic_scene",
+      "difficulty": "medium",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 38.32,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_016",
+      "family": "medical_monitor",
+      "difficulty": "hard",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 29.73,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_017",
+      "family": "traffic_scene",
+      "difficulty": "easy",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 38.2,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_018",
+      "family": "topology_graph",
+      "difficulty": "hard",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 30.74,
+      "resolution": [
+        1740,
+        1110
+      ]
+    },
+    {
+      "task_id": "task_019",
+      "family": "invoice_doc",
+      "difficulty": "hard",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 103.02,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_020",
+      "family": "circuit_schematic",
+      "difficulty": "medium",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 26.94,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_021",
+      "family": "financial_chart",
+      "difficulty": "medium",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 50.78,
+      "resolution": [
+        1800,
+        1140
+      ]
+    },
+    {
+      "task_id": "task_022",
+      "family": "invoice_doc",
+      "difficulty": "medium",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 103.17,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_023",
+      "family": "kanban_board",
+      "difficulty": "easy",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 30.29,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_024",
+      "family": "visual_3d",
+      "difficulty": "easy",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 18.36,
+      "resolution": [
+        1860,
+        1230
+      ]
+    },
+    {
+      "task_id": "task_025",
+      "family": "visual_3d",
+      "difficulty": "hard",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 33.22,
+      "resolution": [
+        1830,
+        1230
+      ]
+    },
+    {
+      "task_id": "task_026",
+      "family": "medical_monitor",
+      "difficulty": "medium",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 28.91,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_027",
+      "family": "blueprint_cad",
+      "difficulty": "medium",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 40.65,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_028",
+      "family": "topology_graph",
+      "difficulty": "easy",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 26.26,
+      "resolution": [
+        1740,
+        1110
+      ]
+    },
+    {
+      "task_id": "task_029",
+      "family": "blueprint_cad",
+      "difficulty": "hard",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 40.51,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_030",
+      "family": "traffic_scene",
+      "difficulty": "hard",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 38.28,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_031",
+      "family": "visual_3d",
+      "difficulty": "medium",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 28.63,
+      "resolution": [
+        1830,
+        1230
+      ]
+    },
+    {
+      "task_id": "task_032",
+      "family": "financial_chart",
+      "difficulty": "hard",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 51.49,
+      "resolution": [
+        1800,
+        1140
+      ]
+    },
+    {
+      "task_id": "task_033",
+      "family": "retail_shelf",
+      "difficulty": "medium",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 38.55,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_034",
+      "family": "retail_shelf",
+      "difficulty": "easy",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 36.58,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_035",
+      "family": "topology_graph",
+      "difficulty": "hard",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 31.28,
+      "resolution": [
+        1740,
+        1110
+      ]
+    },
+    {
+      "task_id": "task_036",
+      "family": "visual_3d",
+      "difficulty": "hard",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 30.52,
+      "resolution": [
+        1830,
+        1230
+      ]
+    },
+    {
+      "task_id": "task_037",
+      "family": "medical_monitor",
+      "difficulty": "medium",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 28.92,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_038",
+      "family": "traffic_scene",
+      "difficulty": "hard",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 38.68,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_039",
+      "family": "circuit_schematic",
+      "difficulty": "easy",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 23.01,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_040",
+      "family": "blueprint_cad",
+      "difficulty": "hard",
+      "passed": true,
+      "attempts": 1,
+      "overlap_count": 0,
+      "contrast_std": 40.6,
+      "resolution": [
+        1200,
+        760
+      ]
+    }
+  ]
+}

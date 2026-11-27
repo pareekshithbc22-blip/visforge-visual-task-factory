@@ -1,0 +1,185 @@
+{
+  "task_id": "task_031",
+  "family": "visual_3d",
+  "difficulty": "medium",
+  "seed": 423217,
+  "layout_attempt": 0,
+  "title": "3D-701 — 3D Isometric Storage IOPS (kIOPS)",
+  "image_width": 1830,
+  "image_height": 1230,
+  "entities": [
+    "3D-701",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "NA-East",
+    "EU-West",
+    "AP-South"
+  ],
+  "data": {
+    "mode": "bar3d",
+    "code": "3D-701",
+    "metric_name": "Storage IOPS",
+    "unit": "kIOPS",
+    "x_labels": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+    ],
+    "y_labels": [
+      "NA-East",
+      "EU-West",
+      "AP-South"
+    ],
+    "values": {
+      "NA-East": [
+        23,
+        30,
+        78,
+        31
+      ],
+      "EU-West": [
+        25,
+        20,
+        18,
+        79
+      ],
+      "AP-South": [
+        30,
+        61,
+        64,
+        81
+      ]
+    }
+  },
+  "bounding_boxes": [
+    {
+      "label": "title",
+      "x0": 548.23,
+      "y0": 55.35,
+      "x1": 1281.77,
+      "y1": 84.52,
+      "kind": "title",
+      "check_overlap": true
+    },
+    {
+      "label": "legend",
+      "x0": 668.88,
+      "y0": 114.13,
+      "x1": 1161.12,
+      "y1": 148.63,
+      "kind": "legend",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q1_NA-East",
+      "x0": 558.67,
+      "y0": 763.46,
+      "x1": 584.67,
+      "y1": 781.38,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q2_NA-East",
+      "x0": 690.12,
+      "y0": 791.22,
+      "x1": 716.12,
+      "y1": 809.14,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q3_NA-East",
+      "x0": 825.37,
+      "y0": 647.53,
+      "x1": 851.37,
+      "y1": 665.45,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q4_NA-East",
+      "x0": 969.38,
+      "y0": 904.62,
+      "x1": 995.38,
+      "y1": 922.54,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q1_EU-West",
+      "x0": 717.72,
+      "y0": 656.96,
+      "x1": 743.72,
+      "y1": 674.87,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q2_EU-West",
+      "x0": 848.7,
+      "y0": 729.39,
+      "x1": 874.7,
+      "y1": 747.3,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q3_EU-West",
+      "x0": 983.63,
+      "y0": 792.01,
+      "x1": 1009.63,
+      "y1": 809.93,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q4_EU-West",
+      "x0": 1128.8,
+      "y0": 596.33,
+      "x1": 1154.8,
+      "y1": 614.24,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q1_AP-South",
+      "x0": 867.63,
+      "y0": 544.97,
+      "x1": 893.63,
+      "y1": 562.89,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q2_AP-South",
+      "x0": 998.32,
+      "y0": 471.89,
+      "x1": 1024.32,
+      "y1": 489.8,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q3_AP-South",
+      "x0": 1134.26,
+      "y0": 509.36,
+      "x1": 1160.26,
+      "y1": 527.28,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q4_AP-South",
+      "x0": 1277.37,
+      "y0": 490.25,
+      "x1": 1303.37,
+      "y1": 508.17,
+      "kind": "text",
+      "check_overlap": true
+    }
+  ]
+}

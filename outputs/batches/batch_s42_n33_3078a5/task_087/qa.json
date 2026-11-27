@@ -1,0 +1,18 @@
+{
+  "task_id": "task_087",
+  "family": "blueprint_cad",
+  "difficulty": "easy",
+  "question_type": "room_area_lookup",
+  "question": "What is the floor area (in square meters, m²) of 'Vault'?",
+  "answer": "32",
+  "answer_type": "number",
+  "unit": "m^2",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Read dimensions of Vault: 4m × 8m.",
+    "Area = 4 * 8 = 32 m²."
+  ],
+  "referenced_entities": [
+    "Vault"
+  ]
+}

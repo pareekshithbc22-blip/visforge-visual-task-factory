@@ -1,0 +1,292 @@
+{
+  "task_id": "task_012",
+  "family": "kanban_board",
+  "difficulty": "medium",
+  "seed": 421374,
+  "layout_attempt": 0,
+  "title": "Sprint Engineering Kanban Board (TASK_012)",
+  "image_width": 1200,
+  "image_height": 760,
+  "entities": [
+    "Backlog",
+    "In Progress",
+    "Review",
+    "Done",
+    "Alice",
+    "Bob",
+    "Chen",
+    "Maya",
+    "ENG-101",
+    "ENG-102",
+    "ENG-103",
+    "ENG-104",
+    "ENG-105",
+    "ENG-106",
+    "ENG-107",
+    "ENG-108",
+    "ENG-109",
+    "ENG-110"
+  ],
+  "data": {
+    "columns": [
+      "Backlog",
+      "In Progress",
+      "Review",
+      "Done"
+    ],
+    "column_points": {
+      "Backlog": 11,
+      "In Progress": 7,
+      "Review": 15,
+      "Done": 16
+    },
+    "cards": [
+      {
+        "id": "ENG-101",
+        "column": "Backlog",
+        "priority": "P1",
+        "prio_color": "#f97316",
+        "assignee": "Maya",
+        "points": 3,
+        "tag": "BLOCKED",
+        "tag_color": "#be123c"
+      },
+      {
+        "id": "ENG-102",
+        "column": "Backlog",
+        "priority": "P0",
+        "prio_color": "#ef4444",
+        "assignee": "Bob",
+        "points": 8,
+        "tag": "OVERDUE",
+        "tag_color": "#b45309"
+      },
+      {
+        "id": "ENG-103",
+        "column": "In Progress",
+        "priority": "P0",
+        "prio_color": "#ef4444",
+        "assignee": "Alice",
+        "points": 5,
+        "tag": "ON TRACK",
+        "tag_color": "#047857"
+      },
+      {
+        "id": "ENG-104",
+        "column": "In Progress",
+        "priority": "P1",
+        "prio_color": "#f97316",
+        "assignee": "Maya",
+        "points": 2,
+        "tag": "BLOCKED",
+        "tag_color": "#be123c"
+      },
+      {
+        "id": "ENG-105",
+        "column": "Review",
+        "priority": "P2",
+        "prio_color": "#38bdf8",
+        "assignee": "Maya",
+        "points": 2,
+        "tag": "ON TRACK",
+        "tag_color": "#047857"
+      },
+      {
+        "id": "ENG-106",
+        "column": "Review",
+        "priority": "P1",
+        "prio_color": "#f97316",
+        "assignee": "Chen",
+        "points": 5,
+        "tag": "OVERDUE",
+        "tag_color": "#b45309"
+      },
+      {
+        "id": "ENG-107",
+        "column": "Review",
+        "priority": "P0",
+        "prio_color": "#ef4444",
+        "assignee": "Alice",
+        "points": 3,
+        "tag": "ON TRACK",
+        "tag_color": "#047857"
+      },
+      {
+        "id": "ENG-108",
+        "column": "Review",
+        "priority": "P0",
+        "prio_color": "#ef4444",
+        "assignee": "Alice",
+        "points": 5,
+        "tag": "ON TRACK",
+        "tag_color": "#047857"
+      },
+      {
+        "id": "ENG-109",
+        "column": "Done",
+        "priority": "P2",
+        "prio_color": "#38bdf8",
+        "assignee": "Maya",
+        "points": 8,
+        "tag": "ON TRACK",
+        "tag_color": "#047857"
+      },
+      {
+        "id": "ENG-110",
+        "column": "Done",
+        "priority": "P0",
+        "prio_color": "#ef4444",
+        "assignee": "Alice",
+        "points": 8,
+        "tag": "BLOCKED",
+        "tag_color": "#be123c"
+      }
+    ]
+  },
+  "bounding_boxes": [
+    {
+      "label": "title",
+      "x0": 40.0,
+      "y0": 20.0,
+      "x1": 612.0,
+      "y1": 42.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "subtitle",
+      "x0": 40.0,
+      "y0": 50.0,
+      "x1": 576.0,
+      "y1": 64.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "col_hdr_Backlog",
+      "x0": 40.0,
+      "y0": 92.0,
+      "x1": 298.0,
+      "y1": 128.0,
+      "kind": "label",
+      "check_overlap": true
+    },
+    {
+      "label": "card_ENG-101",
+      "x0": 48.0,
+      "y0": 146.0,
+      "x1": 290.0,
+      "y1": 268.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "card_ENG-102",
+      "x0": 48.0,
+      "y0": 280.0,
+      "x1": 290.0,
+      "y1": 402.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "col_hdr_In Progress",
+      "x0": 326.0,
+      "y0": 92.0,
+      "x1": 584.0,
+      "y1": 128.0,
+      "kind": "label",
+      "check_overlap": true
+    },
+    {
+      "label": "card_ENG-103",
+      "x0": 334.0,
+      "y0": 146.0,
+      "x1": 576.0,
+      "y1": 268.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "card_ENG-104",
+      "x0": 334.0,
+      "y0": 280.0,
+      "x1": 576.0,
+      "y1": 402.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "col_hdr_Review",
+      "x0": 612.0,
+      "y0": 92.0,
+      "x1": 870.0,
+      "y1": 128.0,
+      "kind": "label",
+      "check_overlap": true
+    },
+    {
+      "label": "card_ENG-105",
+      "x0": 620.0,
+      "y0": 146.0,
+      "x1": 862.0,
+      "y1": 268.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "card_ENG-106",
+      "x0": 620.0,
+      "y0": 280.0,
+      "x1": 862.0,
+      "y1": 402.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "card_ENG-107",
+      "x0": 620.0,
+      "y0": 414.0,
+      "x1": 862.0,
+      "y1": 536.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "card_ENG-108",
+      "x0": 620.0,
+      "y0": 548.0,
+      "x1": 862.0,
+      "y1": 670.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "col_hdr_Done",
+      "x0": 898.0,
+      "y0": 92.0,
+      "x1": 1156.0,
+      "y1": 128.0,
+      "kind": "label",
+      "check_overlap": true
+    },
+    {
+      "label": "card_ENG-109",
+      "x0": 906.0,
+      "y0": 146.0,
+      "x1": 1148.0,
+      "y1": 268.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "card_ENG-110",
+      "x0": 906.0,
+      "y0": 280.0,
+      "x1": 1148.0,
+      "y1": 402.0,
+      "kind": "symbol",
+      "check_overlap": true
+    }
+  ]
+}

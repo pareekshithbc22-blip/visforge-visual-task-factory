@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+outputs/visforge.db
+*.db
+*.db-shm
+*.db-wal
+*.zip

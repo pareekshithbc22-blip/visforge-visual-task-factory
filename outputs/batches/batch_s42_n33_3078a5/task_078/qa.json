@@ -1,0 +1,22 @@
+{
+  "task_id": "task_078",
+  "family": "invoice_doc",
+  "difficulty": "medium",
+  "question_type": "category_subtotal",
+  "question": "What is the combined Line Total (in USD) for all 'Cloud' category items on INV-7416?",
+  "answer": "585",
+  "answer_type": "number",
+  "unit": "USD",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Filter rows with Category == 'Cloud': NVMe Rack Unit ($95), Edge Router X4 ($390), Vector DB Tier ($100).",
+    "Sum = $585."
+  ],
+  "referenced_entities": [
+    "INV-7416",
+    "Cloud",
+    "NVMe Rack Unit",
+    "Edge Router X4",
+    "Vector DB Tier"
+  ]
+}

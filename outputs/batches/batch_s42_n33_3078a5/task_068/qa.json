@@ -1,0 +1,26 @@
+{
+  "task_id": "task_068",
+  "family": "topology_graph",
+  "difficulty": "hard",
+  "question_type": "min_healthy_path",
+  "question": "Excluding any nodes marked FAILED, what is the MINIMUM total end-to-end latency in ms from INGRESS to EGRESS (sum of node latencies and edge weights along the valid path)?",
+  "answer": "218",
+  "answer_type": "number",
+  "unit": "ms",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Filter out FAILED nodes: ['EDGE-LB', 'ML-INF'].",
+    "Valid paths from INGRESS to EGRESS: 5.",
+    "Minimum-latency valid path: INGRESS -> API-GW -> RATE-LIM -> CORE-DB -> EGRESS.",
+    "Total latency = 218 ms."
+  ],
+  "referenced_entities": [
+    "INGRESS",
+    "EGRESS",
+    "INGRESS",
+    "API-GW",
+    "RATE-LIM",
+    "CORE-DB",
+    "EGRESS"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "task_id": "task_058",
+  "family": "topology_graph",
+  "difficulty": "easy",
+  "question_type": "bottleneck_node",
+  "question": "In this microservice topology DAG, which single node has the highest individual processing latency (ms)?",
+  "answer": "WAF-1",
+  "answer_type": "string",
+  "unit": "",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Inspect the latency (ms) reported inside every node card:",
+    "  INGRESS: 5ms (HEALTHY)",
+    "  API-GW: 26ms (HEALTHY)",
+    "  WAF-1: 71ms (DEGRADED)",
+    "  AUTH-SVC: 46ms (DEGRADED)",
+    "  CACHE-R: 27ms (HEALTHY)",
+    "  EGRESS: 4ms (HEALTHY)",
+    "The highest individual node latency is 71ms at node WAF-1."
+  ],
+  "referenced_entities": [
+    "INGRESS",
+    "API-GW",
+    "WAF-1",
+    "AUTH-SVC",
+    "CACHE-R",
+    "EGRESS"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "task_id": "task_050",
+  "family": "traffic_scene",
+  "difficulty": "medium",
+  "question_type": "busiest_approach",
+  "question": "Which road approach (`North`, `South`, `East`, or `West`) currently has the greatest number of vehicles?",
+  "answer": "North",
+  "answer_type": "string",
+  "unit": "",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Vehicle counts per approach: North=3, South=0, East=1, West=2.",
+    "Strict maximum approach = North (3 vehicles)."
+  ],
+  "referenced_entities": [
+    "North",
+    "South",
+    "East",
+    "West"
+  ]
+}

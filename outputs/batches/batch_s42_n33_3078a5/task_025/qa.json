@@ -1,0 +1,21 @@
+{
+  "task_id": "task_025",
+  "family": "visual_3d",
+  "difficulty": "hard",
+  "question_type": "3d_coordinate_delta",
+  "question": "In this 3D isometric Storage IOPS bar chart (3D-135), compute the signed difference (maximum bar in 'SA-Core' minus minimum bar in 'AP-South') in kIOPS.",
+  "answer": "61",
+  "answer_type": "number",
+  "unit": "kIOPS",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Row 'SA-Core' values = [47, 39, 69, 84] -> max = 84.",
+    "Row 'AP-South' values = [23, 68, 34, 89] -> min = 23.",
+    "Difference = 84 - 23 = 61 kIOPS."
+  ],
+  "referenced_entities": [
+    "3D-135",
+    "SA-Core",
+    "AP-South"
+  ]
+}

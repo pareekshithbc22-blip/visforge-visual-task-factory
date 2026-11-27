@@ -1,0 +1,26 @@
+{
+  "task_id": "task_082",
+  "family": "spatial_grid",
+  "difficulty": "easy",
+  "question_type": "row_sum",
+  "question": "What is the total combined quantity of all items in row R3?",
+  "answer": "56",
+  "answer_type": "number",
+  "unit": "",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Inspect row R3:",
+    "  R3-C1: Blue Crate qty=24",
+    "  R3-C2: Red Sensor qty=7",
+    "  R3-C3: Red Pallet qty=3",
+    "  R3-C4: Amber Sensor qty=22",
+    "Sum = 56."
+  ],
+  "referenced_entities": [
+    "R3",
+    "R3-C1",
+    "R3-C2",
+    "R3-C3",
+    "R3-C4"
+  ]
+}

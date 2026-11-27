@@ -1,0 +1,3950 @@
+{
+  "batch_id": "batch_s42_n33_3078a5",
+  "evaluated_at": "2026-11-27T07:39:33.141445+00:00",
+  "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-3.1-flash-lite",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/nemotron-3.5-bolt-e4b",
+    "heuristic-baseline"
+  ],
+  "total_tasks": 11,
+  "overall_accuracy": {
+    "gemini-3.5-flash-lite": 63.64,
+    "gemini-flash-lite-latest": 63.64,
+    "gemini-3.1-flash-lite-preview": 80.0,
+    "gemini-3.1-flash-lite": 100.0,
+    "nvidia/nemotron-3.5-super-vl-120b-a12b": 63.64,
+    "nvidia/nemotron-3.5-bolt-e4b": 36.36,
+    "heuristic-baseline": 72.73
+  },
+  "by_family": {
+    "gemini-3.5-flash-lite": {
+      "spatial_grid": 0.0,
+      "topology_graph": 0.0,
+      "medical_monitor": 100.0,
+      "invoice_doc": 100.0,
+      "retail_shelf": 0.0,
+      "blueprint_cad": 100.0,
+      "circuit_schematic": 100.0,
+      "kanban_board": 0.0,
+      "financial_chart": 100.0,
+      "traffic_scene": 100.0,
+      "visual_3d": 100.0
+    },
+    "gemini-flash-lite-latest": {
+      "spatial_grid": 0.0,
+      "topology_graph": 0.0,
+      "medical_monitor": 100.0,
+      "invoice_doc": 100.0,
+      "retail_shelf": 0.0,
+      "blueprint_cad": 100.0,
+      "circuit_schematic": 100.0,
+      "kanban_board": 0.0,
+      "financial_chart": 100.0,
+      "traffic_scene": 100.0,
+      "visual_3d": 100.0
+    },
+    "gemini-3.1-flash-lite-preview": {
+      "spatial_grid": 100.0,
+      "medical_monitor": 100.0,
+      "invoice_doc": 100.0,
+      "retail_shelf": 0.0,
+      "traffic_scene": 100.0
+    },
+    "gemini-3.1-flash-lite": {
+      "medical_monitor": 100.0,
+      "invoice_doc": 100.0,
+      "blueprint_cad": 100.0,
+      "financial_chart": 100.0,
+      "traffic_scene": 100.0
+    },
+    "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+      "spatial_grid": 0.0,
+      "topology_graph": 0.0,
+      "medical_monitor": 100.0,
+      "invoice_doc": 100.0,
+      "retail_shelf": 0.0,
+      "blueprint_cad": 100.0,
+      "circuit_schematic": 100.0,
+      "kanban_board": 100.0,
+      "financial_chart": 100.0,
+      "traffic_scene": 0.0,
+      "visual_3d": 100.0
+    },
+    "nvidia/nemotron-3.5-bolt-e4b": {
+      "spatial_grid": 0.0,
+      "topology_graph": 0.0,
+      "medical_monitor": 0.0,
+      "invoice_doc": 100.0,
+      "retail_shelf": 0.0,
+      "blueprint_cad": 100.0,
+      "circuit_schematic": 100.0,
+      "kanban_board": 0.0,
+      "financial_chart": 0.0,
+      "traffic_scene": 0.0,
+      "visual_3d": 100.0
+    },
+    "heuristic-baseline": {
+      "spatial_grid": 0.0,
+      "topology_graph": 100.0,
+      "medical_monitor": 100.0,
+      "invoice_doc": 100.0,
+      "retail_shelf": 0.0,
+      "blueprint_cad": 100.0,
+      "circuit_schematic": 100.0,
+      "kanban_board": 0.0,
+      "financial_chart": 100.0,
+      "traffic_scene": 100.0,
+      "visual_3d": 100.0
+    }
+  },
+  "by_difficulty": {
+    "gemini-3.5-flash-lite": {
+      "medium": 25.0,
+      "easy": 100.0,
+      "hard": 0.0
+    },
+    "gemini-flash-lite-latest": {
+      "medium": 25.0,
+      "easy": 100.0,
+      "hard": 0.0
+    },
+    "gemini-3.1-flash-lite-preview": {
+      "medium": 100.0,
+      "easy": 100.0,
+      "hard": 0.0
+    },
+    "gemini-3.1-flash-lite": {
+      "easy": 100.0,
+      "medium": 100.0
+    },
+    "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+      "medium": 25.0,
+      "easy": 100.0,
+      "hard": 0.0
+    },
+    "nvidia/nemotron-3.5-bolt-e4b": {
+      "medium": 0.0,
+      "easy": 66.67,
+      "hard": 0.0
+    },
+    "heuristic-baseline": {
+      "medium": 50.0,
+      "easy": 100.0,
+      "hard": 0.0
+    }
+  },
+  "model_summaries": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "accuracy": 63.64,
+      "correct_count": 7,
+      "answered_count": 11,
+      "total_count": 11,
+      "error_count": 0,
+      "status": "OK",
+      "sample_error": null,
+      "avg_latency_ms": 2254.9
+    },
+    {
+      "model": "gemini-flash-lite-latest",
+      "provider": "gemini",
+      "accuracy": 63.64,
+      "correct_count": 7,
+      "answered_count": 11,
+      "total_count": 11,
+      "error_count": 0,
+      "status": "OK",
+      "sample_error": null,
+      "avg_latency_ms": 2619.19
+    },
+    {
+      "model": "gemini-3.1-flash-lite-preview",
+      "provider": "gemini",
+      "accuracy": 80.0,
+      "correct_count": 4,
+      "answered_count": 5,
+      "total_count": 11,
+      "error_count": 6,
+      "status": "OK",
+      "sample_error": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+      "avg_latency_ms": 13997.23
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "provider": "gemini",
+      "accuracy": 100.0,
+      "correct_count": 5,
+      "answered_count": 5,
+      "total_count": 11,
+      "error_count": 6,
+      "status": "OK",
+      "sample_error": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+      "avg_latency_ms": 18398.79
+    },
+    {
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provider": "nvidia",
+      "accuracy": 63.64,
+      "correct_count": 7,
+      "answered_count": 11,
+      "total_count": 11,
+      "error_count": 0,
+      "status": "OK",
+      "sample_error": null,
+      "avg_latency_ms": 4588.25
+    },
+    {
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "accuracy": 36.36,
+      "correct_count": 4,
+      "answered_count": 11,
+      "total_count": 11,
+      "error_count": 0,
+      "status": "OK",
+      "sample_error": null,
+      "avg_latency_ms": 1256.57
+    },
+    {
+      "model": "heuristic-baseline",
+      "provider": "offline",
+      "accuracy": 72.73,
+      "correct_count": 8,
+      "answered_count": 11,
+      "total_count": 11,
+      "error_count": 0,
+      "status": "OK",
+      "sample_error": null,
+      "avg_latency_ms": 25.77
+    }
+  ],
+  "diagnostic_findings": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "overall_accuracy": 63.64,
+      "strongest_family": "medical_monitor",
+      "strongest_family_acc": 100.0,
+      "weakest_family": "spatial_grid",
+      "weakest_family_acc": 0.0,
+      "difficulty_dropoff": 100.0,
+      "top_failure_modes": [
+        "relative_above_right (1 miss)",
+        "max_path_latency (1 miss)",
+        "shelf_discounted_total (1 miss)"
+      ],
+      "summary_text": "gemini-3.5-flash-lite achieved 63.64% accuracy over 11 answered task(s) (7/11). Strongest on medical_monitor (100.0%), weakest on spatial_grid (0.0%), with a +100.0 pp easy-to-hard drop-off."
+    },
+    {
+      "model": "gemini-flash-lite-latest",
+      "provider": "gemini",
+      "overall_accuracy": 63.64,
+      "strongest_family": "medical_monitor",
+      "strongest_family_acc": 100.0,
+      "weakest_family": "spatial_grid",
+      "weakest_family_acc": 0.0,
+      "difficulty_dropoff": 100.0,
+      "top_failure_modes": [
+        "relative_above_right (1 miss)",
+        "max_path_latency (1 miss)",
+        "shelf_discounted_total (1 miss)"
+      ],
+      "summary_text": "gemini-flash-lite-latest achieved 63.64% accuracy over 11 answered task(s) (7/11). Strongest on medical_monitor (100.0%), weakest on spatial_grid (0.0%), with a +100.0 pp easy-to-hard drop-off."
+    },
+    {
+      "model": "gemini-3.1-flash-lite-preview",
+      "provider": "gemini",
+      "overall_accuracy": 80.0,
+      "strongest_family": "spatial_grid",
+      "strongest_family_acc": 100.0,
+      "weakest_family": "retail_shelf",
+      "weakest_family_acc": 0.0,
+      "difficulty_dropoff": 100.0,
+      "top_failure_modes": [
+        "shelf_discounted_total (1 miss)",
+        "API/key errors (6)"
+      ],
+      "summary_text": "gemini-3.1-flash-lite-preview achieved 80.0% accuracy over 5 answered task(s) (4/5). Strongest on spatial_grid (100.0%), weakest on retail_shelf (0.0%), with a +100.0 pp easy-to-hard drop-off."
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "provider": "gemini",
+      "overall_accuracy": 100.0,
+      "strongest_family": "medical_monitor",
+      "strongest_family_acc": 100.0,
+      "weakest_family": "medical_monitor",
+      "weakest_family_acc": 100.0,
+      "difficulty_dropoff": 0.0,
+      "top_failure_modes": [
+        "API/key errors (6)"
+      ],
+      "summary_text": "gemini-3.1-flash-lite achieved 100.0% accuracy over 5 answered task(s) (5/5). Strongest on medical_monitor (100.0%), weakest on medical_monitor (100.0%), with a +0.0 pp easy-to-hard drop-off."
+    },
+    {
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provider": "nvidia",
+      "overall_accuracy": 63.64,
+      "strongest_family": "medical_monitor",
+      "strongest_family_acc": 100.0,
+      "weakest_family": "spatial_grid",
+      "weakest_family_acc": 0.0,
+      "difficulty_dropoff": 100.0,
+      "top_failure_modes": [
+        "relative_above_right (1 miss)",
+        "max_path_latency (1 miss)",
+        "shelf_discounted_total (1 miss)"
+      ],
+      "summary_text": "nvidia/nemotron-3.5-super-vl-120b-a12b achieved 63.64% accuracy over 11 answered task(s) (7/11). Strongest on medical_monitor (100.0%), weakest on spatial_grid (0.0%), with a +100.0 pp easy-to-hard drop-off."
+    },
+    {
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "overall_accuracy": 36.36,
+      "strongest_family": "invoice_doc",
+      "strongest_family_acc": 100.0,
+      "weakest_family": "spatial_grid",
+      "weakest_family_acc": 0.0,
+      "difficulty_dropoff": 66.67,
+      "top_failure_modes": [
+        "relative_above_right (1 miss)",
+        "max_path_latency (1 miss)",
+        "count_peaks_above (1 miss)"
+      ],
+      "summary_text": "nvidia/nemotron-3.5-bolt-e4b achieved 36.36% accuracy over 11 answered task(s) (4/11). Strongest on invoice_doc (100.0%), weakest on spatial_grid (0.0%), with a +66.7 pp easy-to-hard drop-off."
+    },
+    {
+      "model": "heuristic-baseline",
+      "provider": "offline",
+      "overall_accuracy": 72.73,
+      "strongest_family": "topology_graph",
+      "strongest_family_acc": 100.0,
+      "weakest_family": "spatial_grid",
+      "weakest_family_acc": 0.0,
+      "difficulty_dropoff": 100.0,
+      "top_failure_modes": [
+        "relative_above_right (1 miss)",
+        "shelf_discounted_total (1 miss)",
+        "assignee_story_points (1 miss)"
+      ],
+      "summary_text": "heuristic-baseline achieved 72.73% accuracy over 11 answered task(s) (8/11). Strongest on topology_graph (100.0%), weakest on spatial_grid (0.0%), with a +100.0 pp easy-to-hard drop-off."
+    }
+  ],
+  "ranking_history": [
+    {
+      "cycle": 1,
+      "mode": "manual",
+      "timestamp": "2026-11-27T06:44:24.051438+00:00",
+      "trigger": "initial_eval",
+      "total_tasks": 11,
+      "models": [
+        {
+          "model": "gemma-4-26b-a4b-it",
+          "provider": "gemini",
+          "accuracy": 100.0,
+          "accuracy_pct": 100.0,
+          "correct_count": 3,
+          "answered_count": 3,
+          "total_count": 11,
+          "error_count": 8,
+          "status": "OK",
+          "sample_error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+          "avg_latency_ms": 6165.18,
+          "strongest_family": "invoice_doc",
+          "weakest_family": "invoice_doc"
+        },
+        {
+          "model": "heuristic-baseline",
+          "provider": "offline",
+          "accuracy": 72.73,
+          "accuracy_pct": 72.73,
+          "correct_count": 8,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 25.29,
+          "strongest_family": "topology_graph",
+          "weakest_family": "spatial_grid"
+        },
+        {
+          "model": "gemini-3.1-flash-lite",
+          "provider": "gemini",
+          "accuracy": 66.67,
+          "accuracy_pct": 66.67,
+          "correct_count": 4,
+          "answered_count": 6,
+          "total_count": 11,
+          "error_count": 5,
+          "status": "OK",
+          "sample_error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+          "avg_latency_ms": 9439.67,
+          "strongest_family": "invoice_doc",
+          "weakest_family": "spatial_grid"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "provider": "gemini",
+          "accuracy": 63.64,
+          "accuracy_pct": 63.64,
+          "correct_count": 7,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 5022.78,
+          "strongest_family": "medical_monitor",
+          "weakest_family": "spatial_grid"
+        },
+        {
+          "model": "nvidia/nemotron-3.5-bolt-e4b",
+          "provider": "nvidia",
+          "accuracy": 36.36,
+          "accuracy_pct": 36.36,
+          "correct_count": 4,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 1619.72,
+          "strongest_family": "invoice_doc",
+          "weakest_family": "spatial_grid"
+        },
+        {
+          "model": "gemini-flash-lite-latest",
+          "provider": "gemini",
+          "accuracy": 0.0,
+          "accuracy_pct": 0.0,
+          "correct_count": 0,
+          "answered_count": 0,
+          "total_count": 11,
+          "error_count": 11,
+          "status": "API_ERROR",
+          "sample_error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-flash-lite-latest is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}",
+          "avg_latency_ms": 1693.83,
+          "strongest_family": "none",
+          "weakest_family": "none"
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "provider": "gemini",
+          "accuracy": 0.0,
+          "accuracy_pct": 0.0,
+          "correct_count": 0,
+          "answered_count": 0,
+          "total_count": 11,
+          "error_count": 11,
+          "status": "API_ERROR",
+          "sample_error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3-flash-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}",
+          "avg_latency_ms": 2015.17,
+          "strongest_family": "none",
+          "weakest_family": "none"
+        },
+        {
+          "model": "gemini-3.1-flash-lite-preview",
+          "provider": "gemini",
+          "accuracy": 0.0,
+          "accuracy_pct": 0.0,
+          "correct_count": 0,
+          "answered_count": 0,
+          "total_count": 11,
+          "error_count": 11,
+          "status": "API_ERROR",
+          "sample_error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-3.1-flash-lite-preview is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}",
+          "avg_latency_ms": 2068.49,
+          "strongest_family": "none",
+          "weakest_family": "none"
+        }
+      ]
+    },
+    {
+      "cycle": 2,
+      "mode": "manual",
+      "timestamp": "2026-11-27T06:52:22.366124+00:00",
+      "trigger": "initial_eval",
+      "total_tasks": 11,
+      "models": [
+        {
+          "model": "heuristic-baseline",
+          "provider": "offline",
+          "accuracy": 72.73,
+          "accuracy_pct": 72.73,
+          "correct_count": 8,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 25.36,
+          "strongest_family": "topology_graph",
+          "weakest_family": "spatial_grid"
+        }
+      ]
+    },
+    {
+      "cycle": 3,
+      "mode": "manual",
+      "timestamp": "2026-11-27T07:00:48.090684+00:00",
+      "trigger": "initial_eval",
+      "total_tasks": 11,
+      "models": [
+        {
+          "model": "heuristic-baseline",
+          "provider": "offline",
+          "accuracy": 72.73,
+          "accuracy_pct": 72.73,
+          "correct_count": 8,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 24.09,
+          "strongest_family": "spatial_grid",
+          "weakest_family": "retail_shelf"
+        },
+        {
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "provider": "nvidia",
+          "accuracy": 63.64,
+          "accuracy_pct": 63.64,
+          "correct_count": 7,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 4974.98,
+          "strongest_family": "medical_monitor",
+          "weakest_family": "spatial_grid"
+        },
+        {
+          "model": "nvidia/nemotron-3.5-bolt-e4b",
+          "provider": "nvidia",
+          "accuracy": 36.36,
+          "accuracy_pct": 36.36,
+          "correct_count": 4,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 1294.17,
+          "strongest_family": "invoice_doc",
+          "weakest_family": "spatial_grid"
+        },
+        {
+          "model": "google/lyria-3-clip-preview",
+          "provider": "openrouter",
+          "accuracy": 0.0,
+          "accuracy_pct": 0.0,
+          "correct_count": 0,
+          "answered_count": 0,
+          "total_count": 11,
+          "error_count": 11,
+          "status": "API_ERROR",
+          "sample_error": "Error code: 400 - Provider returned error",
+          "avg_latency_ms": 3875.56,
+          "strongest_family": "none",
+          "weakest_family": "none"
+        }
+      ]
+    },
+    {
+      "cycle": 4,
+      "mode": "manual",
+      "timestamp": "2026-11-27T07:00:59.029375+00:00",
+      "trigger": "initial_eval",
+      "total_tasks": 11,
+      "models": [
+        {
+          "model": "heuristic-baseline",
+          "provider": "offline",
+          "accuracy": 72.73,
+          "accuracy_pct": 72.73,
+          "correct_count": 8,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 24.02,
+          "strongest_family": "spatial_grid",
+          "weakest_family": "retail_shelf"
+        },
+        {
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "provider": "nvidia",
+          "accuracy": 63.64,
+          "accuracy_pct": 63.64,
+          "correct_count": 7,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 4741.03,
+          "strongest_family": "medical_monitor",
+          "weakest_family": "spatial_grid"
+        },
+        {
+          "model": "google/lyria-3-clip-preview",
+          "provider": "openrouter",
+          "accuracy": 0.0,
+          "accuracy_pct": 0.0,
+          "correct_count": 0,
+          "answered_count": 0,
+          "total_count": 11,
+          "error_count": 11,
+          "status": "API_ERROR",
+          "sample_error": "Error code: 400 - Provider returned error",
+          "avg_latency_ms": 3788.37,
+          "strongest_family": "none",
+          "weakest_family": "none"
+        }
+      ]
+    },
+    {
+      "cycle": 5,
+      "mode": "manual",
+      "timestamp": "2026-11-27T07:08:41.326459+00:00",
+      "trigger": "initial_eval",
+      "total_tasks": 11,
+      "models": [
+        {
+          "model": "heuristic-baseline",
+          "provider": "offline",
+          "accuracy": 72.73,
+          "accuracy_pct": 72.73,
+          "correct_count": 8,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 24.04,
+          "strongest_family": "spatial_grid",
+          "weakest_family": "retail_shelf"
+        },
+        {
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "provider": "nvidia",
+          "accuracy": 63.64,
+          "accuracy_pct": 63.64,
+          "correct_count": 7,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 4466.94,
+          "strongest_family": "medical_monitor",
+          "weakest_family": "spatial_grid"
+        },
+        {
+          "model": "nvidia/nemotron-3.5-bolt-e4b",
+          "provider": "nvidia",
+          "accuracy": 36.36,
+          "accuracy_pct": 36.36,
+          "correct_count": 4,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 1424.49,
+          "strongest_family": "invoice_doc",
+          "weakest_family": "spatial_grid"
+        },
+        {
+          "model": "google/lyria-3-clip-preview",
+          "provider": "openrouter",
+          "accuracy": 0.0,
+          "accuracy_pct": 0.0,
+          "correct_count": 0,
+          "answered_count": 0,
+          "total_count": 11,
+          "error_count": 11,
+          "status": "API_ERROR",
+          "sample_error": "Error code: 402 - Insufficient credits. This account never purchased credits. Make sure your key is on the correct account or org, and if so, purchase more at https://openrouter.ai/settings/credits",
+          "avg_latency_ms": 1270.72,
+          "strongest_family": "none",
+          "weakest_family": "none"
+        }
+      ]
+    },
+    {
+      "cycle": 6,
+      "mode": "manual",
+      "timestamp": "2026-11-27T07:13:51.344147+00:00",
+      "trigger": "initial_eval",
+      "total_tasks": 11,
+      "models": [
+        {
+          "model": "glm-4.6v-flash",
+          "provider": "zhipu",
+          "accuracy": 100.0,
+          "accuracy_pct": 100.0,
+          "correct_count": 1,
+          "answered_count": 1,
+          "total_count": 11,
+          "error_count": 10,
+          "status": "OK",
+          "sample_error": "Error code: 429 - The service may be temporarily overloaded, please try again later",
+          "avg_latency_ms": 12435.27,
+          "strongest_family": "circuit_schematic",
+          "weakest_family": "circuit_schematic"
+        },
+        {
+          "model": "heuristic-baseline",
+          "provider": "offline",
+          "accuracy": 72.73,
+          "accuracy_pct": 72.73,
+          "correct_count": 8,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 24.08,
+          "strongest_family": "spatial_grid",
+          "weakest_family": "retail_shelf"
+        },
+        {
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "provider": "nvidia",
+          "accuracy": 63.64,
+          "accuracy_pct": 63.64,
+          "correct_count": 7,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 5133.45,
+          "strongest_family": "medical_monitor",
+          "weakest_family": "spatial_grid"
+        },
+        {
+          "model": "nvidia/nemotron-3.5-bolt-e4b",
+          "provider": "nvidia",
+          "accuracy": 36.36,
+          "accuracy_pct": 36.36,
+          "correct_count": 4,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 1672.45,
+          "strongest_family": "invoice_doc",
+          "weakest_family": "spatial_grid"
+        }
+      ]
+    },
+    {
+      "cycle": 7,
+      "mode": "manual",
+      "timestamp": "2026-11-27T07:39:33.141445+00:00",
+      "trigger": "initial_eval",
+      "total_tasks": 11,
+      "models": [
+        {
+          "model": "gemini-3.1-flash-lite",
+          "provider": "gemini",
+          "accuracy": 100.0,
+          "accuracy_pct": 100.0,
+          "correct_count": 5,
+          "answered_count": 5,
+          "total_count": 11,
+          "error_count": 6,
+          "status": "OK",
+          "sample_error": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+          "avg_latency_ms": 18398.79,
+          "strongest_family": "medical_monitor",
+          "weakest_family": "medical_monitor"
+        },
+        {
+          "model": "gemini-3.1-flash-lite-preview",
+          "provider": "gemini",
+          "accuracy": 80.0,
+          "accuracy_pct": 80.0,
+          "correct_count": 4,
+          "answered_count": 5,
+          "total_count": 11,
+          "error_count": 6,
+          "status": "OK",
+          "sample_error": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+          "avg_latency_ms": 13997.23,
+          "strongest_family": "spatial_grid",
+          "weakest_family": "retail_shelf"
+        },
+        {
+          "model": "heuristic-baseline",
+          "provider": "offline",
+          "accuracy": 72.73,
+          "accuracy_pct": 72.73,
+          "correct_count": 8,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 25.77,
+          "strongest_family": "topology_graph",
+          "weakest_family": "spatial_grid"
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "provider": "gemini",
+          "accuracy": 63.64,
+          "accuracy_pct": 63.64,
+          "correct_count": 7,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 2254.9,
+          "strongest_family": "medical_monitor",
+          "weakest_family": "spatial_grid"
+        },
+        {
+          "model": "gemini-flash-lite-latest",
+          "provider": "gemini",
+          "accuracy": 63.64,
+          "accuracy_pct": 63.64,
+          "correct_count": 7,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 2619.19,
+          "strongest_family": "medical_monitor",
+          "weakest_family": "spatial_grid"
+        },
+        {
+          "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "provider": "nvidia",
+          "accuracy": 63.64,
+          "accuracy_pct": 63.64,
+          "correct_count": 7,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 4588.25,
+          "strongest_family": "medical_monitor",
+          "weakest_family": "spatial_grid"
+        },
+        {
+          "model": "nvidia/nemotron-3.5-bolt-e4b",
+          "provider": "nvidia",
+          "accuracy": 36.36,
+          "accuracy_pct": 36.36,
+          "correct_count": 4,
+          "answered_count": 11,
+          "total_count": 11,
+          "error_count": 0,
+          "status": "OK",
+          "sample_error": null,
+          "avg_latency_ms": 1256.57,
+          "strongest_family": "invoice_doc",
+          "weakest_family": "spatial_grid"
+        }
+      ]
+    }
+  ],
+  "question_matrix": [
+    {
+      "task_id": "task_001",
+      "family": "spatial_grid",
+      "difficulty": "medium",
+      "image_url": "/api/batches/batch_s42_n33_3078a5/tasks/task_001/image",
+      "question": "What is the quantity of the item located directly above cell (R3, C2)?",
+      "expected_answer": "3",
+      "reasoning_steps": [
+        "Locate anchor cell (R3, C2).",
+        "Move directly above to cell (R2, C2).",
+        "That cell holds a Red Drum with quantity 3."
+      ],
+      "results": {
+        "gemini-3.5-flash-lite": {
+          "model_answer": "2",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 2777.76
+        },
+        "gemini-flash-lite-latest": {
+          "model_answer": "2",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 2580.53
+        },
+        "gemini-3.1-flash-lite-preview": {
+          "model_answer": "3",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 7971.63
+        },
+        "gemini-3.1-flash-lite": {
+          "model_answer": "ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+          "is_correct": false,
+          "status": "error",
+          "error_message": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+          "latency_ms": 27775.78
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "model_answer": "",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 4417.49
+        },
+        "nvidia/nemotron-3.5-bolt-e4b": {
+          "model_answer": "15",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 1712.44
+        },
+        "heuristic-baseline": {
+          "model_answer": "0",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 13.53
+        }
+      }
+    },
+    {
+      "task_id": "task_002",
+      "family": "topology_graph",
+      "difficulty": "medium",
+      "image_url": "/api/batches/batch_s42_n33_3078a5/tasks/task_002/image",
+      "question": "Considering all directed paths from INGRESS to EGRESS (regardless of node status), what is the MAXIMUM total path latency in ms (sum of all node latencies plus all edge weights along the path)?",
+      "expected_answer": "209",
+      "reasoning_steps": [
+        "Enumerate directed paths from INGRESS to EGRESS (4 total).",
+        "Highest-latency path: INGRESS -> CDN-POP -> CACHE-R -> EVENT-BUS -> EGRESS.",
+        "Node latencies: [17, 7, 72, 47, 18].",
+        "Edge weights: [13, 3, 16, 16].",
+        "Total maximum latency = 209 ms."
+      ],
+      "results": {
+        "gemini-3.5-flash-lite": {
+          "model_answer": "185",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 4767.06
+        },
+        "gemini-flash-lite-latest": {
+          "model_answer": "212",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 6632.72
+        },
+        "gemini-3.1-flash-lite-preview": {
+          "model_answer": "ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+          "is_correct": false,
+          "status": "error",
+          "error_message": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+          "latency_ms": 27675.0
+        },
+        "gemini-3.1-flash-lite": {
+          "model_answer": "ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+          "is_correct": false,
+          "status": "error",
+          "error_message": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+          "latency_ms": 26484.48
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "model_answer": "",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 4573.72
+        },
+        "nvidia/nemotron-3.5-bolt-e4b": {
+          "model_answer": "58ms",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 1525.66
+        },
+        "heuristic-baseline": {
+          "model_answer": "209",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 30.8
+        }
+      }
+    },
+    {
+      "task_id": "task_003",
+      "family": "medical_monitor",
+      "difficulty": "easy",
+      "image_url": "/api/batches/batch_s42_n33_3078a5/tasks/task_003/image",
+      "question": "On the Lead II ECG waveform, how many labeled peaks (P1..P6) strictly exceed the 1.40 mV limit line?",
+      "expected_answer": "4",
+      "reasoning_steps": [
+        "Limit line = 1.40 mV.",
+        "Peaks above limit: ['P1', 'P2', 'P4', 'P6'].",
+        "Total count = 4."
+      ],
+      "results": {
+        "gemini-3.5-flash-lite": {
+          "model_answer": "4",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 1810.66
+        },
+        "gemini-flash-lite-latest": {
+          "model_answer": "4",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 2182.8
+        },
+        "gemini-3.1-flash-lite-preview": {
+          "model_answer": "4",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 14461.08
+        },
+        "gemini-3.1-flash-lite": {
+          "model_answer": "4",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 2438.29
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "model_answer": "4",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 9837.04
+        },
+        "nvidia/nemotron-3.5-bolt-e4b": {
+          "model_answer": "2",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 1399.49
+        },
+        "heuristic-baseline": {
+          "model_answer": "4",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 36.13
+        }
+      }
+    },
+    {
+      "task_id": "task_004",
+      "family": "invoice_doc",
+      "difficulty": "easy",
+      "image_url": "/api/batches/batch_s42_n33_3078a5/tasks/task_004/image",
+      "question": "What payment status stamp (`PAID`, `DUE`, or `OVERDUE`) appears on invoice INV-3796?",
+      "expected_answer": "OVERDUE",
+      "reasoning_steps": [
+        "Locate top-right status stamp on INV-3796.",
+        "Status stamp = OVERDUE."
+      ],
+      "results": {
+        "gemini-3.5-flash-lite": {
+          "model_answer": "OVERDUE",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 2033.87
+        },
+        "gemini-flash-lite-latest": {
+          "model_answer": "OVERDUE",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 1922.55
+        },
+        "gemini-3.1-flash-lite-preview": {
+          "model_answer": "OVERDUE",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 3281.66
+        },
+        "gemini-3.1-flash-lite": {
+          "model_answer": "OVERDUE",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 16295.08
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "model_answer": "OVERDUE",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 2240.72
+        },
+        "nvidia/nemotron-3.5-bolt-e4b": {
+          "model_answer": "OVERDUE",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 1076.44
+        },
+        "heuristic-baseline": {
+          "model_answer": "OVERDUE",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 16.51
+        }
+      }
+    },
+    {
+      "task_id": "task_005",
+      "family": "retail_shelf",
+      "difficulty": "hard",
+      "image_url": "/api/batches/batch_s42_n33_3078a5/tasks/task_005/image",
+      "question": "What is the total retail value (in USD $) of all stocked items on shelf `S3` after applying any `% OFF` stickers?",
+      "expected_answer": "26",
+      "reasoning_steps": [
+        "Items on S3: Coffee ($7), Tea ($8), Pasta ($11).",
+        "Total discounted shelf value = $26."
+      ],
+      "results": {
+        "gemini-3.5-flash-lite": {
+          "model_answer": "39.00",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 2075.87
+        },
+        "gemini-flash-lite-latest": {
+          "model_answer": "38.00",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 2182.73
+        },
+        "gemini-3.1-flash-lite-preview": {
+          "model_answer": "24.00",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 16764.92
+        },
+        "gemini-3.1-flash-lite": {
+          "model_answer": "ERROR: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+          "is_correct": false,
+          "status": "error",
+          "error_message": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+          "latency_ms": 14949.47
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "model_answer": "",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 3954.38
+        },
+        "nvidia/nemotron-3.5-bolt-e4b": {
+          "model_answer": "31.00",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 994.28
+        },
+        "heuristic-baseline": {
+          "model_answer": "24",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 19.21
+        }
+      }
+    },
+    {
+      "task_id": "task_007",
+      "family": "blueprint_cad",
+      "difficulty": "easy",
+      "image_url": "/api/batches/batch_s42_n33_3078a5/tasks/task_007/image",
+      "question": "What is the floor area (in square meters, m²) of 'Archive'?",
+      "expected_answer": "42",
+      "reasoning_steps": [
+        "Read dimensions of Archive: 7m × 6m.",
+        "Area = 7 * 6 = 42 m²."
+      ],
+      "results": {
+        "gemini-3.5-flash-lite": {
+          "model_answer": "42",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 1676.18
+        },
+        "gemini-flash-lite-latest": {
+          "model_answer": "42",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 2299.86
+        },
+        "gemini-3.1-flash-lite-preview": {
+          "model_answer": "ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+          "is_correct": false,
+          "status": "error",
+          "error_message": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+          "latency_ms": 14624.83
+        },
+        "gemini-3.1-flash-lite": {
+          "model_answer": "42",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 14317.34
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "model_answer": "42",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 1567.29
+        },
+        "nvidia/nemotron-3.5-bolt-e4b": {
+          "model_answer": "42",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 914.89
+        },
+        "heuristic-baseline": {
+          "model_answer": "42",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 33.06
+        }
+      }
+    },
+    {
+      "task_id": "task_009",
+      "family": "circuit_schematic",
+      "difficulty": "easy",
+      "image_url": "/api/batches/batch_s42_n33_3078a5/tasks/task_009/image",
+      "question": "Based on the switch states shown in the schematic (S1, S2), which single LED is energized (ON)?",
+      "expected_answer": "LED-B",
+      "reasoning_steps": [
+        "Check switch states: S1=OPEN, S2=CLOSED",
+        "Only switch S2 in branch B2 is CLOSED.",
+        "Therefore, LED-B is energized and ON."
+      ],
+      "results": {
+        "gemini-3.5-flash-lite": {
+          "model_answer": "LED-B",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 1734.2
+        },
+        "gemini-flash-lite-latest": {
+          "model_answer": "LED-B",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 2146.58
+        },
+        "gemini-3.1-flash-lite-preview": {
+          "model_answer": "ERROR: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+          "is_correct": false,
+          "status": "error",
+          "error_message": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+          "latency_ms": 15185.24
+        },
+        "gemini-3.1-flash-lite": {
+          "model_answer": "ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+          "is_correct": false,
+          "status": "error",
+          "error_message": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+          "latency_ms": 20717.5
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "model_answer": "LED-B",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 5901.08
+        },
+        "nvidia/nemotron-3.5-bolt-e4b": {
+          "model_answer": "LED-B",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 1116.09
+        },
+        "heuristic-baseline": {
+          "model_answer": "LED-B",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 33.7
+        }
+      }
+    },
+    {
+      "task_id": "task_012",
+      "family": "kanban_board",
+      "difficulty": "medium",
+      "image_url": "/api/batches/batch_s42_n33_3078a5/tasks/task_012/image",
+      "question": "What is the total Story Points (`pts`) assigned to `Alice` across all 4 columns?",
+      "expected_answer": "21",
+      "reasoning_steps": [
+        "Cards assigned to Alice: ENG-103 (5 pts), ENG-107 (3 pts), ENG-108 (5 pts), ENG-110 (8 pts).",
+        "Total story points = 21."
+      ],
+      "results": {
+        "gemini-3.5-flash-lite": {
+          "model_answer": "26",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 1811.87
+        },
+        "gemini-flash-lite-latest": {
+          "model_answer": "23",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 2266.65
+        },
+        "gemini-3.1-flash-lite-preview": {
+          "model_answer": "ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+          "is_correct": false,
+          "status": "error",
+          "error_message": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+          "latency_ms": 15465.28
+        },
+        "gemini-3.1-flash-lite": {
+          "model_answer": "ERROR: The read operation timed out",
+          "is_correct": false,
+          "status": "error",
+          "error_message": "The read operation timed out",
+          "latency_ms": 15509.65
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "model_answer": "21",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 3726.06
+        },
+        "nvidia/nemotron-3.5-bolt-e4b": {
+          "model_answer": "13",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 1058.6
+        },
+        "heuristic-baseline": {
+          "model_answer": "20",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 17.51
+        }
+      }
+    },
+    {
+      "task_id": "task_013",
+      "family": "financial_chart",
+      "difficulty": "easy",
+      "image_url": "/api/batches/batch_s42_n33_3078a5/tasks/task_013/image",
+      "question": "In the top Gross Throughput chart (VF-651), what is the exact Retail Core value (in k-ops) for period Q4-25?",
+      "expected_answer": "27",
+      "reasoning_steps": [
+        "Locate the top panel showing Gross Throughput (k-ops) for VF-651.",
+        "Find period 'Q4-25' on the horizontal axis and the 'Retail Core' bar series.",
+        "Read the bar value label for Retail Core in Q4-25: 27 k-ops."
+      ],
+      "results": {
+        "gemini-3.5-flash-lite": {
+          "model_answer": "27",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 2039.32
+        },
+        "gemini-flash-lite-latest": {
+          "model_answer": "27",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 2302.74
+        },
+        "gemini-3.1-flash-lite-preview": {
+          "model_answer": "ERROR: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+          "is_correct": false,
+          "status": "error",
+          "error_message": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+          "latency_ms": 15641.7
+        },
+        "gemini-3.1-flash-lite": {
+          "model_answer": "27",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 14229.55
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "model_answer": "27",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 2262.92
+        },
+        "nvidia/nemotron-3.5-bolt-e4b": {
+          "model_answer": "84",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 1313.69
+        },
+        "heuristic-baseline": {
+          "model_answer": "27",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 29.46
+        }
+      }
+    },
+    {
+      "task_id": "task_015",
+      "family": "traffic_scene",
+      "difficulty": "medium",
+      "image_url": "/api/batches/batch_s42_n33_3078a5/tasks/task_015/image",
+      "question": "Which road approach (`North`, `South`, `East`, or `West`) currently has the greatest number of vehicles?",
+      "expected_answer": "West",
+      "reasoning_steps": [
+        "Vehicle counts per approach: North=1, South=2, East=0, West=3.",
+        "Strict maximum approach = West (3 vehicles)."
+      ],
+      "results": {
+        "gemini-3.5-flash-lite": {
+          "model_answer": "West",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 1772.91
+        },
+        "gemini-flash-lite-latest": {
+          "model_answer": "West",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 2304.38
+        },
+        "gemini-3.1-flash-lite-preview": {
+          "model_answer": "West",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 1796.72
+        },
+        "gemini-3.1-flash-lite": {
+          "model_answer": "West",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 17370.84
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "model_answer": "",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 7939.39
+        },
+        "nvidia/nemotron-3.5-bolt-e4b": {
+          "model_answer": "1",
+          "is_correct": false,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 1049.55
+        },
+        "heuristic-baseline": {
+          "model_answer": "West",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 26.6
+        }
+      }
+    },
+    {
+      "task_id": "task_024",
+      "family": "visual_3d",
+      "difficulty": "easy",
+      "image_url": "/api/batches/batch_s42_n33_3078a5/tasks/task_024/image",
+      "question": "In this 3D telemetry cluster plot (3DS-607), how many data nodes belong to the 'Anomaly-Burst' cluster?",
+      "expected_answer": "4",
+      "reasoning_steps": [
+        "Inspect the legend for cluster 'Anomaly-Burst'.",
+        "Nodes in 'Anomaly-Burst': ['N7', 'N8', 'N9', 'N10'].",
+        "Count = 4."
+      ],
+      "results": {
+        "gemini-3.5-flash-lite": {
+          "model_answer": "4",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 2304.15
+        },
+        "gemini-flash-lite-latest": {
+          "model_answer": "4",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 1989.57
+        },
+        "gemini-3.1-flash-lite-preview": {
+          "model_answer": "ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+          "is_correct": false,
+          "status": "error",
+          "error_message": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+          "latency_ms": 21101.5
+        },
+        "gemini-3.1-flash-lite": {
+          "model_answer": "ERROR: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+          "is_correct": false,
+          "status": "error",
+          "error_message": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+          "latency_ms": 32298.76
+        },
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "model_answer": "4",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 4050.62
+        },
+        "nvidia/nemotron-3.5-bolt-e4b": {
+          "model_answer": "4",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 1661.17
+        },
+        "heuristic-baseline": {
+          "model_answer": "4",
+          "is_correct": true,
+          "status": "ok",
+          "error_message": null,
+          "latency_ms": 26.93
+        }
+      }
+    }
+  ],
+  "adversarial_failure_count": 23,
+  "adversarial_failures": [
+    {
+      "task_id": "task_001",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "family": "spatial_grid",
+      "difficulty": "medium",
+      "question_type": "relative_above_right",
+      "question": "What is the quantity of the item located directly above cell (R3, C2)?",
+      "expected_answer": "3",
+      "model_answer": "2",
+      "normalized_expected": "3",
+      "normalized_model": "2",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 2777.76,
+      "reasoning_steps": [
+        "Locate anchor cell (R3, C2).",
+        "Move directly above to cell (R2, C2).",
+        "That cell holds a Red Drum with quantity 3."
+      ],
+      "raw_response": "2",
+      "error": null
+    },
+    {
+      "task_id": "task_002",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "family": "topology_graph",
+      "difficulty": "medium",
+      "question_type": "max_path_latency",
+      "question": "Considering all directed paths from INGRESS to EGRESS (regardless of node status), what is the MAXIMUM total path latency in ms (sum of all node latencies plus all edge weights along the path)?",
+      "expected_answer": "209",
+      "model_answer": "185",
+      "normalized_expected": "209",
+      "normalized_model": "185",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 4767.06,
+      "reasoning_steps": [
+        "Enumerate directed paths from INGRESS to EGRESS (4 total).",
+        "Highest-latency path: INGRESS -> CDN-POP -> CACHE-R -> EVENT-BUS -> EGRESS.",
+        "Node latencies: [17, 7, 72, 47, 18].",
+        "Edge weights: [13, 3, 16, 16].",
+        "Total maximum latency = 209 ms."
+      ],
+      "raw_response": "185",
+      "error": null
+    },
+    {
+      "task_id": "task_005",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "family": "retail_shelf",
+      "difficulty": "hard",
+      "question_type": "shelf_discounted_total",
+      "question": "What is the total retail value (in USD $) of all stocked items on shelf `S3` after applying any `% OFF` stickers?",
+      "expected_answer": "26",
+      "model_answer": "39.00",
+      "normalized_expected": "26",
+      "normalized_model": "39",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 2075.87,
+      "reasoning_steps": [
+        "Items on S3: Coffee ($7), Tea ($8), Pasta ($11).",
+        "Total discounted shelf value = $26."
+      ],
+      "raw_response": "39.00",
+      "error": null
+    },
+    {
+      "task_id": "task_012",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "family": "kanban_board",
+      "difficulty": "medium",
+      "question_type": "assignee_story_points",
+      "question": "What is the total Story Points (`pts`) assigned to `Alice` across all 4 columns?",
+      "expected_answer": "21",
+      "model_answer": "26",
+      "normalized_expected": "21",
+      "normalized_model": "26",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 1811.87,
+      "reasoning_steps": [
+        "Cards assigned to Alice: ENG-103 (5 pts), ENG-107 (3 pts), ENG-108 (5 pts), ENG-110 (8 pts).",
+        "Total story points = 21."
+      ],
+      "raw_response": "26",
+      "error": null
+    },
+    {
+      "task_id": "task_001",
+      "model": "gemini-flash-lite-latest",
+      "provider": "gemini",
+      "family": "spatial_grid",
+      "difficulty": "medium",
+      "question_type": "relative_above_right",
+      "question": "What is the quantity of the item located directly above cell (R3, C2)?",
+      "expected_answer": "3",
+      "model_answer": "2",
+      "normalized_expected": "3",
+      "normalized_model": "2",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 2580.53,
+      "reasoning_steps": [
+        "Locate anchor cell (R3, C2).",
+        "Move directly above to cell (R2, C2).",
+        "That cell holds a Red Drum with quantity 3."
+      ],
+      "raw_response": "2",
+      "error": null
+    },
+    {
+      "task_id": "task_002",
+      "model": "gemini-flash-lite-latest",
+      "provider": "gemini",
+      "family": "topology_graph",
+      "difficulty": "medium",
+      "question_type": "max_path_latency",
+      "question": "Considering all directed paths from INGRESS to EGRESS (regardless of node status), what is the MAXIMUM total path latency in ms (sum of all node latencies plus all edge weights along the path)?",
+      "expected_answer": "209",
+      "model_answer": "212",
+      "normalized_expected": "209",
+      "normalized_model": "212",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 6632.72,
+      "reasoning_steps": [
+        "Enumerate directed paths from INGRESS to EGRESS (4 total).",
+        "Highest-latency path: INGRESS -> CDN-POP -> CACHE-R -> EVENT-BUS -> EGRESS.",
+        "Node latencies: [17, 7, 72, 47, 18].",
+        "Edge weights: [13, 3, 16, 16].",
+        "Total maximum latency = 209 ms."
+      ],
+      "raw_response": "To find the maximum total path latency from INGRESS to EGRESS, we need to calculate the total latency (sum of node latencies and edge weights) for every possible path and find the maximum.\n\nLet's list all possible paths from `INGRESS` to `EGRESS`:\n\n**1. INGRESS -> WAF-1 -> AUTH-SVC -> BILL-SVC -> EGRESS**\n*   Node latencies: `INGRESS` (17) + `WAF-1` (14) + `AUTH-SVC` (9) + `BILL-SVC` (64) + `EGRESS` (18) = 122 ms\n*   Edge weights: `INGRESS` -> `WAF-1` (18) + `WAF-1` -> `AUTH-SVC` (20) + `AUTH-SVC` -> `BILL-SVC` (17) + `BILL-SVC` -> `EGRESS` (11) = 66 ms\n*   Total path latency = 122 + 66 = **188 ms**\n\n**2. INGRESS -> WAF-1 -> ROUTER-A -> EVENT-BUS -> EGRESS**\n*   Node latencies: `INGRESS` (17) + `WAF-1` (14) + `ROUTER-A` (38) + `EVENT-BUS` (47) + `EGRESS` (18) = 134 ms\n*   Edge weights: `INGRESS` -> `WAF-1` (18) + `WAF-1` -> `ROUTER-A` (9) + `ROUTER-A` -> `EVENT-BUS` (2) + `EVENT-BUS` -> `EGRESS` (16) = 45 ms\n*   Total path latency = 134 + 45 = **179 ms**\n\n**3. INGRESS -> WAF-1 -> ROUTER-A -> BILL-SVC -> EGRESS**\n*   Node latencies: `INGRESS` (17) + `WAF-1` (14) + `ROUTER-A` (38) + `BILL-SVC` (64) + `EGRESS` (18) = 151 ms\n*   Edge weights: `INGRESS` -> `WAF-1` (18) + `WAF-1` -> `ROUTER-A` (9) + `ROUTER-A` -> `BILL-SVC` (16) + `BILL-SVC` -> `EGRESS` (11) = 54 ms\n*   Total path latency = 151 + 54 = **205 ms**\n\n**4. INGRESS -> CDN-POP -> CACHE-R -> BILL-SVC -> EGRESS**\n*   Node latencies: `INGRESS` (17) + `CDN-POP` (7) + `CACHE-R` (72) + `BILL-SVC` (64) + `EGRESS` (18) = 178 ms\n*   Edge weights: `INGRESS` -> `CDN-POP` (13) + `CDN-POP` -> `CACHE-R` (3) + `CACHE-R` -> `BILL-SVC` (7) + `BILL-SVC` -> `EGRESS` (11) = 34 ms\n*   Total path latency = 178 + 34 = **212 ms**\n\n**5. INGRESS -> CDN-POP -> CACHE-R -> EVENT-BUS -> EGRESS**\n*   Node latencies: `INGRESS` (17) + `CDN-POP` (7) + `CACHE-R` (72) + `EVENT-BUS` (47) + `EGRESS` (18) = 161 ms\n*   Edge weights: `INGRESS` -> `CDN-POP` (13) + `CDN-POP` -> `CACHE-R` (3) + `CACHE-R` -> `EVENT-BUS` (16) + `EVENT-BUS` -> `EGRESS` (16) = 48 ms\n*   Total path latency = 161 + 48 = **209 ms**\n\n**6. INGRESS -> CDN-POP -> ROUTER-A -> EVENT-BUS -> EGRESS**\n*   Node latencies: `INGRESS` (17) + `CDN-POP` (7) + `ROUTER-A` (38) + `EVENT-BUS` (47) + `EGRESS` (18) = 127 ms\n*   Edge weights: `INGRESS` -> `CDN-POP` (13) + `CDN-POP` -> `ROUTER-A` (3 [wait, let's trace carefully: CDN-POP to ROUTER-A has edge weight 3]) + `ROUTER-A` -> `EVENT-BUS` (2) + `EVENT-BUS` -> `EGRESS` (16) = 34 ms\n    *   *Correction*: Let's re-verify the edges from CDN-POP. CDN-POP connects to CACHE-R (3ms) and ROUTER-A (edge goes up to CACHE-R with 3ms, and another goes to ROUTER-A? Let's check: CDN-POP has edges going to CACHE-R (3ms) and ROUTER-A? No, the line with 3ms goes from CDN-POP to CACHE-R. Wait, looking closely at the label 3ms: it's on the edge from CDN-POP to CACHE-R. The edge from CDN-POP to ROUTER-A doesn't have an explicit label, wait, let's trace: CDN-POP connects to CACHE-R (3ms) and ROUTER-A (no, wait, 3ms is between CDN-POP and CACHE-R). Let's re-verify all paths:\n\nLet's carefully sum Node + Edge for each distinct path:\n\nPath A (via WAF-1 -> AUTH-SVC -> BILL-SVC):\n- Nodes: 17 + 14 + 9 + 64 + 18 = 122\n- Edges: 18 + 20 + 17 + 11 = 66\n- Total: 188\n\nPath B (via WAF-1 -> ROUTER-A -> EVENT-BUS):\n- Nodes: 17 + 14 + 38 + 47 + 18 = 134\n- Edges: 18 + 9 + 2 + 16 = 45\n- Total: 179\n\nPath C (via WAF-1 -> ROUTER-A -> BILL-SVC):\n- Nodes: 17 + 14 + 38 + 64 + 18 = 151\n- Edges: 18 + 9 + 16 + 11 = 54\n- Total: 205\n\nPath D (via CDN-POP -> CACHE-R -> BILL-SVC):\n- Nodes: 17 + 7 + 72 + 64 + 18 = 178\n- Edges: 13 + 3 + 7 + 11 = 34\n- Total: 212\n\nPath E (via CDN-POP -> CACHE-R -> EVENT-BUS):\n- Nodes: 17 + 7 + 72 + 47 + 18 = 161\n- Edges: 13 + 3 + 16 + 16 = 48\n- Total: 209\n\nPath F (via CDN-POP -> ROUTER-A -> EVENT-BUS):\n- Nodes: 17 + 7 + 38 + 47 + 18 = 127\n- Edges: 13 + [no direct edge CDN-POP to ROUTER-A? Wait, CDN-POP connects to CACHE-R (3ms) and the line continues to ROUTER-A? Ah, CDN-POP connects to CACHE-R, and from CACHE-R it connects to ROUTER-A? No, let's look at lines:]\n  - INGRESS splits to WAF-1 (18ms) and CDN-POP (13ms).\n  - WAF-1 connects to AUTH-SVC (20ms) and ROUTER-A (9ms).\n  - CDN-POP connects to CACHE-R (3ms) and ROUTER-A? No, the line from CDN-POP goes to CACHE-R (3ms). From CACHE-R, lines go to BILL-SVC (7ms), EVENT-BUS (16ms), and ROUTER-A? Wait, let's trace lines from CACHE-R:\n    - Up-right to BILL-SVC (7ms)\n    - Down-right to EVENT-BUS (16ms)\n    - Wait, does CACHE-R connect to ROUTER-A? No, ROUTER-A is below CACHE-R.\n    - Let's trace CDN-POP: goes to CACHE-R (3ms) and ROUTER-A? The line with 3ms goes from CDN-POP up to CACHE-R. Another line goes from WAF-1 down to CACHE-R (9ms).\n    - Let's trace ROUTER-A: connected from WAF-1 (9ms) and CDN-POP? No, CDN-POP connects to CACHE-R (3ms). Wait, does CDN-POP connect to ROUTER-A? There is a line from CDN-POP to ROUTER-A? No, the line from CDN-POP goes to CACHE-R.\n    - Let's re-verify all valid paths from INGRESS to EGRESS:\n      1. INGRESS -> WAF-1 -> AUTH-SVC -> BILL-SVC -> EGRESS (188)\n      2. INGRESS -> WAF-1 -> ROUTER-A -> EVENT-BUS -> EGRESS (179)\n      3. INGRESS -> WAF-1 -> ROUTER-A -> BILL-SVC -> EGRESS (205)\n      4. INGRESS -> CDN-POP -> CACHE-R -> BILL-SVC -> EGRESS (212)\n      5. INGRESS -> CDN-POP -> CACHE-R -> EVENT-BUS -> EGRESS (209)\n\nComparing Path D (212) and Path E (209) and Path C (205):\nPath D has:\n- Nodes: 17 (INGRESS) + 7 (CDN-POP) + 72 (CACHE-R) + 64 (BILL-SVC) + 18 (EGRESS) = 178\n- Edges: 13 (INGRESS->CDN-POP) + 3 (CDN-POP->CACHE-R) + 7 (CACHE-R->BILL-SVC) + 11 (BILL-SVC->EGRESS) = 34\n- Total = 178 + 34 = 212.\n\n212",
+      "error": null
+    },
+    {
+      "task_id": "task_005",
+      "model": "gemini-flash-lite-latest",
+      "provider": "gemini",
+      "family": "retail_shelf",
+      "difficulty": "hard",
+      "question_type": "shelf_discounted_total",
+      "question": "What is the total retail value (in USD $) of all stocked items on shelf `S3` after applying any `% OFF` stickers?",
+      "expected_answer": "26",
+      "model_answer": "38.00",
+      "normalized_expected": "26",
+      "normalized_model": "38",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 2182.73,
+      "reasoning_steps": [
+        "Items on S3: Coffee ($7), Tea ($8), Pasta ($11).",
+        "Total discounted shelf value = $26."
+      ],
+      "raw_response": "38.00",
+      "error": null
+    },
+    {
+      "task_id": "task_012",
+      "model": "gemini-flash-lite-latest",
+      "provider": "gemini",
+      "family": "kanban_board",
+      "difficulty": "medium",
+      "question_type": "assignee_story_points",
+      "question": "What is the total Story Points (`pts`) assigned to `Alice` across all 4 columns?",
+      "expected_answer": "21",
+      "model_answer": "23",
+      "normalized_expected": "21",
+      "normalized_model": "23",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 2266.65,
+      "reasoning_steps": [
+        "Cards assigned to Alice: ENG-103 (5 pts), ENG-107 (3 pts), ENG-108 (5 pts), ENG-110 (8 pts).",
+        "Total story points = 21."
+      ],
+      "raw_response": "23",
+      "error": null
+    },
+    {
+      "task_id": "task_005",
+      "model": "gemini-3.1-flash-lite-preview",
+      "provider": "gemini",
+      "family": "retail_shelf",
+      "difficulty": "hard",
+      "question_type": "shelf_discounted_total",
+      "question": "What is the total retail value (in USD $) of all stocked items on shelf `S3` after applying any `% OFF` stickers?",
+      "expected_answer": "26",
+      "model_answer": "24.00",
+      "normalized_expected": "26",
+      "normalized_model": "24",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 16764.92,
+      "reasoning_steps": [
+        "Items on S3: Coffee ($7), Tea ($8), Pasta ($11).",
+        "Total discounted shelf value = $26."
+      ],
+      "raw_response": "24.00",
+      "error": null
+    },
+    {
+      "task_id": "task_001",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provider": "nvidia",
+      "family": "spatial_grid",
+      "difficulty": "medium",
+      "question_type": "relative_above_right",
+      "question": "What is the quantity of the item located directly above cell (R3, C2)?",
+      "expected_answer": "3",
+      "model_answer": "",
+      "normalized_expected": "3",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 4417.49,
+      "reasoning_steps": [
+        "Locate anchor cell (R3, C2).",
+        "Move directly above to cell (R2, C2).",
+        "That cell holds a Red Drum with quantity 3."
+      ],
+      "raw_response": "",
+      "error": null
+    },
+    {
+      "task_id": "task_002",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provider": "nvidia",
+      "family": "topology_graph",
+      "difficulty": "medium",
+      "question_type": "max_path_latency",
+      "question": "Considering all directed paths from INGRESS to EGRESS (regardless of node status), what is the MAXIMUM total path latency in ms (sum of all node latencies plus all edge weights along the path)?",
+      "expected_answer": "209",
+      "model_answer": "",
+      "normalized_expected": "209",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 4573.72,
+      "reasoning_steps": [
+        "Enumerate directed paths from INGRESS to EGRESS (4 total).",
+        "Highest-latency path: INGRESS -> CDN-POP -> CACHE-R -> EVENT-BUS -> EGRESS.",
+        "Node latencies: [17, 7, 72, 47, 18].",
+        "Edge weights: [13, 3, 16, 16].",
+        "Total maximum latency = 209 ms."
+      ],
+      "raw_response": "",
+      "error": null
+    },
+    {
+      "task_id": "task_005",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provider": "nvidia",
+      "family": "retail_shelf",
+      "difficulty": "hard",
+      "question_type": "shelf_discounted_total",
+      "question": "What is the total retail value (in USD $) of all stocked items on shelf `S3` after applying any `% OFF` stickers?",
+      "expected_answer": "26",
+      "model_answer": "",
+      "normalized_expected": "26",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 3954.38,
+      "reasoning_steps": [
+        "Items on S3: Coffee ($7), Tea ($8), Pasta ($11).",
+        "Total discounted shelf value = $26."
+      ],
+      "raw_response": "",
+      "error": null
+    },
+    {
+      "task_id": "task_015",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provider": "nvidia",
+      "family": "traffic_scene",
+      "difficulty": "medium",
+      "question_type": "busiest_approach",
+      "question": "Which road approach (`North`, `South`, `East`, or `West`) currently has the greatest number of vehicles?",
+      "expected_answer": "West",
+      "model_answer": "",
+      "normalized_expected": "WEST",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 7939.39,
+      "reasoning_steps": [
+        "Vehicle counts per approach: North=1, South=2, East=0, West=3.",
+        "Strict maximum approach = West (3 vehicles)."
+      ],
+      "raw_response": "",
+      "error": null
+    },
+    {
+      "task_id": "task_001",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "spatial_grid",
+      "difficulty": "medium",
+      "question_type": "relative_above_right",
+      "question": "What is the quantity of the item located directly above cell (R3, C2)?",
+      "expected_answer": "3",
+      "model_answer": "15",
+      "normalized_expected": "3",
+      "normalized_model": "15",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 1712.44,
+      "reasoning_steps": [
+        "Locate anchor cell (R3, C2).",
+        "Move directly above to cell (R2, C2).",
+        "That cell holds a Red Drum with quantity 3."
+      ],
+      "raw_response": "15",
+      "error": null
+    },
+    {
+      "task_id": "task_002",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "topology_graph",
+      "difficulty": "medium",
+      "question_type": "max_path_latency",
+      "question": "Considering all directed paths from INGRESS to EGRESS (regardless of node status), what is the MAXIMUM total path latency in ms (sum of all node latencies plus all edge weights along the path)?",
+      "expected_answer": "209",
+      "model_answer": "58ms",
+      "normalized_expected": "209",
+      "normalized_model": "58",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 1525.66,
+      "reasoning_steps": [
+        "Enumerate directed paths from INGRESS to EGRESS (4 total).",
+        "Highest-latency path: INGRESS -> CDN-POP -> CACHE-R -> EVENT-BUS -> EGRESS.",
+        "Node latencies: [17, 7, 72, 47, 18].",
+        "Edge weights: [13, 3, 16, 16].",
+        "Total maximum latency = 209 ms."
+      ],
+      "raw_response": "58ms",
+      "error": null
+    },
+    {
+      "task_id": "task_003",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "medical_monitor",
+      "difficulty": "easy",
+      "question_type": "count_peaks_above",
+      "question": "On the Lead II ECG waveform, how many labeled peaks (P1..P6) strictly exceed the 1.40 mV limit line?",
+      "expected_answer": "4",
+      "model_answer": "2",
+      "normalized_expected": "4",
+      "normalized_model": "2",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 1399.49,
+      "reasoning_steps": [
+        "Limit line = 1.40 mV.",
+        "Peaks above limit: ['P1', 'P2', 'P4', 'P6'].",
+        "Total count = 4."
+      ],
+      "raw_response": "2",
+      "error": null
+    },
+    {
+      "task_id": "task_005",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "retail_shelf",
+      "difficulty": "hard",
+      "question_type": "shelf_discounted_total",
+      "question": "What is the total retail value (in USD $) of all stocked items on shelf `S3` after applying any `% OFF` stickers?",
+      "expected_answer": "26",
+      "model_answer": "31.00",
+      "normalized_expected": "26",
+      "normalized_model": "31",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 994.28,
+      "reasoning_steps": [
+        "Items on S3: Coffee ($7), Tea ($8), Pasta ($11).",
+        "Total discounted shelf value = $26."
+      ],
+      "raw_response": "31.00",
+      "error": null
+    },
+    {
+      "task_id": "task_012",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "kanban_board",
+      "difficulty": "medium",
+      "question_type": "assignee_story_points",
+      "question": "What is the total Story Points (`pts`) assigned to `Alice` across all 4 columns?",
+      "expected_answer": "21",
+      "model_answer": "13",
+      "normalized_expected": "21",
+      "normalized_model": "13",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 1058.6,
+      "reasoning_steps": [
+        "Cards assigned to Alice: ENG-103 (5 pts), ENG-107 (3 pts), ENG-108 (5 pts), ENG-110 (8 pts).",
+        "Total story points = 21."
+      ],
+      "raw_response": "13",
+      "error": null
+    },
+    {
+      "task_id": "task_013",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "financial_chart",
+      "difficulty": "easy",
+      "question_type": "exact_lookup",
+      "question": "In the top Gross Throughput chart (VF-651), what is the exact Retail Core value (in k-ops) for period Q4-25?",
+      "expected_answer": "27",
+      "model_answer": "84",
+      "normalized_expected": "27",
+      "normalized_model": "84",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 1313.69,
+      "reasoning_steps": [
+        "Locate the top panel showing Gross Throughput (k-ops) for VF-651.",
+        "Find period 'Q4-25' on the horizontal axis and the 'Retail Core' bar series.",
+        "Read the bar value label for Retail Core in Q4-25: 27 k-ops."
+      ],
+      "raw_response": "84",
+      "error": null
+    },
+    {
+      "task_id": "task_015",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "traffic_scene",
+      "difficulty": "medium",
+      "question_type": "busiest_approach",
+      "question": "Which road approach (`North`, `South`, `East`, or `West`) currently has the greatest number of vehicles?",
+      "expected_answer": "West",
+      "model_answer": "1",
+      "normalized_expected": "WEST",
+      "normalized_model": "1",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 1049.55,
+      "reasoning_steps": [
+        "Vehicle counts per approach: North=1, South=2, East=0, West=3.",
+        "Strict maximum approach = West (3 vehicles)."
+      ],
+      "raw_response": "1",
+      "error": null
+    },
+    {
+      "task_id": "task_001",
+      "model": "heuristic-baseline",
+      "provider": "offline",
+      "family": "spatial_grid",
+      "difficulty": "medium",
+      "question_type": "relative_above_right",
+      "question": "What is the quantity of the item located directly above cell (R3, C2)?",
+      "expected_answer": "3",
+      "model_answer": "0",
+      "normalized_expected": "3",
+      "normalized_model": "0",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 13.53,
+      "reasoning_steps": [
+        "Locate anchor cell (R3, C2).",
+        "Move directly above to cell (R2, C2).",
+        "That cell holds a Red Drum with quantity 3."
+      ],
+      "raw_response": "[heuristic-baseline] Miscounted dense visual elements / read adjacent bar -> 0",
+      "error": null
+    },
+    {
+      "task_id": "task_005",
+      "model": "heuristic-baseline",
+      "provider": "offline",
+      "family": "retail_shelf",
+      "difficulty": "hard",
+      "question_type": "shelf_discounted_total",
+      "question": "What is the total retail value (in USD $) of all stocked items on shelf `S3` after applying any `% OFF` stickers?",
+      "expected_answer": "26",
+      "model_answer": "24",
+      "normalized_expected": "26",
+      "normalized_model": "24",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 19.21,
+      "reasoning_steps": [
+        "Items on S3: Coffee ($7), Tea ($8), Pasta ($11).",
+        "Total discounted shelf value = $26."
+      ],
+      "raw_response": "[heuristic-baseline] Miscounted dense visual elements / read adjacent bar -> 24",
+      "error": null
+    },
+    {
+      "task_id": "task_012",
+      "model": "heuristic-baseline",
+      "provider": "offline",
+      "family": "kanban_board",
+      "difficulty": "medium",
+      "question_type": "assignee_story_points",
+      "question": "What is the total Story Points (`pts`) assigned to `Alice` across all 4 columns?",
+      "expected_answer": "21",
+      "model_answer": "20",
+      "normalized_expected": "21",
+      "normalized_model": "20",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 17.51,
+      "reasoning_steps": [
+        "Cards assigned to Alice: ENG-103 (5 pts), ENG-107 (3 pts), ENG-108 (5 pts), ENG-110 (8 pts).",
+        "Total story points = 21."
+      ],
+      "raw_response": "[heuristic-baseline] Miscounted dense visual elements / read adjacent bar -> 20",
+      "error": null
+    }
+  ],
+  "results": [
+    {
+      "task_id": "task_001",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "family": "spatial_grid",
+      "difficulty": "medium",
+      "question_type": "relative_above_right",
+      "question": "What is the quantity of the item located directly above cell (R3, C2)?",
+      "expected_answer": "3",
+      "model_answer": "2",
+      "normalized_expected": "3",
+      "normalized_model": "2",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 2777.76,
+      "reasoning_steps": [
+        "Locate anchor cell (R3, C2).",
+        "Move directly above to cell (R2, C2).",
+        "That cell holds a Red Drum with quantity 3."
+      ],
+      "raw_response": "2",
+      "error": null
+    },
+    {
+      "task_id": "task_002",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "family": "topology_graph",
+      "difficulty": "medium",
+      "question_type": "max_path_latency",
+      "question": "Considering all directed paths from INGRESS to EGRESS (regardless of node status), what is the MAXIMUM total path latency in ms (sum of all node latencies plus all edge weights along the path)?",
+      "expected_answer": "209",
+      "model_answer": "185",
+      "normalized_expected": "209",
+      "normalized_model": "185",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 4767.06,
+      "reasoning_steps": [
+        "Enumerate directed paths from INGRESS to EGRESS (4 total).",
+        "Highest-latency path: INGRESS -> CDN-POP -> CACHE-R -> EVENT-BUS -> EGRESS.",
+        "Node latencies: [17, 7, 72, 47, 18].",
+        "Edge weights: [13, 3, 16, 16].",
+        "Total maximum latency = 209 ms."
+      ],
+      "raw_response": "185",
+      "error": null
+    },
+    {
+      "task_id": "task_003",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "family": "medical_monitor",
+      "difficulty": "easy",
+      "question_type": "count_peaks_above",
+      "question": "On the Lead II ECG waveform, how many labeled peaks (P1..P6) strictly exceed the 1.40 mV limit line?",
+      "expected_answer": "4",
+      "model_answer": "4",
+      "normalized_expected": "4",
+      "normalized_model": "4",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 1810.66,
+      "reasoning_steps": [
+        "Limit line = 1.40 mV.",
+        "Peaks above limit: ['P1', 'P2', 'P4', 'P6'].",
+        "Total count = 4."
+      ],
+      "raw_response": "4",
+      "error": null
+    },
+    {
+      "task_id": "task_004",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "family": "invoice_doc",
+      "difficulty": "easy",
+      "question_type": "invoice_stamp_lookup",
+      "question": "What payment status stamp (`PAID`, `DUE`, or `OVERDUE`) appears on invoice INV-3796?",
+      "expected_answer": "OVERDUE",
+      "model_answer": "OVERDUE",
+      "normalized_expected": "OVERDUE",
+      "normalized_model": "OVERDUE",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 2033.87,
+      "reasoning_steps": [
+        "Locate top-right status stamp on INV-3796.",
+        "Status stamp = OVERDUE."
+      ],
+      "raw_response": "OVERDUE",
+      "error": null
+    },
+    {
+      "task_id": "task_005",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "family": "retail_shelf",
+      "difficulty": "hard",
+      "question_type": "shelf_discounted_total",
+      "question": "What is the total retail value (in USD $) of all stocked items on shelf `S3` after applying any `% OFF` stickers?",
+      "expected_answer": "26",
+      "model_answer": "39.00",
+      "normalized_expected": "26",
+      "normalized_model": "39",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 2075.87,
+      "reasoning_steps": [
+        "Items on S3: Coffee ($7), Tea ($8), Pasta ($11).",
+        "Total discounted shelf value = $26."
+      ],
+      "raw_response": "39.00",
+      "error": null
+    },
+    {
+      "task_id": "task_007",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "family": "blueprint_cad",
+      "difficulty": "easy",
+      "question_type": "room_area_lookup",
+      "question": "What is the floor area (in square meters, m²) of 'Archive'?",
+      "expected_answer": "42",
+      "model_answer": "42",
+      "normalized_expected": "42",
+      "normalized_model": "42",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 1676.18,
+      "reasoning_steps": [
+        "Read dimensions of Archive: 7m × 6m.",
+        "Area = 7 * 6 = 42 m²."
+      ],
+      "raw_response": "42",
+      "error": null
+    },
+    {
+      "task_id": "task_009",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "family": "circuit_schematic",
+      "difficulty": "easy",
+      "question_type": "active_led_lookup",
+      "question": "Based on the switch states shown in the schematic (S1, S2), which single LED is energized (ON)?",
+      "expected_answer": "LED-B",
+      "model_answer": "LED-B",
+      "normalized_expected": "LED-B",
+      "normalized_model": "LED-B",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 1734.2,
+      "reasoning_steps": [
+        "Check switch states: S1=OPEN, S2=CLOSED",
+        "Only switch S2 in branch B2 is CLOSED.",
+        "Therefore, LED-B is energized and ON."
+      ],
+      "raw_response": "LED-B",
+      "error": null
+    },
+    {
+      "task_id": "task_012",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "family": "kanban_board",
+      "difficulty": "medium",
+      "question_type": "assignee_story_points",
+      "question": "What is the total Story Points (`pts`) assigned to `Alice` across all 4 columns?",
+      "expected_answer": "21",
+      "model_answer": "26",
+      "normalized_expected": "21",
+      "normalized_model": "26",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 1811.87,
+      "reasoning_steps": [
+        "Cards assigned to Alice: ENG-103 (5 pts), ENG-107 (3 pts), ENG-108 (5 pts), ENG-110 (8 pts).",
+        "Total story points = 21."
+      ],
+      "raw_response": "26",
+      "error": null
+    },
+    {
+      "task_id": "task_013",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "family": "financial_chart",
+      "difficulty": "easy",
+      "question_type": "exact_lookup",
+      "question": "In the top Gross Throughput chart (VF-651), what is the exact Retail Core value (in k-ops) for period Q4-25?",
+      "expected_answer": "27",
+      "model_answer": "27",
+      "normalized_expected": "27",
+      "normalized_model": "27",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 2039.32,
+      "reasoning_steps": [
+        "Locate the top panel showing Gross Throughput (k-ops) for VF-651.",
+        "Find period 'Q4-25' on the horizontal axis and the 'Retail Core' bar series.",
+        "Read the bar value label for Retail Core in Q4-25: 27 k-ops."
+      ],
+      "raw_response": "27",
+      "error": null
+    },
+    {
+      "task_id": "task_015",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "family": "traffic_scene",
+      "difficulty": "medium",
+      "question_type": "busiest_approach",
+      "question": "Which road approach (`North`, `South`, `East`, or `West`) currently has the greatest number of vehicles?",
+      "expected_answer": "West",
+      "model_answer": "West",
+      "normalized_expected": "WEST",
+      "normalized_model": "WEST",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 1772.91,
+      "reasoning_steps": [
+        "Vehicle counts per approach: North=1, South=2, East=0, West=3.",
+        "Strict maximum approach = West (3 vehicles)."
+      ],
+      "raw_response": "West",
+      "error": null
+    },
+    {
+      "task_id": "task_024",
+      "model": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "family": "visual_3d",
+      "difficulty": "easy",
+      "question_type": "3d_cluster_count",
+      "question": "In this 3D telemetry cluster plot (3DS-607), how many data nodes belong to the 'Anomaly-Burst' cluster?",
+      "expected_answer": "4",
+      "model_answer": "4",
+      "normalized_expected": "4",
+      "normalized_model": "4",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 2304.15,
+      "reasoning_steps": [
+        "Inspect the legend for cluster 'Anomaly-Burst'.",
+        "Nodes in 'Anomaly-Burst': ['N7', 'N8', 'N9', 'N10'].",
+        "Count = 4."
+      ],
+      "raw_response": "4",
+      "error": null
+    },
+    {
+      "task_id": "task_001",
+      "model": "gemini-flash-lite-latest",
+      "provider": "gemini",
+      "family": "spatial_grid",
+      "difficulty": "medium",
+      "question_type": "relative_above_right",
+      "question": "What is the quantity of the item located directly above cell (R3, C2)?",
+      "expected_answer": "3",
+      "model_answer": "2",
+      "normalized_expected": "3",
+      "normalized_model": "2",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 2580.53,
+      "reasoning_steps": [
+        "Locate anchor cell (R3, C2).",
+        "Move directly above to cell (R2, C2).",
+        "That cell holds a Red Drum with quantity 3."
+      ],
+      "raw_response": "2",
+      "error": null
+    },
+    {
+      "task_id": "task_002",
+      "model": "gemini-flash-lite-latest",
+      "provider": "gemini",
+      "family": "topology_graph",
+      "difficulty": "medium",
+      "question_type": "max_path_latency",
+      "question": "Considering all directed paths from INGRESS to EGRESS (regardless of node status), what is the MAXIMUM total path latency in ms (sum of all node latencies plus all edge weights along the path)?",
+      "expected_answer": "209",
+      "model_answer": "212",
+      "normalized_expected": "209",
+      "normalized_model": "212",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 6632.72,
+      "reasoning_steps": [
+        "Enumerate directed paths from INGRESS to EGRESS (4 total).",
+        "Highest-latency path: INGRESS -> CDN-POP -> CACHE-R -> EVENT-BUS -> EGRESS.",
+        "Node latencies: [17, 7, 72, 47, 18].",
+        "Edge weights: [13, 3, 16, 16].",
+        "Total maximum latency = 209 ms."
+      ],
+      "raw_response": "To find the maximum total path latency from INGRESS to EGRESS, we need to calculate the total latency (sum of node latencies and edge weights) for every possible path and find the maximum.\n\nLet's list all possible paths from `INGRESS` to `EGRESS`:\n\n**1. INGRESS -> WAF-1 -> AUTH-SVC -> BILL-SVC -> EGRESS**\n*   Node latencies: `INGRESS` (17) + `WAF-1` (14) + `AUTH-SVC` (9) + `BILL-SVC` (64) + `EGRESS` (18) = 122 ms\n*   Edge weights: `INGRESS` -> `WAF-1` (18) + `WAF-1` -> `AUTH-SVC` (20) + `AUTH-SVC` -> `BILL-SVC` (17) + `BILL-SVC` -> `EGRESS` (11) = 66 ms\n*   Total path latency = 122 + 66 = **188 ms**\n\n**2. INGRESS -> WAF-1 -> ROUTER-A -> EVENT-BUS -> EGRESS**\n*   Node latencies: `INGRESS` (17) + `WAF-1` (14) + `ROUTER-A` (38) + `EVENT-BUS` (47) + `EGRESS` (18) = 134 ms\n*   Edge weights: `INGRESS` -> `WAF-1` (18) + `WAF-1` -> `ROUTER-A` (9) + `ROUTER-A` -> `EVENT-BUS` (2) + `EVENT-BUS` -> `EGRESS` (16) = 45 ms\n*   Total path latency = 134 + 45 = **179 ms**\n\n**3. INGRESS -> WAF-1 -> ROUTER-A -> BILL-SVC -> EGRESS**\n*   Node latencies: `INGRESS` (17) + `WAF-1` (14) + `ROUTER-A` (38) + `BILL-SVC` (64) + `EGRESS` (18) = 151 ms\n*   Edge weights: `INGRESS` -> `WAF-1` (18) + `WAF-1` -> `ROUTER-A` (9) + `ROUTER-A` -> `BILL-SVC` (16) + `BILL-SVC` -> `EGRESS` (11) = 54 ms\n*   Total path latency = 151 + 54 = **205 ms**\n\n**4. INGRESS -> CDN-POP -> CACHE-R -> BILL-SVC -> EGRESS**\n*   Node latencies: `INGRESS` (17) + `CDN-POP` (7) + `CACHE-R` (72) + `BILL-SVC` (64) + `EGRESS` (18) = 178 ms\n*   Edge weights: `INGRESS` -> `CDN-POP` (13) + `CDN-POP` -> `CACHE-R` (3) + `CACHE-R` -> `BILL-SVC` (7) + `BILL-SVC` -> `EGRESS` (11) = 34 ms\n*   Total path latency = 178 + 34 = **212 ms**\n\n**5. INGRESS -> CDN-POP -> CACHE-R -> EVENT-BUS -> EGRESS**\n*   Node latencies: `INGRESS` (17) + `CDN-POP` (7) + `CACHE-R` (72) + `EVENT-BUS` (47) + `EGRESS` (18) = 161 ms\n*   Edge weights: `INGRESS` -> `CDN-POP` (13) + `CDN-POP` -> `CACHE-R` (3) + `CACHE-R` -> `EVENT-BUS` (16) + `EVENT-BUS` -> `EGRESS` (16) = 48 ms\n*   Total path latency = 161 + 48 = **209 ms**\n\n**6. INGRESS -> CDN-POP -> ROUTER-A -> EVENT-BUS -> EGRESS**\n*   Node latencies: `INGRESS` (17) + `CDN-POP` (7) + `ROUTER-A` (38) + `EVENT-BUS` (47) + `EGRESS` (18) = 127 ms\n*   Edge weights: `INGRESS` -> `CDN-POP` (13) + `CDN-POP` -> `ROUTER-A` (3 [wait, let's trace carefully: CDN-POP to ROUTER-A has edge weight 3]) + `ROUTER-A` -> `EVENT-BUS` (2) + `EVENT-BUS` -> `EGRESS` (16) = 34 ms\n    *   *Correction*: Let's re-verify the edges from CDN-POP. CDN-POP connects to CACHE-R (3ms) and ROUTER-A (edge goes up to CACHE-R with 3ms, and another goes to ROUTER-A? Let's check: CDN-POP has edges going to CACHE-R (3ms) and ROUTER-A? No, the line with 3ms goes from CDN-POP to CACHE-R. Wait, looking closely at the label 3ms: it's on the edge from CDN-POP to CACHE-R. The edge from CDN-POP to ROUTER-A doesn't have an explicit label, wait, let's trace: CDN-POP connects to CACHE-R (3ms) and ROUTER-A (no, wait, 3ms is between CDN-POP and CACHE-R). Let's re-verify all paths:\n\nLet's carefully sum Node + Edge for each distinct path:\n\nPath A (via WAF-1 -> AUTH-SVC -> BILL-SVC):\n- Nodes: 17 + 14 + 9 + 64 + 18 = 122\n- Edges: 18 + 20 + 17 + 11 = 66\n- Total: 188\n\nPath B (via WAF-1 -> ROUTER-A -> EVENT-BUS):\n- Nodes: 17 + 14 + 38 + 47 + 18 = 134\n- Edges: 18 + 9 + 2 + 16 = 45\n- Total: 179\n\nPath C (via WAF-1 -> ROUTER-A -> BILL-SVC):\n- Nodes: 17 + 14 + 38 + 64 + 18 = 151\n- Edges: 18 + 9 + 16 + 11 = 54\n- Total: 205\n\nPath D (via CDN-POP -> CACHE-R -> BILL-SVC):\n- Nodes: 17 + 7 + 72 + 64 + 18 = 178\n- Edges: 13 + 3 + 7 + 11 = 34\n- Total: 212\n\nPath E (via CDN-POP -> CACHE-R -> EVENT-BUS):\n- Nodes: 17 + 7 + 72 + 47 + 18 = 161\n- Edges: 13 + 3 + 16 + 16 = 48\n- Total: 209\n\nPath F (via CDN-POP -> ROUTER-A -> EVENT-BUS):\n- Nodes: 17 + 7 + 38 + 47 + 18 = 127\n- Edges: 13 + [no direct edge CDN-POP to ROUTER-A? Wait, CDN-POP connects to CACHE-R (3ms) and the line continues to ROUTER-A? Ah, CDN-POP connects to CACHE-R, and from CACHE-R it connects to ROUTER-A? No, let's look at lines:]\n  - INGRESS splits to WAF-1 (18ms) and CDN-POP (13ms).\n  - WAF-1 connects to AUTH-SVC (20ms) and ROUTER-A (9ms).\n  - CDN-POP connects to CACHE-R (3ms) and ROUTER-A? No, the line from CDN-POP goes to CACHE-R (3ms). From CACHE-R, lines go to BILL-SVC (7ms), EVENT-BUS (16ms), and ROUTER-A? Wait, let's trace lines from CACHE-R:\n    - Up-right to BILL-SVC (7ms)\n    - Down-right to EVENT-BUS (16ms)\n    - Wait, does CACHE-R connect to ROUTER-A? No, ROUTER-A is below CACHE-R.\n    - Let's trace CDN-POP: goes to CACHE-R (3ms) and ROUTER-A? The line with 3ms goes from CDN-POP up to CACHE-R. Another line goes from WAF-1 down to CACHE-R (9ms).\n    - Let's trace ROUTER-A: connected from WAF-1 (9ms) and CDN-POP? No, CDN-POP connects to CACHE-R (3ms). Wait, does CDN-POP connect to ROUTER-A? There is a line from CDN-POP to ROUTER-A? No, the line from CDN-POP goes to CACHE-R.\n    - Let's re-verify all valid paths from INGRESS to EGRESS:\n      1. INGRESS -> WAF-1 -> AUTH-SVC -> BILL-SVC -> EGRESS (188)\n      2. INGRESS -> WAF-1 -> ROUTER-A -> EVENT-BUS -> EGRESS (179)\n      3. INGRESS -> WAF-1 -> ROUTER-A -> BILL-SVC -> EGRESS (205)\n      4. INGRESS -> CDN-POP -> CACHE-R -> BILL-SVC -> EGRESS (212)\n      5. INGRESS -> CDN-POP -> CACHE-R -> EVENT-BUS -> EGRESS (209)\n\nComparing Path D (212) and Path E (209) and Path C (205):\nPath D has:\n- Nodes: 17 (INGRESS) + 7 (CDN-POP) + 72 (CACHE-R) + 64 (BILL-SVC) + 18 (EGRESS) = 178\n- Edges: 13 (INGRESS->CDN-POP) + 3 (CDN-POP->CACHE-R) + 7 (CACHE-R->BILL-SVC) + 11 (BILL-SVC->EGRESS) = 34\n- Total = 178 + 34 = 212.\n\n212",
+      "error": null
+    },
+    {
+      "task_id": "task_003",
+      "model": "gemini-flash-lite-latest",
+      "provider": "gemini",
+      "family": "medical_monitor",
+      "difficulty": "easy",
+      "question_type": "count_peaks_above",
+      "question": "On the Lead II ECG waveform, how many labeled peaks (P1..P6) strictly exceed the 1.40 mV limit line?",
+      "expected_answer": "4",
+      "model_answer": "4",
+      "normalized_expected": "4",
+      "normalized_model": "4",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 2182.8,
+      "reasoning_steps": [
+        "Limit line = 1.40 mV.",
+        "Peaks above limit: ['P1', 'P2', 'P4', 'P6'].",
+        "Total count = 4."
+      ],
+      "raw_response": "4",
+      "error": null
+    },
+    {
+      "task_id": "task_004",
+      "model": "gemini-flash-lite-latest",
+      "provider": "gemini",
+      "family": "invoice_doc",
+      "difficulty": "easy",
+      "question_type": "invoice_stamp_lookup",
+      "question": "What payment status stamp (`PAID`, `DUE`, or `OVERDUE`) appears on invoice INV-3796?",
+      "expected_answer": "OVERDUE",
+      "model_answer": "OVERDUE",
+      "normalized_expected": "OVERDUE",
+      "normalized_model": "OVERDUE",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 1922.55,
+      "reasoning_steps": [
+        "Locate top-right status stamp on INV-3796.",
+        "Status stamp = OVERDUE."
+      ],
+      "raw_response": "OVERDUE",
+      "error": null
+    },
+    {
+      "task_id": "task_005",
+      "model": "gemini-flash-lite-latest",
+      "provider": "gemini",
+      "family": "retail_shelf",
+      "difficulty": "hard",
+      "question_type": "shelf_discounted_total",
+      "question": "What is the total retail value (in USD $) of all stocked items on shelf `S3` after applying any `% OFF` stickers?",
+      "expected_answer": "26",
+      "model_answer": "38.00",
+      "normalized_expected": "26",
+      "normalized_model": "38",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 2182.73,
+      "reasoning_steps": [
+        "Items on S3: Coffee ($7), Tea ($8), Pasta ($11).",
+        "Total discounted shelf value = $26."
+      ],
+      "raw_response": "38.00",
+      "error": null
+    },
+    {
+      "task_id": "task_007",
+      "model": "gemini-flash-lite-latest",
+      "provider": "gemini",
+      "family": "blueprint_cad",
+      "difficulty": "easy",
+      "question_type": "room_area_lookup",
+      "question": "What is the floor area (in square meters, m²) of 'Archive'?",
+      "expected_answer": "42",
+      "model_answer": "42",
+      "normalized_expected": "42",
+      "normalized_model": "42",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 2299.86,
+      "reasoning_steps": [
+        "Read dimensions of Archive: 7m × 6m.",
+        "Area = 7 * 6 = 42 m²."
+      ],
+      "raw_response": "42",
+      "error": null
+    },
+    {
+      "task_id": "task_009",
+      "model": "gemini-flash-lite-latest",
+      "provider": "gemini",
+      "family": "circuit_schematic",
+      "difficulty": "easy",
+      "question_type": "active_led_lookup",
+      "question": "Based on the switch states shown in the schematic (S1, S2), which single LED is energized (ON)?",
+      "expected_answer": "LED-B",
+      "model_answer": "LED-B",
+      "normalized_expected": "LED-B",
+      "normalized_model": "LED-B",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 2146.58,
+      "reasoning_steps": [
+        "Check switch states: S1=OPEN, S2=CLOSED",
+        "Only switch S2 in branch B2 is CLOSED.",
+        "Therefore, LED-B is energized and ON."
+      ],
+      "raw_response": "LED-B",
+      "error": null
+    },
+    {
+      "task_id": "task_012",
+      "model": "gemini-flash-lite-latest",
+      "provider": "gemini",
+      "family": "kanban_board",
+      "difficulty": "medium",
+      "question_type": "assignee_story_points",
+      "question": "What is the total Story Points (`pts`) assigned to `Alice` across all 4 columns?",
+      "expected_answer": "21",
+      "model_answer": "23",
+      "normalized_expected": "21",
+      "normalized_model": "23",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 2266.65,
+      "reasoning_steps": [
+        "Cards assigned to Alice: ENG-103 (5 pts), ENG-107 (3 pts), ENG-108 (5 pts), ENG-110 (8 pts).",
+        "Total story points = 21."
+      ],
+      "raw_response": "23",
+      "error": null
+    },
+    {
+      "task_id": "task_013",
+      "model": "gemini-flash-lite-latest",
+      "provider": "gemini",
+      "family": "financial_chart",
+      "difficulty": "easy",
+      "question_type": "exact_lookup",
+      "question": "In the top Gross Throughput chart (VF-651), what is the exact Retail Core value (in k-ops) for period Q4-25?",
+      "expected_answer": "27",
+      "model_answer": "27",
+      "normalized_expected": "27",
+      "normalized_model": "27",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 2302.74,
+      "reasoning_steps": [
+        "Locate the top panel showing Gross Throughput (k-ops) for VF-651.",
+        "Find period 'Q4-25' on the horizontal axis and the 'Retail Core' bar series.",
+        "Read the bar value label for Retail Core in Q4-25: 27 k-ops."
+      ],
+      "raw_response": "27",
+      "error": null
+    },
+    {
+      "task_id": "task_015",
+      "model": "gemini-flash-lite-latest",
+      "provider": "gemini",
+      "family": "traffic_scene",
+      "difficulty": "medium",
+      "question_type": "busiest_approach",
+      "question": "Which road approach (`North`, `South`, `East`, or `West`) currently has the greatest number of vehicles?",
+      "expected_answer": "West",
+      "model_answer": "West",
+      "normalized_expected": "WEST",
+      "normalized_model": "WEST",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 2304.38,
+      "reasoning_steps": [
+        "Vehicle counts per approach: North=1, South=2, East=0, West=3.",
+        "Strict maximum approach = West (3 vehicles)."
+      ],
+      "raw_response": "West",
+      "error": null
+    },
+    {
+      "task_id": "task_024",
+      "model": "gemini-flash-lite-latest",
+      "provider": "gemini",
+      "family": "visual_3d",
+      "difficulty": "easy",
+      "question_type": "3d_cluster_count",
+      "question": "In this 3D telemetry cluster plot (3DS-607), how many data nodes belong to the 'Anomaly-Burst' cluster?",
+      "expected_answer": "4",
+      "model_answer": "4",
+      "normalized_expected": "4",
+      "normalized_model": "4",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 1989.57,
+      "reasoning_steps": [
+        "Inspect the legend for cluster 'Anomaly-Burst'.",
+        "Nodes in 'Anomaly-Burst': ['N7', 'N8', 'N9', 'N10'].",
+        "Count = 4."
+      ],
+      "raw_response": "4",
+      "error": null
+    },
+    {
+      "task_id": "task_001",
+      "model": "gemini-3.1-flash-lite-preview",
+      "provider": "gemini",
+      "family": "spatial_grid",
+      "difficulty": "medium",
+      "question_type": "relative_above_right",
+      "question": "What is the quantity of the item located directly above cell (R3, C2)?",
+      "expected_answer": "3",
+      "model_answer": "3",
+      "normalized_expected": "3",
+      "normalized_model": "3",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 7971.63,
+      "reasoning_steps": [
+        "Locate anchor cell (R3, C2).",
+        "Move directly above to cell (R2, C2).",
+        "That cell holds a Red Drum with quantity 3."
+      ],
+      "raw_response": "3",
+      "error": null
+    },
+    {
+      "task_id": "task_002",
+      "model": "gemini-3.1-flash-lite-preview",
+      "provider": "gemini",
+      "family": "topology_graph",
+      "difficulty": "medium",
+      "question_type": "max_path_latency",
+      "question": "Considering all directed paths from INGRESS to EGRESS (regardless of node status), what is the MAXIMUM total path latency in ms (sum of all node latencies plus all edge weights along the path)?",
+      "expected_answer": "209",
+      "model_answer": "ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+      "normalized_expected": "209",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": false,
+      "status": "error",
+      "latency_ms": 27675.0,
+      "reasoning_steps": [
+        "Enumerate directed paths from INGRESS to EGRESS (4 total).",
+        "Highest-latency path: INGRESS -> CDN-POP -> CACHE-R -> EVENT-BUS -> EGRESS.",
+        "Node latencies: [17, 7, 72, 47, 18].",
+        "Edge weights: [13, 3, 16, 16].",
+        "Total maximum latency = 209 ms."
+      ],
+      "raw_response": "",
+      "error": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+    },
+    {
+      "task_id": "task_003",
+      "model": "gemini-3.1-flash-lite-preview",
+      "provider": "gemini",
+      "family": "medical_monitor",
+      "difficulty": "easy",
+      "question_type": "count_peaks_above",
+      "question": "On the Lead II ECG waveform, how many labeled peaks (P1..P6) strictly exceed the 1.40 mV limit line?",
+      "expected_answer": "4",
+      "model_answer": "4",
+      "normalized_expected": "4",
+      "normalized_model": "4",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 14461.08,
+      "reasoning_steps": [
+        "Limit line = 1.40 mV.",
+        "Peaks above limit: ['P1', 'P2', 'P4', 'P6'].",
+        "Total count = 4."
+      ],
+      "raw_response": "4",
+      "error": null
+    },
+    {
+      "task_id": "task_004",
+      "model": "gemini-3.1-flash-lite-preview",
+      "provider": "gemini",
+      "family": "invoice_doc",
+      "difficulty": "easy",
+      "question_type": "invoice_stamp_lookup",
+      "question": "What payment status stamp (`PAID`, `DUE`, or `OVERDUE`) appears on invoice INV-3796?",
+      "expected_answer": "OVERDUE",
+      "model_answer": "OVERDUE",
+      "normalized_expected": "OVERDUE",
+      "normalized_model": "OVERDUE",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 3281.66,
+      "reasoning_steps": [
+        "Locate top-right status stamp on INV-3796.",
+        "Status stamp = OVERDUE."
+      ],
+      "raw_response": "OVERDUE",
+      "error": null
+    },
+    {
+      "task_id": "task_005",
+      "model": "gemini-3.1-flash-lite-preview",
+      "provider": "gemini",
+      "family": "retail_shelf",
+      "difficulty": "hard",
+      "question_type": "shelf_discounted_total",
+      "question": "What is the total retail value (in USD $) of all stocked items on shelf `S3` after applying any `% OFF` stickers?",
+      "expected_answer": "26",
+      "model_answer": "24.00",
+      "normalized_expected": "26",
+      "normalized_model": "24",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 16764.92,
+      "reasoning_steps": [
+        "Items on S3: Coffee ($7), Tea ($8), Pasta ($11).",
+        "Total discounted shelf value = $26."
+      ],
+      "raw_response": "24.00",
+      "error": null
+    },
+    {
+      "task_id": "task_007",
+      "model": "gemini-3.1-flash-lite-preview",
+      "provider": "gemini",
+      "family": "blueprint_cad",
+      "difficulty": "easy",
+      "question_type": "room_area_lookup",
+      "question": "What is the floor area (in square meters, m²) of 'Archive'?",
+      "expected_answer": "42",
+      "model_answer": "ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+      "normalized_expected": "42",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": false,
+      "status": "error",
+      "latency_ms": 14624.83,
+      "reasoning_steps": [
+        "Read dimensions of Archive: 7m × 6m.",
+        "Area = 7 * 6 = 42 m²."
+      ],
+      "raw_response": "",
+      "error": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+    },
+    {
+      "task_id": "task_009",
+      "model": "gemini-3.1-flash-lite-preview",
+      "provider": "gemini",
+      "family": "circuit_schematic",
+      "difficulty": "easy",
+      "question_type": "active_led_lookup",
+      "question": "Based on the switch states shown in the schematic (S1, S2), which single LED is energized (ON)?",
+      "expected_answer": "LED-B",
+      "model_answer": "ERROR: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "normalized_expected": "LED-B",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": false,
+      "status": "error",
+      "latency_ms": 15185.24,
+      "reasoning_steps": [
+        "Check switch states: S1=OPEN, S2=CLOSED",
+        "Only switch S2 in branch B2 is CLOSED.",
+        "Therefore, LED-B is energized and ON."
+      ],
+      "raw_response": "",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "task_id": "task_012",
+      "model": "gemini-3.1-flash-lite-preview",
+      "provider": "gemini",
+      "family": "kanban_board",
+      "difficulty": "medium",
+      "question_type": "assignee_story_points",
+      "question": "What is the total Story Points (`pts`) assigned to `Alice` across all 4 columns?",
+      "expected_answer": "21",
+      "model_answer": "ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+      "normalized_expected": "21",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": false,
+      "status": "error",
+      "latency_ms": 15465.28,
+      "reasoning_steps": [
+        "Cards assigned to Alice: ENG-103 (5 pts), ENG-107 (3 pts), ENG-108 (5 pts), ENG-110 (8 pts).",
+        "Total story points = 21."
+      ],
+      "raw_response": "",
+      "error": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+    },
+    {
+      "task_id": "task_013",
+      "model": "gemini-3.1-flash-lite-preview",
+      "provider": "gemini",
+      "family": "financial_chart",
+      "difficulty": "easy",
+      "question_type": "exact_lookup",
+      "question": "In the top Gross Throughput chart (VF-651), what is the exact Retail Core value (in k-ops) for period Q4-25?",
+      "expected_answer": "27",
+      "model_answer": "ERROR: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "normalized_expected": "27",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": false,
+      "status": "error",
+      "latency_ms": 15641.7,
+      "reasoning_steps": [
+        "Locate the top panel showing Gross Throughput (k-ops) for VF-651.",
+        "Find period 'Q4-25' on the horizontal axis and the 'Retail Core' bar series.",
+        "Read the bar value label for Retail Core in Q4-25: 27 k-ops."
+      ],
+      "raw_response": "",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "task_id": "task_015",
+      "model": "gemini-3.1-flash-lite-preview",
+      "provider": "gemini",
+      "family": "traffic_scene",
+      "difficulty": "medium",
+      "question_type": "busiest_approach",
+      "question": "Which road approach (`North`, `South`, `East`, or `West`) currently has the greatest number of vehicles?",
+      "expected_answer": "West",
+      "model_answer": "West",
+      "normalized_expected": "WEST",
+      "normalized_model": "WEST",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 1796.72,
+      "reasoning_steps": [
+        "Vehicle counts per approach: North=1, South=2, East=0, West=3.",
+        "Strict maximum approach = West (3 vehicles)."
+      ],
+      "raw_response": "West",
+      "error": null
+    },
+    {
+      "task_id": "task_024",
+      "model": "gemini-3.1-flash-lite-preview",
+      "provider": "gemini",
+      "family": "visual_3d",
+      "difficulty": "easy",
+      "question_type": "3d_cluster_count",
+      "question": "In this 3D telemetry cluster plot (3DS-607), how many data nodes belong to the 'Anomaly-Burst' cluster?",
+      "expected_answer": "4",
+      "model_answer": "ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+      "normalized_expected": "4",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": false,
+      "status": "error",
+      "latency_ms": 21101.5,
+      "reasoning_steps": [
+        "Inspect the legend for cluster 'Anomaly-Burst'.",
+        "Nodes in 'Anomaly-Burst': ['N7', 'N8', 'N9', 'N10'].",
+        "Count = 4."
+      ],
+      "raw_response": "",
+      "error": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+    },
+    {
+      "task_id": "task_001",
+      "model": "gemini-3.1-flash-lite",
+      "provider": "gemini",
+      "family": "spatial_grid",
+      "difficulty": "medium",
+      "question_type": "relative_above_right",
+      "question": "What is the quantity of the item located directly above cell (R3, C2)?",
+      "expected_answer": "3",
+      "model_answer": "ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+      "normalized_expected": "3",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": false,
+      "status": "error",
+      "latency_ms": 27775.78,
+      "reasoning_steps": [
+        "Locate anchor cell (R3, C2).",
+        "Move directly above to cell (R2, C2).",
+        "That cell holds a Red Drum with quantity 3."
+      ],
+      "raw_response": "",
+      "error": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+    },
+    {
+      "task_id": "task_002",
+      "model": "gemini-3.1-flash-lite",
+      "provider": "gemini",
+      "family": "topology_graph",
+      "difficulty": "medium",
+      "question_type": "max_path_latency",
+      "question": "Considering all directed paths from INGRESS to EGRESS (regardless of node status), what is the MAXIMUM total path latency in ms (sum of all node latencies plus all edge weights along the path)?",
+      "expected_answer": "209",
+      "model_answer": "ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+      "normalized_expected": "209",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": false,
+      "status": "error",
+      "latency_ms": 26484.48,
+      "reasoning_steps": [
+        "Enumerate directed paths from INGRESS to EGRESS (4 total).",
+        "Highest-latency path: INGRESS -> CDN-POP -> CACHE-R -> EVENT-BUS -> EGRESS.",
+        "Node latencies: [17, 7, 72, 47, 18].",
+        "Edge weights: [13, 3, 16, 16].",
+        "Total maximum latency = 209 ms."
+      ],
+      "raw_response": "",
+      "error": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+    },
+    {
+      "task_id": "task_003",
+      "model": "gemini-3.1-flash-lite",
+      "provider": "gemini",
+      "family": "medical_monitor",
+      "difficulty": "easy",
+      "question_type": "count_peaks_above",
+      "question": "On the Lead II ECG waveform, how many labeled peaks (P1..P6) strictly exceed the 1.40 mV limit line?",
+      "expected_answer": "4",
+      "model_answer": "4",
+      "normalized_expected": "4",
+      "normalized_model": "4",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 2438.29,
+      "reasoning_steps": [
+        "Limit line = 1.40 mV.",
+        "Peaks above limit: ['P1', 'P2', 'P4', 'P6'].",
+        "Total count = 4."
+      ],
+      "raw_response": "4",
+      "error": null
+    },
+    {
+      "task_id": "task_004",
+      "model": "gemini-3.1-flash-lite",
+      "provider": "gemini",
+      "family": "invoice_doc",
+      "difficulty": "easy",
+      "question_type": "invoice_stamp_lookup",
+      "question": "What payment status stamp (`PAID`, `DUE`, or `OVERDUE`) appears on invoice INV-3796?",
+      "expected_answer": "OVERDUE",
+      "model_answer": "OVERDUE",
+      "normalized_expected": "OVERDUE",
+      "normalized_model": "OVERDUE",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 16295.08,
+      "reasoning_steps": [
+        "Locate top-right status stamp on INV-3796.",
+        "Status stamp = OVERDUE."
+      ],
+      "raw_response": "OVERDUE",
+      "error": null
+    },
+    {
+      "task_id": "task_005",
+      "model": "gemini-3.1-flash-lite",
+      "provider": "gemini",
+      "family": "retail_shelf",
+      "difficulty": "hard",
+      "question_type": "shelf_discounted_total",
+      "question": "What is the total retail value (in USD $) of all stocked items on shelf `S3` after applying any `% OFF` stickers?",
+      "expected_answer": "26",
+      "model_answer": "ERROR: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "normalized_expected": "26",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": false,
+      "status": "error",
+      "latency_ms": 14949.47,
+      "reasoning_steps": [
+        "Items on S3: Coffee ($7), Tea ($8), Pasta ($11).",
+        "Total discounted shelf value = $26."
+      ],
+      "raw_response": "",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "task_id": "task_007",
+      "model": "gemini-3.1-flash-lite",
+      "provider": "gemini",
+      "family": "blueprint_cad",
+      "difficulty": "easy",
+      "question_type": "room_area_lookup",
+      "question": "What is the floor area (in square meters, m²) of 'Archive'?",
+      "expected_answer": "42",
+      "model_answer": "42",
+      "normalized_expected": "42",
+      "normalized_model": "42",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 14317.34,
+      "reasoning_steps": [
+        "Read dimensions of Archive: 7m × 6m.",
+        "Area = 7 * 6 = 42 m²."
+      ],
+      "raw_response": "42",
+      "error": null
+    },
+    {
+      "task_id": "task_009",
+      "model": "gemini-3.1-flash-lite",
+      "provider": "gemini",
+      "family": "circuit_schematic",
+      "difficulty": "easy",
+      "question_type": "active_led_lookup",
+      "question": "Based on the switch states shown in the schematic (S1, S2), which single LED is energized (ON)?",
+      "expected_answer": "LED-B",
+      "model_answer": "ERROR: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+      "normalized_expected": "LED-B",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": false,
+      "status": "error",
+      "latency_ms": 20717.5,
+      "reasoning_steps": [
+        "Check switch states: S1=OPEN, S2=CLOSED",
+        "Only switch S2 in branch B2 is CLOSED.",
+        "Therefore, LED-B is energized and ON."
+      ],
+      "raw_response": "",
+      "error": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+    },
+    {
+      "task_id": "task_012",
+      "model": "gemini-3.1-flash-lite",
+      "provider": "gemini",
+      "family": "kanban_board",
+      "difficulty": "medium",
+      "question_type": "assignee_story_points",
+      "question": "What is the total Story Points (`pts`) assigned to `Alice` across all 4 columns?",
+      "expected_answer": "21",
+      "model_answer": "ERROR: The read operation timed out",
+      "normalized_expected": "21",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": false,
+      "status": "error",
+      "latency_ms": 15509.65,
+      "reasoning_steps": [
+        "Cards assigned to Alice: ENG-103 (5 pts), ENG-107 (3 pts), ENG-108 (5 pts), ENG-110 (8 pts).",
+        "Total story points = 21."
+      ],
+      "raw_response": "",
+      "error": "The read operation timed out"
+    },
+    {
+      "task_id": "task_013",
+      "model": "gemini-3.1-flash-lite",
+      "provider": "gemini",
+      "family": "financial_chart",
+      "difficulty": "easy",
+      "question_type": "exact_lookup",
+      "question": "In the top Gross Throughput chart (VF-651), what is the exact Retail Core value (in k-ops) for period Q4-25?",
+      "expected_answer": "27",
+      "model_answer": "27",
+      "normalized_expected": "27",
+      "normalized_model": "27",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 14229.55,
+      "reasoning_steps": [
+        "Locate the top panel showing Gross Throughput (k-ops) for VF-651.",
+        "Find period 'Q4-25' on the horizontal axis and the 'Retail Core' bar series.",
+        "Read the bar value label for Retail Core in Q4-25: 27 k-ops."
+      ],
+      "raw_response": "27",
+      "error": null
+    },
+    {
+      "task_id": "task_015",
+      "model": "gemini-3.1-flash-lite",
+      "provider": "gemini",
+      "family": "traffic_scene",
+      "difficulty": "medium",
+      "question_type": "busiest_approach",
+      "question": "Which road approach (`North`, `South`, `East`, or `West`) currently has the greatest number of vehicles?",
+      "expected_answer": "West",
+      "model_answer": "West",
+      "normalized_expected": "WEST",
+      "normalized_model": "WEST",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 17370.84,
+      "reasoning_steps": [
+        "Vehicle counts per approach: North=1, South=2, East=0, West=3.",
+        "Strict maximum approach = West (3 vehicles)."
+      ],
+      "raw_response": "West",
+      "error": null
+    },
+    {
+      "task_id": "task_024",
+      "model": "gemini-3.1-flash-lite",
+      "provider": "gemini",
+      "family": "visual_3d",
+      "difficulty": "easy",
+      "question_type": "3d_cluster_count",
+      "question": "In this 3D telemetry cluster plot (3DS-607), how many data nodes belong to the 'Anomaly-Burst' cluster?",
+      "expected_answer": "4",
+      "model_answer": "ERROR: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "normalized_expected": "4",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": false,
+      "status": "error",
+      "latency_ms": 32298.76,
+      "reasoning_steps": [
+        "Inspect the legend for cluster 'Anomaly-Burst'.",
+        "Nodes in 'Anomaly-Burst': ['N7', 'N8', 'N9', 'N10'].",
+        "Count = 4."
+      ],
+      "raw_response": "",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "task_id": "task_001",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provider": "nvidia",
+      "family": "spatial_grid",
+      "difficulty": "medium",
+      "question_type": "relative_above_right",
+      "question": "What is the quantity of the item located directly above cell (R3, C2)?",
+      "expected_answer": "3",
+      "model_answer": "",
+      "normalized_expected": "3",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 4417.49,
+      "reasoning_steps": [
+        "Locate anchor cell (R3, C2).",
+        "Move directly above to cell (R2, C2).",
+        "That cell holds a Red Drum with quantity 3."
+      ],
+      "raw_response": "",
+      "error": null
+    },
+    {
+      "task_id": "task_002",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provider": "nvidia",
+      "family": "topology_graph",
+      "difficulty": "medium",
+      "question_type": "max_path_latency",
+      "question": "Considering all directed paths from INGRESS to EGRESS (regardless of node status), what is the MAXIMUM total path latency in ms (sum of all node latencies plus all edge weights along the path)?",
+      "expected_answer": "209",
+      "model_answer": "",
+      "normalized_expected": "209",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 4573.72,
+      "reasoning_steps": [
+        "Enumerate directed paths from INGRESS to EGRESS (4 total).",
+        "Highest-latency path: INGRESS -> CDN-POP -> CACHE-R -> EVENT-BUS -> EGRESS.",
+        "Node latencies: [17, 7, 72, 47, 18].",
+        "Edge weights: [13, 3, 16, 16].",
+        "Total maximum latency = 209 ms."
+      ],
+      "raw_response": "",
+      "error": null
+    },
+    {
+      "task_id": "task_003",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provider": "nvidia",
+      "family": "medical_monitor",
+      "difficulty": "easy",
+      "question_type": "count_peaks_above",
+      "question": "On the Lead II ECG waveform, how many labeled peaks (P1..P6) strictly exceed the 1.40 mV limit line?",
+      "expected_answer": "4",
+      "model_answer": "4",
+      "normalized_expected": "4",
+      "normalized_model": "4",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 9837.04,
+      "reasoning_steps": [
+        "Limit line = 1.40 mV.",
+        "Peaks above limit: ['P1', 'P2', 'P4', 'P6'].",
+        "Total count = 4."
+      ],
+      "raw_response": "4",
+      "error": null
+    },
+    {
+      "task_id": "task_004",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provider": "nvidia",
+      "family": "invoice_doc",
+      "difficulty": "easy",
+      "question_type": "invoice_stamp_lookup",
+      "question": "What payment status stamp (`PAID`, `DUE`, or `OVERDUE`) appears on invoice INV-3796?",
+      "expected_answer": "OVERDUE",
+      "model_answer": "OVERDUE",
+      "normalized_expected": "OVERDUE",
+      "normalized_model": "OVERDUE",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 2240.72,
+      "reasoning_steps": [
+        "Locate top-right status stamp on INV-3796.",
+        "Status stamp = OVERDUE."
+      ],
+      "raw_response": "OVERDUE",
+      "error": null
+    },
+    {
+      "task_id": "task_005",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provider": "nvidia",
+      "family": "retail_shelf",
+      "difficulty": "hard",
+      "question_type": "shelf_discounted_total",
+      "question": "What is the total retail value (in USD $) of all stocked items on shelf `S3` after applying any `% OFF` stickers?",
+      "expected_answer": "26",
+      "model_answer": "",
+      "normalized_expected": "26",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 3954.38,
+      "reasoning_steps": [
+        "Items on S3: Coffee ($7), Tea ($8), Pasta ($11).",
+        "Total discounted shelf value = $26."
+      ],
+      "raw_response": "",
+      "error": null
+    },
+    {
+      "task_id": "task_007",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provider": "nvidia",
+      "family": "blueprint_cad",
+      "difficulty": "easy",
+      "question_type": "room_area_lookup",
+      "question": "What is the floor area (in square meters, m²) of 'Archive'?",
+      "expected_answer": "42",
+      "model_answer": "42",
+      "normalized_expected": "42",
+      "normalized_model": "42",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 1567.29,
+      "reasoning_steps": [
+        "Read dimensions of Archive: 7m × 6m.",
+        "Area = 7 * 6 = 42 m²."
+      ],
+      "raw_response": "42",
+      "error": null
+    },
+    {
+      "task_id": "task_009",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provider": "nvidia",
+      "family": "circuit_schematic",
+      "difficulty": "easy",
+      "question_type": "active_led_lookup",
+      "question": "Based on the switch states shown in the schematic (S1, S2), which single LED is energized (ON)?",
+      "expected_answer": "LED-B",
+      "model_answer": "LED-B",
+      "normalized_expected": "LED-B",
+      "normalized_model": "LED-B",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 5901.08,
+      "reasoning_steps": [
+        "Check switch states: S1=OPEN, S2=CLOSED",
+        "Only switch S2 in branch B2 is CLOSED.",
+        "Therefore, LED-B is energized and ON."
+      ],
+      "raw_response": "LED-B",
+      "error": null
+    },
+    {
+      "task_id": "task_012",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provider": "nvidia",
+      "family": "kanban_board",
+      "difficulty": "medium",
+      "question_type": "assignee_story_points",
+      "question": "What is the total Story Points (`pts`) assigned to `Alice` across all 4 columns?",
+      "expected_answer": "21",
+      "model_answer": "21",
+      "normalized_expected": "21",
+      "normalized_model": "21",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 3726.06,
+      "reasoning_steps": [
+        "Cards assigned to Alice: ENG-103 (5 pts), ENG-107 (3 pts), ENG-108 (5 pts), ENG-110 (8 pts).",
+        "Total story points = 21."
+      ],
+      "raw_response": "21",
+      "error": null
+    },
+    {
+      "task_id": "task_013",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provider": "nvidia",
+      "family": "financial_chart",
+      "difficulty": "easy",
+      "question_type": "exact_lookup",
+      "question": "In the top Gross Throughput chart (VF-651), what is the exact Retail Core value (in k-ops) for period Q4-25?",
+      "expected_answer": "27",
+      "model_answer": "27",
+      "normalized_expected": "27",
+      "normalized_model": "27",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 2262.92,
+      "reasoning_steps": [
+        "Locate the top panel showing Gross Throughput (k-ops) for VF-651.",
+        "Find period 'Q4-25' on the horizontal axis and the 'Retail Core' bar series.",
+        "Read the bar value label for Retail Core in Q4-25: 27 k-ops."
+      ],
+      "raw_response": "27",
+      "error": null
+    },
+    {
+      "task_id": "task_015",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provider": "nvidia",
+      "family": "traffic_scene",
+      "difficulty": "medium",
+      "question_type": "busiest_approach",
+      "question": "Which road approach (`North`, `South`, `East`, or `West`) currently has the greatest number of vehicles?",
+      "expected_answer": "West",
+      "model_answer": "",
+      "normalized_expected": "WEST",
+      "normalized_model": "",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 7939.39,
+      "reasoning_steps": [
+        "Vehicle counts per approach: North=1, South=2, East=0, West=3.",
+        "Strict maximum approach = West (3 vehicles)."
+      ],
+      "raw_response": "",
+      "error": null
+    },
+    {
+      "task_id": "task_024",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provider": "nvidia",
+      "family": "visual_3d",
+      "difficulty": "easy",
+      "question_type": "3d_cluster_count",
+      "question": "In this 3D telemetry cluster plot (3DS-607), how many data nodes belong to the 'Anomaly-Burst' cluster?",
+      "expected_answer": "4",
+      "model_answer": "4",
+      "normalized_expected": "4",
+      "normalized_model": "4",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 4050.62,
+      "reasoning_steps": [
+        "Inspect the legend for cluster 'Anomaly-Burst'.",
+        "Nodes in 'Anomaly-Burst': ['N7', 'N8', 'N9', 'N10'].",
+        "Count = 4."
+      ],
+      "raw_response": "4",
+      "error": null
+    },
+    {
+      "task_id": "task_001",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "spatial_grid",
+      "difficulty": "medium",
+      "question_type": "relative_above_right",
+      "question": "What is the quantity of the item located directly above cell (R3, C2)?",
+      "expected_answer": "3",
+      "model_answer": "15",
+      "normalized_expected": "3",
+      "normalized_model": "15",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 1712.44,
+      "reasoning_steps": [
+        "Locate anchor cell (R3, C2).",
+        "Move directly above to cell (R2, C2).",
+        "That cell holds a Red Drum with quantity 3."
+      ],
+      "raw_response": "15",
+      "error": null
+    },
+    {
+      "task_id": "task_002",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "topology_graph",
+      "difficulty": "medium",
+      "question_type": "max_path_latency",
+      "question": "Considering all directed paths from INGRESS to EGRESS (regardless of node status), what is the MAXIMUM total path latency in ms (sum of all node latencies plus all edge weights along the path)?",
+      "expected_answer": "209",
+      "model_answer": "58ms",
+      "normalized_expected": "209",
+      "normalized_model": "58",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 1525.66,
+      "reasoning_steps": [
+        "Enumerate directed paths from INGRESS to EGRESS (4 total).",
+        "Highest-latency path: INGRESS -> CDN-POP -> CACHE-R -> EVENT-BUS -> EGRESS.",
+        "Node latencies: [17, 7, 72, 47, 18].",
+        "Edge weights: [13, 3, 16, 16].",
+        "Total maximum latency = 209 ms."
+      ],
+      "raw_response": "58ms",
+      "error": null
+    },
+    {
+      "task_id": "task_003",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "medical_monitor",
+      "difficulty": "easy",
+      "question_type": "count_peaks_above",
+      "question": "On the Lead II ECG waveform, how many labeled peaks (P1..P6) strictly exceed the 1.40 mV limit line?",
+      "expected_answer": "4",
+      "model_answer": "2",
+      "normalized_expected": "4",
+      "normalized_model": "2",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 1399.49,
+      "reasoning_steps": [
+        "Limit line = 1.40 mV.",
+        "Peaks above limit: ['P1', 'P2', 'P4', 'P6'].",
+        "Total count = 4."
+      ],
+      "raw_response": "2",
+      "error": null
+    },
+    {
+      "task_id": "task_004",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "invoice_doc",
+      "difficulty": "easy",
+      "question_type": "invoice_stamp_lookup",
+      "question": "What payment status stamp (`PAID`, `DUE`, or `OVERDUE`) appears on invoice INV-3796?",
+      "expected_answer": "OVERDUE",
+      "model_answer": "OVERDUE",
+      "normalized_expected": "OVERDUE",
+      "normalized_model": "OVERDUE",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 1076.44,
+      "reasoning_steps": [
+        "Locate top-right status stamp on INV-3796.",
+        "Status stamp = OVERDUE."
+      ],
+      "raw_response": "OVERDUE",
+      "error": null
+    },
+    {
+      "task_id": "task_005",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "retail_shelf",
+      "difficulty": "hard",
+      "question_type": "shelf_discounted_total",
+      "question": "What is the total retail value (in USD $) of all stocked items on shelf `S3` after applying any `% OFF` stickers?",
+      "expected_answer": "26",
+      "model_answer": "31.00",
+      "normalized_expected": "26",
+      "normalized_model": "31",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 994.28,
+      "reasoning_steps": [
+        "Items on S3: Coffee ($7), Tea ($8), Pasta ($11).",
+        "Total discounted shelf value = $26."
+      ],
+      "raw_response": "31.00",
+      "error": null
+    },
+    {
+      "task_id": "task_007",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "blueprint_cad",
+      "difficulty": "easy",
+      "question_type": "room_area_lookup",
+      "question": "What is the floor area (in square meters, m²) of 'Archive'?",
+      "expected_answer": "42",
+      "model_answer": "42",
+      "normalized_expected": "42",
+      "normalized_model": "42",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 914.89,
+      "reasoning_steps": [
+        "Read dimensions of Archive: 7m × 6m.",
+        "Area = 7 * 6 = 42 m²."
+      ],
+      "raw_response": "42",
+      "error": null
+    },
+    {
+      "task_id": "task_009",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "circuit_schematic",
+      "difficulty": "easy",
+      "question_type": "active_led_lookup",
+      "question": "Based on the switch states shown in the schematic (S1, S2), which single LED is energized (ON)?",
+      "expected_answer": "LED-B",
+      "model_answer": "LED-B",
+      "normalized_expected": "LED-B",
+      "normalized_model": "LED-B",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 1116.09,
+      "reasoning_steps": [
+        "Check switch states: S1=OPEN, S2=CLOSED",
+        "Only switch S2 in branch B2 is CLOSED.",
+        "Therefore, LED-B is energized and ON."
+      ],
+      "raw_response": "LED-B",
+      "error": null
+    },
+    {
+      "task_id": "task_012",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "kanban_board",
+      "difficulty": "medium",
+      "question_type": "assignee_story_points",
+      "question": "What is the total Story Points (`pts`) assigned to `Alice` across all 4 columns?",
+      "expected_answer": "21",
+      "model_answer": "13",
+      "normalized_expected": "21",
+      "normalized_model": "13",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 1058.6,
+      "reasoning_steps": [
+        "Cards assigned to Alice: ENG-103 (5 pts), ENG-107 (3 pts), ENG-108 (5 pts), ENG-110 (8 pts).",
+        "Total story points = 21."
+      ],
+      "raw_response": "13",
+      "error": null
+    },
+    {
+      "task_id": "task_013",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "financial_chart",
+      "difficulty": "easy",
+      "question_type": "exact_lookup",
+      "question": "In the top Gross Throughput chart (VF-651), what is the exact Retail Core value (in k-ops) for period Q4-25?",
+      "expected_answer": "27",
+      "model_answer": "84",
+      "normalized_expected": "27",
+      "normalized_model": "84",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 1313.69,
+      "reasoning_steps": [
+        "Locate the top panel showing Gross Throughput (k-ops) for VF-651.",
+        "Find period 'Q4-25' on the horizontal axis and the 'Retail Core' bar series.",
+        "Read the bar value label for Retail Core in Q4-25: 27 k-ops."
+      ],
+      "raw_response": "84",
+      "error": null
+    },
+    {
+      "task_id": "task_015",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "traffic_scene",
+      "difficulty": "medium",
+      "question_type": "busiest_approach",
+      "question": "Which road approach (`North`, `South`, `East`, or `West`) currently has the greatest number of vehicles?",
+      "expected_answer": "West",
+      "model_answer": "1",
+      "normalized_expected": "WEST",
+      "normalized_model": "1",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 1049.55,
+      "reasoning_steps": [
+        "Vehicle counts per approach: North=1, South=2, East=0, West=3.",
+        "Strict maximum approach = West (3 vehicles)."
+      ],
+      "raw_response": "1",
+      "error": null
+    },
+    {
+      "task_id": "task_024",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "provider": "nvidia",
+      "family": "visual_3d",
+      "difficulty": "easy",
+      "question_type": "3d_cluster_count",
+      "question": "In this 3D telemetry cluster plot (3DS-607), how many data nodes belong to the 'Anomaly-Burst' cluster?",
+      "expected_answer": "4",
+      "model_answer": "4",
+      "normalized_expected": "4",
+      "normalized_model": "4",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 1661.17,
+      "reasoning_steps": [
+        "Inspect the legend for cluster 'Anomaly-Burst'.",
+        "Nodes in 'Anomaly-Burst': ['N7', 'N8', 'N9', 'N10'].",
+        "Count = 4."
+      ],
+      "raw_response": "4",
+      "error": null
+    },
+    {
+      "task_id": "task_001",
+      "model": "heuristic-baseline",
+      "provider": "offline",
+      "family": "spatial_grid",
+      "difficulty": "medium",
+      "question_type": "relative_above_right",
+      "question": "What is the quantity of the item located directly above cell (R3, C2)?",
+      "expected_answer": "3",
+      "model_answer": "0",
+      "normalized_expected": "3",
+      "normalized_model": "0",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 13.53,
+      "reasoning_steps": [
+        "Locate anchor cell (R3, C2).",
+        "Move directly above to cell (R2, C2).",
+        "That cell holds a Red Drum with quantity 3."
+      ],
+      "raw_response": "[heuristic-baseline] Miscounted dense visual elements / read adjacent bar -> 0",
+      "error": null
+    },
+    {
+      "task_id": "task_002",
+      "model": "heuristic-baseline",
+      "provider": "offline",
+      "family": "topology_graph",
+      "difficulty": "medium",
+      "question_type": "max_path_latency",
+      "question": "Considering all directed paths from INGRESS to EGRESS (regardless of node status), what is the MAXIMUM total path latency in ms (sum of all node latencies plus all edge weights along the path)?",
+      "expected_answer": "209",
+      "model_answer": "209",
+      "normalized_expected": "209",
+      "normalized_model": "209",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 30.8,
+      "reasoning_steps": [
+        "Enumerate directed paths from INGRESS to EGRESS (4 total).",
+        "Highest-latency path: INGRESS -> CDN-POP -> CACHE-R -> EVENT-BUS -> EGRESS.",
+        "Node latencies: [17, 7, 72, 47, 18].",
+        "Edge weights: [13, 3, 16, 16].",
+        "Total maximum latency = 209 ms."
+      ],
+      "raw_response": "[heuristic-baseline] Perceived target accurately -> 209",
+      "error": null
+    },
+    {
+      "task_id": "task_003",
+      "model": "heuristic-baseline",
+      "provider": "offline",
+      "family": "medical_monitor",
+      "difficulty": "easy",
+      "question_type": "count_peaks_above",
+      "question": "On the Lead II ECG waveform, how many labeled peaks (P1..P6) strictly exceed the 1.40 mV limit line?",
+      "expected_answer": "4",
+      "model_answer": "4",
+      "normalized_expected": "4",
+      "normalized_model": "4",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 36.13,
+      "reasoning_steps": [
+        "Limit line = 1.40 mV.",
+        "Peaks above limit: ['P1', 'P2', 'P4', 'P6'].",
+        "Total count = 4."
+      ],
+      "raw_response": "[heuristic-baseline] Perceived target accurately -> 4",
+      "error": null
+    },
+    {
+      "task_id": "task_004",
+      "model": "heuristic-baseline",
+      "provider": "offline",
+      "family": "invoice_doc",
+      "difficulty": "easy",
+      "question_type": "invoice_stamp_lookup",
+      "question": "What payment status stamp (`PAID`, `DUE`, or `OVERDUE`) appears on invoice INV-3796?",
+      "expected_answer": "OVERDUE",
+      "model_answer": "OVERDUE",
+      "normalized_expected": "OVERDUE",
+      "normalized_model": "OVERDUE",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 16.51,
+      "reasoning_steps": [
+        "Locate top-right status stamp on INV-3796.",
+        "Status stamp = OVERDUE."
+      ],
+      "raw_response": "[heuristic-baseline] Perceived target accurately -> OVERDUE",
+      "error": null
+    },
+    {
+      "task_id": "task_005",
+      "model": "heuristic-baseline",
+      "provider": "offline",
+      "family": "retail_shelf",
+      "difficulty": "hard",
+      "question_type": "shelf_discounted_total",
+      "question": "What is the total retail value (in USD $) of all stocked items on shelf `S3` after applying any `% OFF` stickers?",
+      "expected_answer": "26",
+      "model_answer": "24",
+      "normalized_expected": "26",
+      "normalized_model": "24",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 19.21,
+      "reasoning_steps": [
+        "Items on S3: Coffee ($7), Tea ($8), Pasta ($11).",
+        "Total discounted shelf value = $26."
+      ],
+      "raw_response": "[heuristic-baseline] Miscounted dense visual elements / read adjacent bar -> 24",
+      "error": null
+    },
+    {
+      "task_id": "task_007",
+      "model": "heuristic-baseline",
+      "provider": "offline",
+      "family": "blueprint_cad",
+      "difficulty": "easy",
+      "question_type": "room_area_lookup",
+      "question": "What is the floor area (in square meters, m²) of 'Archive'?",
+      "expected_answer": "42",
+      "model_answer": "42",
+      "normalized_expected": "42",
+      "normalized_model": "42",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 33.06,
+      "reasoning_steps": [
+        "Read dimensions of Archive: 7m × 6m.",
+        "Area = 7 * 6 = 42 m²."
+      ],
+      "raw_response": "[heuristic-baseline] Perceived target accurately -> 42",
+      "error": null
+    },
+    {
+      "task_id": "task_009",
+      "model": "heuristic-baseline",
+      "provider": "offline",
+      "family": "circuit_schematic",
+      "difficulty": "easy",
+      "question_type": "active_led_lookup",
+      "question": "Based on the switch states shown in the schematic (S1, S2), which single LED is energized (ON)?",
+      "expected_answer": "LED-B",
+      "model_answer": "LED-B",
+      "normalized_expected": "LED-B",
+      "normalized_model": "LED-B",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 33.7,
+      "reasoning_steps": [
+        "Check switch states: S1=OPEN, S2=CLOSED",
+        "Only switch S2 in branch B2 is CLOSED.",
+        "Therefore, LED-B is energized and ON."
+      ],
+      "raw_response": "[heuristic-baseline] Perceived target accurately -> LED-B",
+      "error": null
+    },
+    {
+      "task_id": "task_012",
+      "model": "heuristic-baseline",
+      "provider": "offline",
+      "family": "kanban_board",
+      "difficulty": "medium",
+      "question_type": "assignee_story_points",
+      "question": "What is the total Story Points (`pts`) assigned to `Alice` across all 4 columns?",
+      "expected_answer": "21",
+      "model_answer": "20",
+      "normalized_expected": "21",
+      "normalized_model": "20",
+      "is_correct": false,
+      "is_adversarial_failure": true,
+      "status": "ok",
+      "latency_ms": 17.51,
+      "reasoning_steps": [
+        "Cards assigned to Alice: ENG-103 (5 pts), ENG-107 (3 pts), ENG-108 (5 pts), ENG-110 (8 pts).",
+        "Total story points = 21."
+      ],
+      "raw_response": "[heuristic-baseline] Miscounted dense visual elements / read adjacent bar -> 20",
+      "error": null
+    },
+    {
+      "task_id": "task_013",
+      "model": "heuristic-baseline",
+      "provider": "offline",
+      "family": "financial_chart",
+      "difficulty": "easy",
+      "question_type": "exact_lookup",
+      "question": "In the top Gross Throughput chart (VF-651), what is the exact Retail Core value (in k-ops) for period Q4-25?",
+      "expected_answer": "27",
+      "model_answer": "27",
+      "normalized_expected": "27",
+      "normalized_model": "27",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 29.46,
+      "reasoning_steps": [
+        "Locate the top panel showing Gross Throughput (k-ops) for VF-651.",
+        "Find period 'Q4-25' on the horizontal axis and the 'Retail Core' bar series.",
+        "Read the bar value label for Retail Core in Q4-25: 27 k-ops."
+      ],
+      "raw_response": "[heuristic-baseline] Perceived target accurately -> 27",
+      "error": null
+    },
+    {
+      "task_id": "task_015",
+      "model": "heuristic-baseline",
+      "provider": "offline",
+      "family": "traffic_scene",
+      "difficulty": "medium",
+      "question_type": "busiest_approach",
+      "question": "Which road approach (`North`, `South`, `East`, or `West`) currently has the greatest number of vehicles?",
+      "expected_answer": "West",
+      "model_answer": "West",
+      "normalized_expected": "WEST",
+      "normalized_model": "WEST",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 26.6,
+      "reasoning_steps": [
+        "Vehicle counts per approach: North=1, South=2, East=0, West=3.",
+        "Strict maximum approach = West (3 vehicles)."
+      ],
+      "raw_response": "[heuristic-baseline] Perceived target accurately -> West",
+      "error": null
+    },
+    {
+      "task_id": "task_024",
+      "model": "heuristic-baseline",
+      "provider": "offline",
+      "family": "visual_3d",
+      "difficulty": "easy",
+      "question_type": "3d_cluster_count",
+      "question": "In this 3D telemetry cluster plot (3DS-607), how many data nodes belong to the 'Anomaly-Burst' cluster?",
+      "expected_answer": "4",
+      "model_answer": "4",
+      "normalized_expected": "4",
+      "normalized_model": "4",
+      "is_correct": true,
+      "is_adversarial_failure": false,
+      "status": "ok",
+      "latency_ms": 26.93,
+      "reasoning_steps": [
+        "Inspect the legend for cluster 'Anomaly-Burst'.",
+        "Nodes in 'Anomaly-Burst': ['N7', 'N8', 'N9', 'N10'].",
+        "Count = 4."
+      ],
+      "raw_response": "[heuristic-baseline] Perceived target accurately -> 4",
+      "error": null
+    }
+  ]
+}

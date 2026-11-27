@@ -1,0 +1,21 @@
+{
+  "task_id": "task_059",
+  "family": "kanban_board",
+  "difficulty": "easy",
+  "question_type": "count_blocked_high_priority",
+  "question": "Across the entire Kanban board, how many cards have status `BLOCKED` AND priority `P0` or `P1`?",
+  "answer": "4",
+  "answer_type": "number",
+  "unit": "cards",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Filter cards with tag=='BLOCKED' and priority in ['P0', 'P1']: ['ENG-101', 'ENG-102', 'ENG-106', 'ENG-109'].",
+    "Count = 4."
+  ],
+  "referenced_entities": [
+    "ENG-101",
+    "ENG-102",
+    "ENG-106",
+    "ENG-109"
+  ]
+}

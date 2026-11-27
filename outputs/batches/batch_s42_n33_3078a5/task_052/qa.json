@@ -1,0 +1,23 @@
+{
+  "task_id": "task_052",
+  "family": "kanban_board",
+  "difficulty": "medium",
+  "question_type": "assignee_story_points",
+  "question": "What is the total Story Points (`pts`) assigned to `Maya` across all 4 columns?",
+  "answer": "23",
+  "answer_type": "number",
+  "unit": "pts",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Cards assigned to Maya: ENG-101 (8 pts), ENG-102 (5 pts), ENG-104 (3 pts), ENG-106 (5 pts), ENG-107 (2 pts).",
+    "Total story points = 23."
+  ],
+  "referenced_entities": [
+    "Maya",
+    "ENG-101",
+    "ENG-102",
+    "ENG-104",
+    "ENG-106",
+    "ENG-107"
+  ]
+}

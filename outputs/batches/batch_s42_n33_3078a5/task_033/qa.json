@@ -1,0 +1,22 @@
+{
+  "task_id": "task_033",
+  "family": "retail_shelf",
+  "difficulty": "medium",
+  "question_type": "cheapest_discounted_product",
+  "question": "After applying each item's `% OFF` discount tag to its printed price, which product name has the lowest effective price?",
+  "answer": "Pasta",
+  "answer_type": "string",
+  "unit": "",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Compute effective prices: Cereal=$8*(1-25%)=$6, Pasta=$10*(1-50%)=$5, Chips=$12*(1-25%)=$9, Coffee=$7*(1-0%)=$7, Tea=$10*(1-20%)=$8",
+    "Cheapest product = Pasta ($5)."
+  ],
+  "referenced_entities": [
+    "Cereal",
+    "Pasta",
+    "Chips",
+    "Coffee",
+    "Tea"
+  ]
+}

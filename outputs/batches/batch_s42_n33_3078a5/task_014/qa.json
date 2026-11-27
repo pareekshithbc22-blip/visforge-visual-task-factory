@@ -1,0 +1,21 @@
+{
+  "task_id": "task_014",
+  "family": "kanban_board",
+  "difficulty": "hard",
+  "question_type": "column_highest_points",
+  "question": "Which Kanban column (`Backlog`, `In Progress`, `Review`, or `Done`) has the highest combined Story Points (`pts`)?",
+  "answer": "Review",
+  "answer_type": "string",
+  "unit": "",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Column story points: Backlog=14 pts, In Progress=15 pts, Review=16 pts, Done=9 pts.",
+    "Strict highest workload column = Review (16 pts)."
+  ],
+  "referenced_entities": [
+    "Backlog",
+    "In Progress",
+    "Review",
+    "Done"
+  ]
+}

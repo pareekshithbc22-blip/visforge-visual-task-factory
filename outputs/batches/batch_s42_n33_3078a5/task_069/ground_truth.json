@@ -1,0 +1,229 @@
+{
+  "task_id": "task_069",
+  "family": "visual_3d",
+  "difficulty": "hard",
+  "seed": 1751425949,
+  "layout_attempt": 0,
+  "title": "3D-201 — 3D Isometric Cluster Throughput (kRPS)",
+  "image_width": 1830,
+  "image_height": 1230,
+  "entities": [
+    "3D-201",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "NA-East",
+    "EU-West",
+    "AP-South",
+    "SA-Core"
+  ],
+  "data": {
+    "mode": "bar3d",
+    "code": "3D-201",
+    "metric_name": "Cluster Throughput",
+    "unit": "kRPS",
+    "x_labels": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+    ],
+    "y_labels": [
+      "NA-East",
+      "EU-West",
+      "AP-South",
+      "SA-Core"
+    ],
+    "values": {
+      "NA-East": [
+        27,
+        47,
+        72,
+        32
+      ],
+      "EU-West": [
+        33,
+        67,
+        40,
+        21
+      ],
+      "AP-South": [
+        78,
+        85,
+        60,
+        66
+      ],
+      "SA-Core": [
+        26,
+        79,
+        63,
+        49
+      ]
+    }
+  },
+  "bounding_boxes": [
+    {
+      "label": "title",
+      "x0": 503.73,
+      "y0": 55.35,
+      "x1": 1326.27,
+      "y1": 84.52,
+      "kind": "title",
+      "check_overlap": true
+    },
+    {
+      "label": "legend",
+      "x0": 584.62,
+      "y0": 114.13,
+      "x1": 1245.38,
+      "y1": 148.63,
+      "kind": "legend",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q1_NA-East",
+      "x0": 551.53,
+      "y0": 756.7,
+      "x1": 577.53,
+      "y1": 774.62,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q2_NA-East",
+      "x0": 681.94,
+      "y0": 735.0,
+      "x1": 707.94,
+      "y1": 752.91,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q3_NA-East",
+      "x0": 819.02,
+      "y0": 691.91,
+      "x1": 845.02,
+      "y1": 709.83,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q4_NA-East",
+      "x0": 962.83,
+      "y0": 911.31,
+      "x1": 988.83,
+      "y1": 929.23,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q1_EU-West",
+      "x0": 662.85,
+      "y0": 664.94,
+      "x1": 688.85,
+      "y1": 682.85,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q2_EU-West",
+      "x0": 792.84,
+      "y0": 586.6,
+      "x1": 818.84,
+      "y1": 604.51,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q3_EU-West",
+      "x0": 930.8,
+      "y0": 746.64,
+      "x1": 956.8,
+      "y1": 764.55,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q4_EU-West",
+      "x0": 1070.94,
+      "y0": 877.74,
+      "x1": 1096.94,
+      "y1": 895.65,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q1_AP-South",
+      "x0": 767.78,
+      "y0": 428.15,
+      "x1": 793.78,
+      "y1": 446.07,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q2_AP-South",
+      "x0": 900.77,
+      "y0": 450.06,
+      "x1": 926.77,
+      "y1": 467.97,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q3_AP-South",
+      "x0": 1037.49,
+      "y0": 599.21,
+      "x1": 1063.49,
+      "y1": 617.13,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q4_AP-South",
+      "x0": 1179.44,
+      "y0": 629.14,
+      "x1": 1205.44,
+      "y1": 647.06,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q1_SA-Core",
+      "x0": 873.67,
+      "y0": 561.41,
+      "x1": 899.67,
+      "y1": 579.32,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q2_SA-Core",
+      "x0": 1004.81,
+      "y0": 410.78,
+      "x1": 1030.81,
+      "y1": 428.69,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q3_SA-Core",
+      "x0": 1139.79,
+      "y0": 521.62,
+      "x1": 1165.79,
+      "y1": 539.54,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q4_SA-Core",
+      "x0": 1277.84,
+      "y0": 627.06,
+      "x1": 1303.84,
+      "y1": 644.98,
+      "kind": "text",
+      "check_overlap": true
+    }
+  ]
+}

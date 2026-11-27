@@ -1,0 +1,447 @@
+{
+  "task_id": "task_022",
+  "family": "invoice_doc",
+  "difficulty": "medium",
+  "seed": 422344,
+  "layout_attempt": 0,
+  "title": "NovaTech Enterprise Invoice INV-4541",
+  "image_width": 1200,
+  "image_height": 760,
+  "entities": [
+    "INV-4541",
+    "PAID",
+    "Hardware",
+    "GPU Node Cluster",
+    "NVMe Rack Unit",
+    "SIEM Audit Pack",
+    "Edge Router X4",
+    "ZeroTrust Seat"
+  ],
+  "data": {
+    "vendor": "NovaTech Enterprise",
+    "invoice_number": "INV-4541",
+    "stamp": "PAID",
+    "rows": [
+      {
+        "item": "GPU Node Cluster",
+        "category": "Hardware",
+        "qty": 2,
+        "unit_price": 200,
+        "line_total": 400
+      },
+      {
+        "item": "NVMe Rack Unit",
+        "category": "Hardware",
+        "qty": 4,
+        "unit_price": 90,
+        "line_total": 360
+      },
+      {
+        "item": "SIEM Audit Pack",
+        "category": "Security",
+        "qty": 5,
+        "unit_price": 30,
+        "line_total": 150
+      },
+      {
+        "item": "Edge Router X4",
+        "category": "Hardware",
+        "qty": 3,
+        "unit_price": 130,
+        "line_total": 390
+      },
+      {
+        "item": "ZeroTrust Seat",
+        "category": "Security",
+        "qty": 2,
+        "unit_price": 50,
+        "line_total": 100
+      }
+    ],
+    "subtotal": 1400,
+    "tax_rate": 10,
+    "tax_amount": 140,
+    "discount": 50,
+    "net_payable": 1490
+  },
+  "bounding_boxes": [
+    {
+      "label": "vendor_title",
+      "x0": 100.0,
+      "y0": 60.0,
+      "x1": 673.0,
+      "y1": 82.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "inv_meta",
+      "x0": 100.0,
+      "y0": 98.0,
+      "x1": 491.0,
+      "y1": 112.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "stamp_PAID",
+      "x0": 942.0,
+      "y0": 60.0,
+      "x1": 1102.0,
+      "y1": 116.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "hdr_Line Item",
+      "x0": 104.0,
+      "y0": 183.0,
+      "x1": 182.0,
+      "y1": 196.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "hdr_Category",
+      "x0": 394.0,
+      "y0": 184.0,
+      "x1": 468.0,
+      "y1": 199.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "hdr_Qty",
+      "x0": 584.0,
+      "y0": 184.0,
+      "x1": 614.0,
+      "y1": 199.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "hdr_Unit Price",
+      "x0": 724.0,
+      "y0": 183.0,
+      "x1": 804.0,
+      "y1": 196.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "hdr_Line Total",
+      "x0": 924.0,
+      "y0": 183.0,
+      "x1": 1006.0,
+      "y1": 196.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r0_c0",
+      "x0": 104.0,
+      "y0": 229.0,
+      "x1": 230.0,
+      "y1": 242.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r0_c1",
+      "x0": 394.0,
+      "y0": 229.0,
+      "x1": 466.0,
+      "y1": 242.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r0_c2",
+      "x0": 584.0,
+      "y0": 230.0,
+      "x1": 595.0,
+      "y1": 242.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r0_c3",
+      "x0": 724.0,
+      "y0": 229.0,
+      "x1": 762.0,
+      "y1": 244.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r0_c4",
+      "x0": 924.0,
+      "y0": 229.0,
+      "x1": 962.0,
+      "y1": 244.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r1_c0",
+      "x0": 104.0,
+      "y0": 275.0,
+      "x1": 219.0,
+      "y1": 288.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r1_c1",
+      "x0": 394.0,
+      "y0": 275.0,
+      "x1": 466.0,
+      "y1": 288.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r1_c2",
+      "x0": 584.0,
+      "y0": 276.0,
+      "x1": 595.0,
+      "y1": 288.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r1_c3",
+      "x0": 724.0,
+      "y0": 275.0,
+      "x1": 753.0,
+      "y1": 290.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r1_c4",
+      "x0": 924.0,
+      "y0": 275.0,
+      "x1": 962.0,
+      "y1": 290.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r2_c0",
+      "x0": 104.0,
+      "y0": 321.0,
+      "x1": 219.0,
+      "y1": 334.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r2_c1",
+      "x0": 394.0,
+      "y0": 321.0,
+      "x1": 454.0,
+      "y1": 337.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r2_c2",
+      "x0": 584.0,
+      "y0": 322.0,
+      "x1": 595.0,
+      "y1": 334.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r2_c3",
+      "x0": 724.0,
+      "y0": 321.0,
+      "x1": 753.0,
+      "y1": 336.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r2_c4",
+      "x0": 924.0,
+      "y0": 321.0,
+      "x1": 962.0,
+      "y1": 336.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r3_c0",
+      "x0": 104.0,
+      "y0": 367.0,
+      "x1": 217.0,
+      "y1": 383.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r3_c1",
+      "x0": 394.0,
+      "y0": 367.0,
+      "x1": 466.0,
+      "y1": 380.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r3_c2",
+      "x0": 584.0,
+      "y0": 368.0,
+      "x1": 595.0,
+      "y1": 380.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r3_c3",
+      "x0": 724.0,
+      "y0": 367.0,
+      "x1": 762.0,
+      "y1": 382.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r3_c4",
+      "x0": 924.0,
+      "y0": 367.0,
+      "x1": 962.0,
+      "y1": 382.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r4_c0",
+      "x0": 104.0,
+      "y0": 414.0,
+      "x1": 213.0,
+      "y1": 426.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r4_c1",
+      "x0": 394.0,
+      "y0": 413.0,
+      "x1": 454.0,
+      "y1": 429.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r4_c2",
+      "x0": 584.0,
+      "y0": 414.0,
+      "x1": 595.0,
+      "y1": 426.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r4_c3",
+      "x0": 724.0,
+      "y0": 413.0,
+      "x1": 753.0,
+      "y1": 428.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r4_c4",
+      "x0": 924.0,
+      "y0": 413.0,
+      "x1": 962.0,
+      "y1": 428.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sum_lbl_0",
+      "x0": 769.0,
+      "y0": 568.0,
+      "x1": 835.0,
+      "y1": 581.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sum_val_0",
+      "x0": 944.0,
+      "y0": 568.0,
+      "x1": 991.0,
+      "y1": 583.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sum_lbl_1",
+      "x0": 768.0,
+      "y0": 600.0,
+      "x1": 847.0,
+      "y1": 614.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sum_val_1",
+      "x0": 944.0,
+      "y0": 600.0,
+      "x1": 982.0,
+      "y1": 615.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sum_lbl_2",
+      "x0": 769.0,
+      "y0": 632.0,
+      "x1": 838.0,
+      "y1": 645.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sum_val_2",
+      "x0": 944.0,
+      "y0": 632.0,
+      "x1": 978.0,
+      "y1": 647.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sum_lbl_3",
+      "x0": 769.0,
+      "y0": 664.0,
+      "x1": 873.0,
+      "y1": 680.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sum_val_3",
+      "x0": 944.0,
+      "y0": 664.0,
+      "x1": 996.0,
+      "y1": 679.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "footer_note",
+      "x0": 104.0,
+      "y0": 592.0,
+      "x1": 308.0,
+      "y1": 608.0,
+      "kind": "text",
+      "check_overlap": true
+    }
+  ]
+}

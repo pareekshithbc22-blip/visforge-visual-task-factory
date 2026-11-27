@@ -1,0 +1,20 @@
+{
+  "task_id": "task_024",
+  "family": "visual_3d",
+  "difficulty": "easy",
+  "question_type": "3d_cluster_count",
+  "question": "In this 3D telemetry cluster plot (3DS-607), how many data nodes belong to the 'Anomaly-Burst' cluster?",
+  "answer": "4",
+  "answer_type": "number",
+  "unit": "",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Inspect the legend for cluster 'Anomaly-Burst'.",
+    "Nodes in 'Anomaly-Burst': ['N7', 'N8', 'N9', 'N10'].",
+    "Count = 4."
+  ],
+  "referenced_entities": [
+    "3DS-607",
+    "Anomaly-Burst"
+  ]
+}

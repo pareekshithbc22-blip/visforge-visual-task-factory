@@ -1,0 +1,18 @@
+{
+  "task_id": "task_019",
+  "family": "invoice_doc",
+  "difficulty": "hard",
+  "question_type": "net_payable_calc",
+  "question": "Using Subtotal + Tax (10%) - Discount from invoice INV-8567, what is the exact Net Payable amount in USD?",
+  "answer": "1256",
+  "answer_type": "number",
+  "unit": "USD",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Subtotal = $1210, Tax (10%) = $121, Discount = -$75.",
+    "Net Payable = 1210 + 121 - 75 = $1256."
+  ],
+  "referenced_entities": [
+    "INV-8567"
+  ]
+}

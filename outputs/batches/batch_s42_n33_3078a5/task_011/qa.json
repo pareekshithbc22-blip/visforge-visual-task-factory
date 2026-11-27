@@ -1,0 +1,31 @@
+{
+  "task_id": "task_011",
+  "family": "spatial_grid",
+  "difficulty": "hard",
+  "question_type": "conditional_filtered_sum",
+  "question": "What is the total quantity of all Green items with priority P1 or P2 located in columns C2 through C7 (inclusive)?",
+  "answer": "143",
+  "answer_type": "number",
+  "unit": "",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Filter columns C2..C7, color=Green, priority in ['P1', 'P2'].",
+    "Matching cells: [('R4-C3', 'P1', 12), ('R4-C5', 'P2', 11), ('R4-C6', 'P2', 20), ('R5-C2', 'P1', 19), ('R5-C3', 'P2', 9), ('R5-C6', 'P2', 3), ('R5-C7', 'P1', 16), ('R6-C2', 'P1', 16), ('R6-C3', 'P2', 18), ('R6-C7', 'P2', 19)].",
+    "Sum of quantities = 143."
+  ],
+  "referenced_entities": [
+    "Green",
+    "C2",
+    "C7",
+    "R4-C3",
+    "R4-C5",
+    "R4-C6",
+    "R5-C2",
+    "R5-C3",
+    "R5-C6",
+    "R5-C7",
+    "R6-C2",
+    "R6-C3",
+    "R6-C7"
+  ]
+}

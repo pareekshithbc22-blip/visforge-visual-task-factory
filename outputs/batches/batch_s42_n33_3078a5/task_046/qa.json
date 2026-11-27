@@ -1,0 +1,20 @@
+{
+  "task_id": "task_046",
+  "family": "visual_3d",
+  "difficulty": "easy",
+  "question_type": "max_3d_bar",
+  "question": "In this 3D isometric GPU Utilization bar chart (3D-556), what is the highest bar value (in %) across all periods and regions?",
+  "answer": "91",
+  "answer_type": "number",
+  "unit": "%",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Inspect all 3x3 3D bars in 3D-556.",
+    "Maximum value occurs at (Q2, EU-West) = 91 %."
+  ],
+  "referenced_entities": [
+    "3D-556",
+    "Q2",
+    "EU-West"
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "task_id": "task_051",
+  "family": "financial_chart",
+  "difficulty": "easy",
+  "seed": 1745867442,
+  "layout_attempt": 0,
+  "title": "VF-844 — Gross Throughput & Telemetry Overview",
+  "image_width": 1800,
+  "image_height": 1140,
+  "entities": [
+    "VF-844",
+    "Cloud Compute",
+    "Storage Ops",
+    "Q1-25",
+    "Q2-25",
+    "Q3-25",
+    "Q4-25",
+    "SLA Target"
+  ],
+  "data": {
+    "company_code": "VF-844",
+    "metric_name": "Gross Throughput",
+    "unit": "k-ops",
+    "periods": [
+      "Q1-25",
+      "Q2-25",
+      "Q3-25",
+      "Q4-25"
+    ],
+    "series": {
+      "Cloud Compute": [
+        40,
+        62,
+        71,
+        40
+      ],
+      "Storage Ops": [
+        45,
+        46,
+        82,
+        63
+      ]
+    },
+    "trend": [
+      44,
+      56,
+      72,
+      56
+    ],
+    "threshold_label": "SLA Target",
+    "threshold_value": 57,
+    "distractor_name": "Support Tickets (k)",
+    "distractor_unit": "k",
+    "distractor_values": [
+      67,
+      94,
+      79,
+      51
+    ]
+  },
+  "bounding_boxes": [
+    {
+      "label": "bar_Cloud Compute_Q1-25",
+      "x0": 275.08,
+      "y0": 489.97,
+      "x1": 301.08,
+      "y1": 508.72,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Cloud Compute_Q2-25",
+      "x0": 661.09,
+      "y0": 375.36,
+      "x1": 687.09,
+      "y1": 394.11,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Cloud Compute_Q3-25",
+      "x0": 1047.11,
+      "y0": 328.47,
+      "x1": 1073.11,
+      "y1": 347.22,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Cloud Compute_Q4-25",
+      "x0": 1433.13,
+      "y0": 489.97,
+      "x1": 1459.13,
+      "y1": 508.72,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Storage Ops_Q1-25",
+      "x0": 394.87,
+      "y0": 463.92,
+      "x1": 420.87,
+      "y1": 482.67,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Storage Ops_Q2-25",
+      "x0": 780.89,
+      "y0": 458.71,
+      "x1": 806.89,
+      "y1": 477.46,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Storage Ops_Q3-25",
+      "x0": 1166.91,
+      "y0": 271.17,
+      "x1": 1192.91,
+      "y1": 289.92,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Storage Ops_Q4-25",
+      "x0": 1552.92,
+      "y0": 370.15,
+      "x1": 1578.92,
+      "y1": 388.9,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "ylabel_main",
+      "x0": 50.83,
+      "y0": 318.94,
+      "x1": 73.08,
+      "y1": 598.37,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "legend_main",
+      "x0": 468.66,
+      "y0": 133.83,
+      "x1": 1385.34,
+      "y1": 168.33,
+      "kind": "legend",
+      "check_overlap": true
+    },
+    {
+      "label": "title",
+      "x0": 484.88,
+      "y0": 39.9,
+      "x1": 1315.12,
+      "y1": 69.07,
+      "kind": "title",
+      "check_overlap": true
+    },
+    {
+      "label": "ylabel_sub",
+      "x0": 53.29,
+      "y0": 939.01,
+      "x1": 73.08,
+      "y1": 951.01,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sub_title",
+      "x0": 135.0,
+      "y0": 818.41,
+      "x1": 676.06,
+      "y1": 839.42,
+      "kind": "text",
+      "check_overlap": true
+    }
+  ]
+}

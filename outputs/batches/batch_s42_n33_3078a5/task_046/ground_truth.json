@@ -1,0 +1,153 @@
+{
+  "task_id": "task_046",
+  "family": "visual_3d",
+  "difficulty": "easy",
+  "seed": 1744118884,
+  "layout_attempt": 0,
+  "title": "3D-556 — 3D Isometric GPU Utilization (%)",
+  "image_width": 1830,
+  "image_height": 1230,
+  "entities": [
+    "3D-556",
+    "Q1",
+    "Q2",
+    "Q3",
+    "NA-East",
+    "EU-West",
+    "AP-South"
+  ],
+  "data": {
+    "mode": "bar3d",
+    "code": "3D-556",
+    "metric_name": "GPU Utilization",
+    "unit": "%",
+    "x_labels": [
+      "Q1",
+      "Q2",
+      "Q3"
+    ],
+    "y_labels": [
+      "NA-East",
+      "EU-West",
+      "AP-South"
+    ],
+    "values": {
+      "NA-East": [
+        20,
+        57,
+        41
+      ],
+      "EU-West": [
+        55,
+        91,
+        21
+      ],
+      "AP-South": [
+        49,
+        28,
+        72
+      ]
+    }
+  },
+  "bounding_boxes": [
+    {
+      "label": "title",
+      "x0": 566.73,
+      "y0": 55.35,
+      "x1": 1263.27,
+      "y1": 84.52,
+      "kind": "title",
+      "check_overlap": true
+    },
+    {
+      "label": "legend",
+      "x0": 668.88,
+      "y0": 114.13,
+      "x1": 1161.12,
+      "y1": 148.63,
+      "kind": "legend",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q1_NA-East",
+      "x0": 567.1,
+      "y0": 787.43,
+      "x1": 593.1,
+      "y1": 805.35,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q2_NA-East",
+      "x0": 756.66,
+      "y0": 734.37,
+      "x1": 782.66,
+      "y1": 752.29,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q3_NA-East",
+      "x0": 960.99,
+      "y0": 878.17,
+      "x1": 986.99,
+      "y1": 896.08,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q1_EU-West",
+      "x0": 723.38,
+      "y0": 565.1,
+      "x1": 749.38,
+      "y1": 583.01,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q2_EU-West",
+      "x0": 915.63,
+      "y0": 508.01,
+      "x1": 941.63,
+      "y1": 525.93,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q3_EU-West",
+      "x0": 1114.85,
+      "y0": 842.46,
+      "x1": 1140.85,
+      "y1": 860.38,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q1_AP-South",
+      "x0": 874.92,
+      "y0": 494.98,
+      "x1": 900.92,
+      "y1": 512.9,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q2_AP-South",
+      "x0": 1063.35,
+      "y0": 639.51,
+      "x1": 1089.35,
+      "y1": 657.43,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar3d_Q3_AP-South",
+      "x0": 1266.34,
+      "y0": 557.12,
+      "x1": 1292.34,
+      "y1": 575.04,
+      "kind": "text",
+      "check_overlap": true
+    }
+  ]
+}

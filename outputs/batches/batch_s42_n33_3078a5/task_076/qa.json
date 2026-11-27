@@ -1,0 +1,21 @@
+{
+  "task_id": "task_076",
+  "family": "circuit_schematic",
+  "difficulty": "hard",
+  "question_type": "circuit_current_amps",
+  "question": "With the 24V DC supply and the switch positions shown, what is the total current I (in Amps) flowing through the closed parallel branches?",
+  "answer": "3",
+  "answer_type": "number",
+  "unit": "Amps",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Active CLOSED branches: B1 (12 Ω) and B2 (24 Ω).",
+    "Parallel Req = 8 Ω (OPEN branches carry 0 A).",
+    "Ohm's Law: I = V / Req = 24 / 8 = 3 Amps."
+  ],
+  "referenced_entities": [
+    "V=24V",
+    "B1",
+    "B2"
+  ]
+}

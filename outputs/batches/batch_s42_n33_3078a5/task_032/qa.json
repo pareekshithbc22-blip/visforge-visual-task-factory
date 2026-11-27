@@ -1,0 +1,21 @@
+{
+  "task_id": "task_032",
+  "family": "financial_chart",
+  "difficulty": "hard",
+  "question_type": "threshold_count",
+  "question": "In the top Net Bookings chart (VF-501), how many periods have Enterprise SaaS strictly greater than the dashed Forecast Floor line (79 $M)?",
+  "answer": "6",
+  "answer_type": "number",
+  "unit": "",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "The dashed Forecast Floor threshold is at 79 $M.",
+    "Check Enterprise SaaS values: [('Jan', 80), ('Feb', 61), ('Mar', 71), ('Apr', 90), ('May', 80), ('Jun', 88), ('Jul', 105), ('Aug', 95)].",
+    "Periods strictly above 79: ['Jan', 'Apr', 'May', 'Jun', 'Jul', 'Aug'] -> count = 6."
+  ],
+  "referenced_entities": [
+    "VF-501",
+    "Enterprise SaaS",
+    "Forecast Floor"
+  ]
+}

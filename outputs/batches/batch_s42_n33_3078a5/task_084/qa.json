@@ -1,0 +1,21 @@
+{
+  "task_id": "task_084",
+  "family": "financial_chart",
+  "difficulty": "easy",
+  "question_type": "exact_lookup",
+  "question": "In the top Gross Throughput chart (VF-744), what is the exact Hardware Div value (in k-ops) for period Q3-25?",
+  "answer": "65",
+  "answer_type": "number",
+  "unit": "k-ops",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Locate the top panel showing Gross Throughput (k-ops) for VF-744.",
+    "Find period 'Q3-25' on the horizontal axis and the 'Hardware Div' bar series.",
+    "Read the bar value label for Hardware Div in Q3-25: 65 k-ops."
+  ],
+  "referenced_entities": [
+    "VF-744",
+    "Hardware Div",
+    "Q3-25"
+  ]
+}

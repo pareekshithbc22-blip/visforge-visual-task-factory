@@ -1,0 +1,22 @@
+{
+  "task_id": "task_021",
+  "family": "financial_chart",
+  "difficulty": "medium",
+  "question_type": "yoy_delta",
+  "question": "For Retail Core (VF-612), what is the net change in Net Bookings from Q1 to Q2'26 (Q2'26 minus Q1) in $M?",
+  "answer": "46",
+  "answer_type": "number",
+  "unit": "$M",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Read Retail Core at start period Q1: 22.",
+    "Read Retail Core at end period Q2'26: 68.",
+    "Subtract start from end: 68 - 22 = 46."
+  ],
+  "referenced_entities": [
+    "VF-612",
+    "Retail Core",
+    "Q1",
+    "Q2'26"
+  ]
+}

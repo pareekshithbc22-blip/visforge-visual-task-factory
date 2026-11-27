@@ -1,0 +1,38 @@
+{
+  "task_id": "task_063",
+  "passed": true,
+  "checks": [
+    {
+      "name": "resolution_check",
+      "passed": true,
+      "score": 1.0,
+      "details": "Resolution 1520x1000 (min 1000x680)"
+    },
+    {
+      "name": "contrast_check",
+      "passed": true,
+      "score": 0.772,
+      "details": "Luminance std=38.62, range=238.0"
+    },
+    {
+      "name": "overlap_check",
+      "passed": true,
+      "score": 1.0,
+      "details": "93 boxes checked; 0 overlaps, 0 clipped"
+    },
+    {
+      "name": "grounding_check",
+      "passed": true,
+      "score": 1.0,
+      "details": "Verified 20 referenced entities against ground_truth.json"
+    }
+  ],
+  "failure_reasons": [],
+  "resolution": [
+    1520,
+    1000
+  ],
+  "contrast_std": 38.62,
+  "overlap_count": 0,
+  "missing_entities": []
+}

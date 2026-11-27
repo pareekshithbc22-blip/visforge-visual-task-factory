@@ -1,0 +1,23 @@
+{
+  "task_id": "task_071",
+  "family": "traffic_scene",
+  "difficulty": "hard",
+  "question_type": "vehicles_facing_red",
+  "question": "How many vehicles total across all approaches are currently facing a `RED` traffic signal?",
+  "answer": "3",
+  "answer_type": "number",
+  "unit": "vehicles",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Approaches with RED signal: ['West'].",
+    "Vehicles in those approaches: ['V4', 'V5', 'V6'].",
+    "Total facing RED = 3."
+  ],
+  "referenced_entities": [
+    "RED",
+    "West",
+    "V4",
+    "V5",
+    "V6"
+  ]
+}

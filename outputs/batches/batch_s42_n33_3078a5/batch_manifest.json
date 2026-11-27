@@ -1,0 +1,733 @@
+{
+  "batch_id": "batch_s42_n33_3078a5",
+  "created_at": "2026-11-27T06:12:19.271013+00:00",
+  "config": {
+    "seed": 42,
+    "count": 40,
+    "families": [
+      "financial_chart",
+      "topology_graph",
+      "spatial_grid",
+      "visual_3d",
+      "circuit_schematic",
+      "medical_monitor",
+      "blueprint_cad",
+      "invoice_doc",
+      "traffic_scene",
+      "retail_shelf",
+      "kanban_board"
+    ],
+    "difficulties": [
+      "easy",
+      "medium",
+      "hard"
+    ],
+    "dense_mode": false
+  },
+  "config_hash": "add16347e8c0",
+  "total_requested": 40,
+  "passed_count": 40,
+  "failed_count": 0,
+  "total_retries": 0,
+  "pass_rate": 100.0,
+  "family_counts": {
+    "spatial_grid": 3,
+    "topology_graph": 4,
+    "medical_monitor": 4,
+    "invoice_doc": 3,
+    "retail_shelf": 4,
+    "blueprint_cad": 4,
+    "circuit_schematic": 4,
+    "kanban_board": 3,
+    "financial_chart": 3,
+    "traffic_scene": 4,
+    "visual_3d": 4
+  },
+  "difficulty_counts": {
+    "medium": 12,
+    "easy": 13,
+    "hard": 15
+  },
+  "tasks": [
+    {
+      "task_id": "task_001",
+      "family": "spatial_grid",
+      "difficulty": "medium",
+      "seed": 420307,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "relative_above_right",
+      "question": "What is the quantity of the item located directly above cell (R3, C2)?",
+      "answer": "3",
+      "overlap_count": 0,
+      "contrast_std": 38.98,
+      "resolution": [
+        1520,
+        1000
+      ]
+    },
+    {
+      "task_id": "task_002",
+      "family": "topology_graph",
+      "difficulty": "medium",
+      "seed": 420404,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "max_path_latency",
+      "question": "Considering all directed paths from INGRESS to EGRESS (regardless of node status), what is the MAXIMUM total path latency in ms (sum of all node latencies plus all edge weights along the path)?",
+      "answer": "209",
+      "overlap_count": 0,
+      "contrast_std": 28.64,
+      "resolution": [
+        1740,
+        1110
+      ]
+    },
+    {
+      "task_id": "task_003",
+      "family": "medical_monitor",
+      "difficulty": "easy",
+      "seed": 420501,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "count_peaks_above",
+      "question": "On the Lead II ECG waveform, how many labeled peaks (P1..P6) strictly exceed the 1.40 mV limit line?",
+      "answer": "4",
+      "overlap_count": 0,
+      "contrast_std": 27.96,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_004",
+      "family": "invoice_doc",
+      "difficulty": "easy",
+      "seed": 420598,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "invoice_stamp_lookup",
+      "question": "What payment status stamp (`PAID`, `DUE`, or `OVERDUE`) appears on invoice INV-3796?",
+      "answer": "OVERDUE",
+      "overlap_count": 0,
+      "contrast_std": 103.14,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_005",
+      "family": "retail_shelf",
+      "difficulty": "hard",
+      "seed": 420695,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "shelf_discounted_total",
+      "question": "What is the total retail value (in USD $) of all stocked items on shelf `S3` after applying any `% OFF` stickers?",
+      "answer": "26",
+      "overlap_count": 0,
+      "contrast_std": 40.56,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_006",
+      "family": "retail_shelf",
+      "difficulty": "easy",
+      "seed": 420792,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "stock_count_product",
+      "question": "Excluding `OUT OF STOCK` gaps, how many `Chips` units are currently stocked on the shelves?",
+      "answer": "1",
+      "overlap_count": 0,
+      "contrast_std": 37.68,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_007",
+      "family": "blueprint_cad",
+      "difficulty": "easy",
+      "seed": 420889,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "room_area_lookup",
+      "question": "What is the floor area (in square meters, m²) of 'Archive'?",
+      "answer": "42",
+      "overlap_count": 0,
+      "contrast_std": 37.72,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_008",
+      "family": "spatial_grid",
+      "difficulty": "easy",
+      "seed": 420986,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "row_sum",
+      "question": "What is the total combined quantity of all items in row R1?",
+      "answer": "31",
+      "overlap_count": 0,
+      "contrast_std": 34.05,
+      "resolution": [
+        1520,
+        1000
+      ]
+    },
+    {
+      "task_id": "task_009",
+      "family": "circuit_schematic",
+      "difficulty": "easy",
+      "seed": 421083,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "active_led_lookup",
+      "question": "Based on the switch states shown in the schematic (S1, S2), which single LED is energized (ON)?",
+      "answer": "LED-B",
+      "overlap_count": 0,
+      "contrast_std": 23.1,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_010",
+      "family": "circuit_schematic",
+      "difficulty": "hard",
+      "seed": 421180,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "circuit_current_amps",
+      "question": "With the 30V DC supply and the switch positions shown, what is the total current I (in Amps) flowing through the closed parallel branches?",
+      "answer": "3",
+      "overlap_count": 0,
+      "contrast_std": 26.86,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_011",
+      "family": "spatial_grid",
+      "difficulty": "hard",
+      "seed": 421277,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "conditional_filtered_sum",
+      "question": "What is the total quantity of all Green items with priority P1 or P2 located in columns C2 through C7 (inclusive)?",
+      "answer": "143",
+      "overlap_count": 0,
+      "contrast_std": 40.18,
+      "resolution": [
+        1520,
+        1000
+      ]
+    },
+    {
+      "task_id": "task_012",
+      "family": "kanban_board",
+      "difficulty": "medium",
+      "seed": 421374,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "assignee_story_points",
+      "question": "What is the total Story Points (`pts`) assigned to `Alice` across all 4 columns?",
+      "answer": "21",
+      "overlap_count": 0,
+      "contrast_std": 30.61,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_013",
+      "family": "financial_chart",
+      "difficulty": "easy",
+      "seed": 421471,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "exact_lookup",
+      "question": "In the top Gross Throughput chart (VF-651), what is the exact Retail Core value (in k-ops) for period Q4-25?",
+      "answer": "27",
+      "overlap_count": 0,
+      "contrast_std": 46.53,
+      "resolution": [
+        1800,
+        1140
+      ]
+    },
+    {
+      "task_id": "task_014",
+      "family": "kanban_board",
+      "difficulty": "hard",
+      "seed": 421568,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "column_highest_points",
+      "question": "Which Kanban column (`Backlog`, `In Progress`, `Review`, or `Done`) has the highest combined Story Points (`pts`)?",
+      "answer": "Review",
+      "overlap_count": 0,
+      "contrast_std": 34.85,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_015",
+      "family": "traffic_scene",
+      "difficulty": "medium",
+      "seed": 421665,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "busiest_approach",
+      "question": "Which road approach (`North`, `South`, `East`, or `West`) currently has the greatest number of vehicles?",
+      "answer": "West",
+      "overlap_count": 0,
+      "contrast_std": 38.32,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_016",
+      "family": "medical_monitor",
+      "difficulty": "hard",
+      "seed": 421762,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "alarm_trigger_vital",
+      "question": "Exactly one vital metric (HR, SpO2, BP, or TEMP) violates its printed alarm threshold. Which metric is triggering the alarm?",
+      "answer": "BP",
+      "overlap_count": 0,
+      "contrast_std": 29.73,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_017",
+      "family": "traffic_scene",
+      "difficulty": "easy",
+      "seed": 421859,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "count_approach_vehicles",
+      "question": "How many vehicles total are positioned on the East approach arm?",
+      "answer": "3",
+      "overlap_count": 0,
+      "contrast_std": 38.2,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_018",
+      "family": "topology_graph",
+      "difficulty": "hard",
+      "seed": 421956,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "min_healthy_path",
+      "question": "Excluding any nodes marked FAILED, what is the MINIMUM total end-to-end latency in ms from INGRESS to EGRESS (sum of node latencies and edge weights along the valid path)?",
+      "answer": "174",
+      "overlap_count": 0,
+      "contrast_std": 30.74,
+      "resolution": [
+        1740,
+        1110
+      ]
+    },
+    {
+      "task_id": "task_019",
+      "family": "invoice_doc",
+      "difficulty": "hard",
+      "seed": 422053,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "net_payable_calc",
+      "question": "Using Subtotal + Tax (10%) - Discount from invoice INV-8567, what is the exact Net Payable amount in USD?",
+      "answer": "1256",
+      "overlap_count": 0,
+      "contrast_std": 103.02,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_020",
+      "family": "circuit_schematic",
+      "difficulty": "medium",
+      "seed": 422150,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "equivalent_resistance",
+      "question": "Considering only the active branches whose switches are CLOSED, what is the total equivalent resistance (in Ohms) of the circuit?",
+      "answer": "6",
+      "overlap_count": 0,
+      "contrast_std": 26.94,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_021",
+      "family": "financial_chart",
+      "difficulty": "medium",
+      "seed": 422247,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "yoy_delta",
+      "question": "For Retail Core (VF-612), what is the net change in Net Bookings from Q1 to Q2'26 (Q2'26 minus Q1) in $M?",
+      "answer": "46",
+      "overlap_count": 0,
+      "contrast_std": 50.78,
+      "resolution": [
+        1800,
+        1140
+      ]
+    },
+    {
+      "task_id": "task_022",
+      "family": "invoice_doc",
+      "difficulty": "medium",
+      "seed": 422344,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "category_subtotal",
+      "question": "What is the combined Line Total (in USD) for all 'Hardware' category items on INV-4541?",
+      "answer": "1150",
+      "overlap_count": 0,
+      "contrast_std": 103.17,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_023",
+      "family": "kanban_board",
+      "difficulty": "easy",
+      "seed": 422441,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "count_blocked_high_priority",
+      "question": "Across the entire Kanban board, how many cards have status `BLOCKED` AND priority `P0` or `P1`?",
+      "answer": "1",
+      "overlap_count": 0,
+      "contrast_std": 30.29,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_024",
+      "family": "visual_3d",
+      "difficulty": "easy",
+      "seed": 422538,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "3d_cluster_count",
+      "question": "In this 3D telemetry cluster plot (3DS-607), how many data nodes belong to the 'Anomaly-Burst' cluster?",
+      "answer": "4",
+      "overlap_count": 0,
+      "contrast_std": 18.36,
+      "resolution": [
+        1860,
+        1230
+      ]
+    },
+    {
+      "task_id": "task_025",
+      "family": "visual_3d",
+      "difficulty": "hard",
+      "seed": 422635,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "3d_coordinate_delta",
+      "question": "In this 3D isometric Storage IOPS bar chart (3D-135), compute the signed difference (maximum bar in 'SA-Core' minus minimum bar in 'AP-South') in kIOPS.",
+      "answer": "61",
+      "overlap_count": 0,
+      "contrast_std": 33.22,
+      "resolution": [
+        1830,
+        1230
+      ]
+    },
+    {
+      "task_id": "task_026",
+      "family": "medical_monitor",
+      "difficulty": "medium",
+      "seed": 422732,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "vital_pulse_pressure",
+      "question": "From the BP (mmHg) readout panel on the right, what is the Pulse Pressure (Systolic minus Diastolic)?",
+      "answer": "38",
+      "overlap_count": 0,
+      "contrast_std": 28.91,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_027",
+      "family": "blueprint_cad",
+      "difficulty": "medium",
+      "seed": 422829,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "sensor_area_sum",
+      "question": "What is the combined floor area (in m²) of all rooms equipped with a 'Access' sensor?",
+      "answer": "120",
+      "overlap_count": 0,
+      "contrast_std": 40.65,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_028",
+      "family": "topology_graph",
+      "difficulty": "easy",
+      "seed": 422926,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "bottleneck_node",
+      "question": "In this microservice topology DAG, which single node has the highest individual processing latency (ms)?",
+      "answer": "EDGE-LB",
+      "overlap_count": 0,
+      "contrast_std": 26.26,
+      "resolution": [
+        1740,
+        1110
+      ]
+    },
+    {
+      "task_id": "task_029",
+      "family": "blueprint_cad",
+      "difficulty": "hard",
+      "seed": 423023,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "door_hop_count",
+      "question": "Starting inside 'Vault', what is the minimum number of doorways you must pass through to reach 'Control Lab' following the blue door openings?",
+      "answer": "5",
+      "overlap_count": 0,
+      "contrast_std": 40.51,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_030",
+      "family": "traffic_scene",
+      "difficulty": "hard",
+      "seed": 423120,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "vehicles_facing_red",
+      "question": "How many vehicles total across all approaches are currently facing a `RED` traffic signal?",
+      "answer": "4",
+      "overlap_count": 0,
+      "contrast_std": 38.28,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_031",
+      "family": "visual_3d",
+      "difficulty": "medium",
+      "seed": 423217,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "3d_slice_sum",
+      "question": "In this 3D isometric Storage IOPS bar chart (3D-701), what is the total sum (in kIOPS) of all bars in the 'NA-East' row across Q1–Q4?",
+      "answer": "162",
+      "overlap_count": 0,
+      "contrast_std": 28.63,
+      "resolution": [
+        1830,
+        1230
+      ]
+    },
+    {
+      "task_id": "task_032",
+      "family": "financial_chart",
+      "difficulty": "hard",
+      "seed": 423314,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "threshold_count",
+      "question": "In the top Net Bookings chart (VF-501), how many periods have Enterprise SaaS strictly greater than the dashed Forecast Floor line (79 $M)?",
+      "answer": "6",
+      "overlap_count": 0,
+      "contrast_std": 51.49,
+      "resolution": [
+        1800,
+        1140
+      ]
+    },
+    {
+      "task_id": "task_033",
+      "family": "retail_shelf",
+      "difficulty": "medium",
+      "seed": 423411,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "cheapest_discounted_product",
+      "question": "After applying each item's `% OFF` discount tag to its printed price, which product name has the lowest effective price?",
+      "answer": "Pasta",
+      "overlap_count": 0,
+      "contrast_std": 38.55,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_034",
+      "family": "retail_shelf",
+      "difficulty": "easy",
+      "seed": 1760456974,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "stock_count_product",
+      "question": "Excluding `OUT OF STOCK` gaps, how many `Juice` units are currently stocked on the shelves?",
+      "answer": "1",
+      "overlap_count": 0,
+      "contrast_std": 36.58,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_035",
+      "family": "topology_graph",
+      "difficulty": "hard",
+      "seed": 1760792783,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "failure_disconnect_count",
+      "question": "If node RATE-LIM fails completely and cannot forward any traffic, how many other nodes in the topology become completely unreachable from INGRESS (excluding RATE-LIM itself)?",
+      "answer": "0",
+      "overlap_count": 0,
+      "contrast_std": 31.28,
+      "resolution": [
+        1740,
+        1110
+      ]
+    },
+    {
+      "task_id": "task_036",
+      "family": "visual_3d",
+      "difficulty": "hard",
+      "seed": 1762381680,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "3d_coordinate_delta",
+      "question": "In this 3D isometric Cluster Throughput bar chart (3D-551), compute the signed difference (maximum bar in 'EU-West' minus minimum bar in 'NA-East') in kRPS.",
+      "answer": "53",
+      "overlap_count": 0,
+      "contrast_std": 30.52,
+      "resolution": [
+        1830,
+        1230
+      ]
+    },
+    {
+      "task_id": "task_037",
+      "family": "medical_monitor",
+      "difficulty": "medium",
+      "seed": 1764159979,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "vital_pulse_pressure",
+      "question": "From the BP (mmHg) readout panel on the right, what is the Pulse Pressure (Systolic minus Diastolic)?",
+      "answer": "42",
+      "overlap_count": 0,
+      "contrast_std": 28.92,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_038",
+      "family": "traffic_scene",
+      "difficulty": "hard",
+      "seed": 1765096136,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "vehicles_facing_red",
+      "question": "How many vehicles total across all approaches are currently facing a `RED` traffic signal?",
+      "answer": "2",
+      "overlap_count": 0,
+      "contrast_std": 38.68,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_039",
+      "family": "circuit_schematic",
+      "difficulty": "easy",
+      "seed": 1765186400,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "active_led_lookup",
+      "question": "Based on the switch states shown in the schematic (S1, S2), which single LED is energized (ON)?",
+      "answer": "LED-A",
+      "overlap_count": 0,
+      "contrast_std": 23.01,
+      "resolution": [
+        1200,
+        760
+      ]
+    },
+    {
+      "task_id": "task_040",
+      "family": "blueprint_cad",
+      "difficulty": "hard",
+      "seed": 1765476324,
+      "attempts": 1,
+      "passed": true,
+      "question_type": "door_hop_count",
+      "question": "Starting inside 'Archive', what is the minimum number of doorways you must pass through to reach 'Vault' following the blue door openings?",
+      "answer": "5",
+      "overlap_count": 0,
+      "contrast_std": 40.6,
+      "resolution": [
+        1200,
+        760
+      ]
+    }
+  ]
+}

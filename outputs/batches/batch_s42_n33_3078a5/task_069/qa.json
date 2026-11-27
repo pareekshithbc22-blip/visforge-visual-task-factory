@@ -1,0 +1,21 @@
+{
+  "task_id": "task_069",
+  "family": "visual_3d",
+  "difficulty": "hard",
+  "question_type": "3d_coordinate_delta",
+  "question": "In this 3D isometric Cluster Throughput bar chart (3D-201), compute the signed difference (maximum bar in 'NA-East' minus minimum bar in 'AP-South') in kRPS.",
+  "answer": "12",
+  "answer_type": "number",
+  "unit": "kRPS",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Row 'NA-East' values = [27, 47, 72, 32] -> max = 72.",
+    "Row 'AP-South' values = [78, 85, 60, 66] -> min = 60.",
+    "Difference = 72 - 60 = 12 kRPS."
+  ],
+  "referenced_entities": [
+    "3D-201",
+    "NA-East",
+    "AP-South"
+  ]
+}

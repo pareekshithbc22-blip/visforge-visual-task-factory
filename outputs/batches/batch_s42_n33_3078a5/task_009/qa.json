@@ -1,0 +1,21 @@
+{
+  "task_id": "task_009",
+  "family": "circuit_schematic",
+  "difficulty": "easy",
+  "question_type": "active_led_lookup",
+  "question": "Based on the switch states shown in the schematic (S1, S2), which single LED is energized (ON)?",
+  "answer": "LED-B",
+  "answer_type": "string",
+  "unit": "",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Check switch states: S1=OPEN, S2=CLOSED",
+    "Only switch S2 in branch B2 is CLOSED.",
+    "Therefore, LED-B is energized and ON."
+  ],
+  "referenced_entities": [
+    "S2",
+    "B2",
+    "LED-B"
+  ]
+}

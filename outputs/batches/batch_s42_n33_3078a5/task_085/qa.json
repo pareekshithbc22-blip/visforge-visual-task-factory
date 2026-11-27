@@ -1,0 +1,20 @@
+{
+  "task_id": "task_085",
+  "family": "kanban_board",
+  "difficulty": "medium",
+  "question_type": "assignee_story_points",
+  "question": "What is the total Story Points (`pts`) assigned to `Bob` across all 4 columns?",
+  "answer": "8",
+  "answer_type": "number",
+  "unit": "pts",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Cards assigned to Bob: ENG-112 (3 pts), ENG-113 (5 pts).",
+    "Total story points = 8."
+  ],
+  "referenced_entities": [
+    "Bob",
+    "ENG-112",
+    "ENG-113"
+  ]
+}

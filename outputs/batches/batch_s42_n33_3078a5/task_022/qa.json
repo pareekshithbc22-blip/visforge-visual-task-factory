@@ -1,0 +1,22 @@
+{
+  "task_id": "task_022",
+  "family": "invoice_doc",
+  "difficulty": "medium",
+  "question_type": "category_subtotal",
+  "question": "What is the combined Line Total (in USD) for all 'Hardware' category items on INV-4541?",
+  "answer": "1150",
+  "answer_type": "number",
+  "unit": "USD",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Filter rows with Category == 'Hardware': GPU Node Cluster ($400), NVMe Rack Unit ($360), Edge Router X4 ($390).",
+    "Sum = $1150."
+  ],
+  "referenced_entities": [
+    "INV-4541",
+    "Hardware",
+    "GPU Node Cluster",
+    "NVMe Rack Unit",
+    "Edge Router X4"
+  ]
+}

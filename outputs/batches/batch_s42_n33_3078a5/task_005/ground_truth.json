@@ -1,0 +1,525 @@
+{
+  "task_id": "task_005",
+  "family": "retail_shelf",
+  "difficulty": "hard",
+  "seed": 420695,
+  "layout_attempt": 0,
+  "title": "Retail Store Shelf Inventory & Pricing Display (TASK_005)",
+  "image_width": 1200,
+  "image_height": 760,
+  "entities": [
+    "Tea",
+    "Coffee",
+    "Juice",
+    "Pasta",
+    "Cereal",
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "data": {
+    "shelves": 4,
+    "cols": 5,
+    "catalog": [
+      {
+        "product": "Tea",
+        "color_name": "Teal",
+        "hex": "#14b8a6",
+        "base_price": 10,
+        "discount_pct": 20,
+        "final_price": 8
+      },
+      {
+        "product": "Coffee",
+        "color_name": "Gold",
+        "hex": "#f59e0b",
+        "base_price": 7,
+        "discount_pct": 0,
+        "final_price": 7
+      },
+      {
+        "product": "Juice",
+        "color_name": "Green",
+        "hex": "#22c55e",
+        "base_price": 8,
+        "discount_pct": 50,
+        "final_price": 4
+      },
+      {
+        "product": "Pasta",
+        "color_name": "Blue",
+        "hex": "#3b82f6",
+        "base_price": 11,
+        "discount_pct": 0,
+        "final_price": 11
+      },
+      {
+        "product": "Cereal",
+        "color_name": "Red",
+        "hex": "#ef4444",
+        "base_price": 10,
+        "discount_pct": 0,
+        "final_price": 10
+      }
+    ],
+    "slots": [
+      {
+        "shelf": 1,
+        "slot": 1,
+        "in_stock": true,
+        "product": "Tea",
+        "color_name": "Teal",
+        "hex": "#14b8a6",
+        "base_price": 10,
+        "discount_pct": 20,
+        "final_price": 8
+      },
+      {
+        "shelf": 1,
+        "slot": 2,
+        "in_stock": true,
+        "product": "Coffee",
+        "color_name": "Gold",
+        "hex": "#f59e0b",
+        "base_price": 7,
+        "discount_pct": 0,
+        "final_price": 7
+      },
+      {
+        "shelf": 1,
+        "slot": 3,
+        "in_stock": true,
+        "product": "Juice",
+        "color_name": "Green",
+        "hex": "#22c55e",
+        "base_price": 8,
+        "discount_pct": 50,
+        "final_price": 4
+      },
+      {
+        "shelf": 1,
+        "slot": 4,
+        "in_stock": true,
+        "product": "Pasta",
+        "color_name": "Blue",
+        "hex": "#3b82f6",
+        "base_price": 11,
+        "discount_pct": 0,
+        "final_price": 11
+      },
+      {
+        "shelf": 1,
+        "slot": 5,
+        "in_stock": true,
+        "product": "Cereal",
+        "color_name": "Red",
+        "hex": "#ef4444",
+        "base_price": 10,
+        "discount_pct": 0,
+        "final_price": 10
+      },
+      {
+        "shelf": 2,
+        "slot": 1,
+        "in_stock": true,
+        "product": "Juice",
+        "color_name": "Green",
+        "hex": "#22c55e",
+        "base_price": 8,
+        "discount_pct": 50,
+        "final_price": 4
+      },
+      {
+        "shelf": 2,
+        "slot": 2,
+        "in_stock": true,
+        "product": "Pasta",
+        "color_name": "Blue",
+        "hex": "#3b82f6",
+        "base_price": 11,
+        "discount_pct": 0,
+        "final_price": 11
+      },
+      {
+        "shelf": 2,
+        "slot": 3,
+        "in_stock": true,
+        "product": "Coffee",
+        "color_name": "Gold",
+        "hex": "#f59e0b",
+        "base_price": 7,
+        "discount_pct": 0,
+        "final_price": 7
+      },
+      {
+        "shelf": 2,
+        "slot": 4,
+        "in_stock": true,
+        "product": "Pasta",
+        "color_name": "Blue",
+        "hex": "#3b82f6",
+        "base_price": 11,
+        "discount_pct": 0,
+        "final_price": 11
+      },
+      {
+        "shelf": 2,
+        "slot": 5,
+        "in_stock": true,
+        "product": "Pasta",
+        "color_name": "Blue",
+        "hex": "#3b82f6",
+        "base_price": 11,
+        "discount_pct": 0,
+        "final_price": 11
+      },
+      {
+        "shelf": 3,
+        "slot": 1,
+        "in_stock": true,
+        "product": "Coffee",
+        "color_name": "Gold",
+        "hex": "#f59e0b",
+        "base_price": 7,
+        "discount_pct": 0,
+        "final_price": 7
+      },
+      {
+        "shelf": 3,
+        "slot": 4,
+        "in_stock": true,
+        "product": "Tea",
+        "color_name": "Teal",
+        "hex": "#14b8a6",
+        "base_price": 10,
+        "discount_pct": 20,
+        "final_price": 8
+      },
+      {
+        "shelf": 3,
+        "slot": 5,
+        "in_stock": true,
+        "product": "Pasta",
+        "color_name": "Blue",
+        "hex": "#3b82f6",
+        "base_price": 11,
+        "discount_pct": 0,
+        "final_price": 11
+      },
+      {
+        "shelf": 4,
+        "slot": 2,
+        "in_stock": true,
+        "product": "Juice",
+        "color_name": "Green",
+        "hex": "#22c55e",
+        "base_price": 8,
+        "discount_pct": 50,
+        "final_price": 4
+      },
+      {
+        "shelf": 4,
+        "slot": 3,
+        "in_stock": true,
+        "product": "Cereal",
+        "color_name": "Red",
+        "hex": "#ef4444",
+        "base_price": 10,
+        "discount_pct": 0,
+        "final_price": 10
+      },
+      {
+        "shelf": 4,
+        "slot": 4,
+        "in_stock": true,
+        "product": "Pasta",
+        "color_name": "Blue",
+        "hex": "#3b82f6",
+        "base_price": 11,
+        "discount_pct": 0,
+        "final_price": 11
+      },
+      {
+        "shelf": 4,
+        "slot": 5,
+        "in_stock": true,
+        "product": "Pasta",
+        "color_name": "Blue",
+        "hex": "#3b82f6",
+        "base_price": 11,
+        "discount_pct": 0,
+        "final_price": 11
+      },
+      {
+        "shelf": 3,
+        "slot": 2,
+        "in_stock": false,
+        "product": "OUT OF STOCK",
+        "color_name": "None",
+        "hex": "#334155",
+        "base_price": 0,
+        "discount_pct": 0,
+        "final_price": 0
+      },
+      {
+        "shelf": 3,
+        "slot": 3,
+        "in_stock": false,
+        "product": "OUT OF STOCK",
+        "color_name": "None",
+        "hex": "#334155",
+        "base_price": 0,
+        "discount_pct": 0,
+        "final_price": 0
+      },
+      {
+        "shelf": 4,
+        "slot": 1,
+        "in_stock": false,
+        "product": "OUT OF STOCK",
+        "color_name": "None",
+        "hex": "#334155",
+        "base_price": 0,
+        "discount_pct": 0,
+        "final_price": 0
+      }
+    ]
+  },
+  "bounding_boxes": [
+    {
+      "label": "title",
+      "x0": 40.0,
+      "y0": 20.0,
+      "x1": 763.0,
+      "y1": 42.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "subtitle",
+      "x0": 40.0,
+      "y0": 50.0,
+      "x1": 562.0,
+      "y1": 64.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "shelf_1_lbl",
+      "x0": 84.0,
+      "y0": 162.0,
+      "x1": 108.0,
+      "y1": 176.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "item_s1_1",
+      "x0": 146.0,
+      "y0": 106.0,
+      "x1": 326.0,
+      "y1": 226.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "item_s1_2",
+      "x0": 346.0,
+      "y0": 106.0,
+      "x1": 526.0,
+      "y1": 226.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "item_s1_3",
+      "x0": 546.0,
+      "y0": 106.0,
+      "x1": 726.0,
+      "y1": 226.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "item_s1_4",
+      "x0": 746.0,
+      "y0": 106.0,
+      "x1": 926.0,
+      "y1": 226.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "item_s1_5",
+      "x0": 946.0,
+      "y0": 106.0,
+      "x1": 1126.0,
+      "y1": 226.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "shelf_2_lbl",
+      "x0": 84.0,
+      "y0": 318.0,
+      "x1": 108.0,
+      "y1": 332.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "item_s2_1",
+      "x0": 146.0,
+      "y0": 262.0,
+      "x1": 326.0,
+      "y1": 382.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "item_s2_2",
+      "x0": 346.0,
+      "y0": 262.0,
+      "x1": 526.0,
+      "y1": 382.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "item_s2_3",
+      "x0": 546.0,
+      "y0": 262.0,
+      "x1": 726.0,
+      "y1": 382.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "item_s2_4",
+      "x0": 746.0,
+      "y0": 262.0,
+      "x1": 926.0,
+      "y1": 382.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "item_s2_5",
+      "x0": 946.0,
+      "y0": 262.0,
+      "x1": 1126.0,
+      "y1": 382.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "shelf_3_lbl",
+      "x0": 84.0,
+      "y0": 474.0,
+      "x1": 108.0,
+      "y1": 488.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "item_s3_1",
+      "x0": 146.0,
+      "y0": 418.0,
+      "x1": 326.0,
+      "y1": 538.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "oos_s3_2",
+      "x0": 346.0,
+      "y0": 418.0,
+      "x1": 526.0,
+      "y1": 538.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "oos_s3_3",
+      "x0": 546.0,
+      "y0": 418.0,
+      "x1": 726.0,
+      "y1": 538.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "item_s3_4",
+      "x0": 746.0,
+      "y0": 418.0,
+      "x1": 926.0,
+      "y1": 538.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "item_s3_5",
+      "x0": 946.0,
+      "y0": 418.0,
+      "x1": 1126.0,
+      "y1": 538.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "shelf_4_lbl",
+      "x0": 84.0,
+      "y0": 630.0,
+      "x1": 108.0,
+      "y1": 644.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "oos_s4_1",
+      "x0": 146.0,
+      "y0": 574.0,
+      "x1": 326.0,
+      "y1": 694.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "item_s4_2",
+      "x0": 346.0,
+      "y0": 574.0,
+      "x1": 526.0,
+      "y1": 694.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "item_s4_3",
+      "x0": 546.0,
+      "y0": 574.0,
+      "x1": 726.0,
+      "y1": 694.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "item_s4_4",
+      "x0": 746.0,
+      "y0": 574.0,
+      "x1": 926.0,
+      "y1": 694.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "item_s4_5",
+      "x0": 946.0,
+      "y0": 574.0,
+      "x1": 1126.0,
+      "y1": 694.0,
+      "kind": "symbol",
+      "check_overlap": true
+    }
+  ]
+}

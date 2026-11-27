@@ -1,0 +1,359 @@
+{
+  "task_id": "task_055",
+  "family": "financial_chart",
+  "difficulty": "hard",
+  "seed": 1747104213,
+  "layout_attempt": 0,
+  "title": "VF-321 — Quarterly Revenue & Telemetry Overview",
+  "image_width": 1800,
+  "image_height": 1140,
+  "entities": [
+    "VF-321",
+    "Cloud Compute",
+    "Storage Ops",
+    "AI Inference",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Target Quota"
+  ],
+  "data": {
+    "company_code": "VF-321",
+    "metric_name": "Quarterly Revenue",
+    "unit": "$M",
+    "periods": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug"
+    ],
+    "series": {
+      "Cloud Compute": [
+        37,
+        55,
+        42,
+        51,
+        74,
+        78,
+        35,
+        82
+      ],
+      "Storage Ops": [
+        62,
+        83,
+        67,
+        72,
+        94,
+        84,
+        81,
+        94
+      ],
+      "AI Inference": [
+        49,
+        50,
+        43,
+        54,
+        87,
+        56,
+        62,
+        76
+      ]
+    },
+    "trend": [
+      53,
+      59,
+      56,
+      54,
+      84,
+      79,
+      57,
+      84
+    ],
+    "threshold_label": "Target Quota",
+    "threshold_value": 70,
+    "distractor_name": "Latency Jitter (ms)",
+    "distractor_unit": "ms",
+    "distractor_values": [
+      74,
+      76,
+      89,
+      19,
+      59,
+      87,
+      62,
+      23
+    ]
+  },
+  "bounding_boxes": [
+    {
+      "label": "bar_Cloud Compute_Jan",
+      "x0": 183.66,
+      "y0": 532.29,
+      "x1": 207.66,
+      "y1": 548.95,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Cloud Compute_Feb",
+      "x0": 379.14,
+      "y0": 450.49,
+      "x1": 403.14,
+      "y1": 467.15,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Cloud Compute_Mar",
+      "x0": 574.61,
+      "y0": 509.56,
+      "x1": 598.61,
+      "y1": 526.23,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Cloud Compute_Apr",
+      "x0": 770.08,
+      "y0": 468.66,
+      "x1": 794.08,
+      "y1": 485.33,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Cloud Compute_May",
+      "x0": 965.55,
+      "y0": 364.14,
+      "x1": 989.55,
+      "y1": 380.81,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Cloud Compute_Jun",
+      "x0": 1161.03,
+      "y0": 345.96,
+      "x1": 1185.03,
+      "y1": 362.63,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Cloud Compute_Jul",
+      "x0": 1356.5,
+      "y0": 541.38,
+      "x1": 1380.5,
+      "y1": 558.04,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Cloud Compute_Aug",
+      "x0": 1551.97,
+      "y0": 327.78,
+      "x1": 1575.97,
+      "y1": 344.45,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Storage Ops_Jan",
+      "x0": 230.85,
+      "y0": 407.99,
+      "x1": 254.85,
+      "y1": 424.66,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Storage Ops_Feb",
+      "x0": 426.32,
+      "y0": 312.56,
+      "x1": 450.32,
+      "y1": 329.23,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Storage Ops_Mar",
+      "x0": 621.79,
+      "y0": 385.27,
+      "x1": 645.79,
+      "y1": 401.94,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Storage Ops_Apr",
+      "x0": 817.26,
+      "y0": 362.55,
+      "x1": 841.26,
+      "y1": 379.22,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Storage Ops_May",
+      "x0": 1012.74,
+      "y0": 262.57,
+      "x1": 1036.74,
+      "y1": 279.24,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Storage Ops_Jun",
+      "x0": 1208.21,
+      "y0": 308.02,
+      "x1": 1232.21,
+      "y1": 324.68,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Storage Ops_Jul",
+      "x0": 1403.68,
+      "y0": 321.65,
+      "x1": 1427.68,
+      "y1": 338.32,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_Storage Ops_Aug",
+      "x0": 1599.15,
+      "y0": 262.57,
+      "x1": 1623.15,
+      "y1": 279.24,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_AI Inference_Jan",
+      "x0": 278.03,
+      "y0": 477.75,
+      "x1": 302.03,
+      "y1": 494.42,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_AI Inference_Feb",
+      "x0": 473.5,
+      "y0": 473.21,
+      "x1": 497.5,
+      "y1": 489.88,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_AI Inference_Mar",
+      "x0": 668.97,
+      "y0": 505.02,
+      "x1": 692.97,
+      "y1": 521.69,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_AI Inference_Apr",
+      "x0": 864.45,
+      "y0": 455.03,
+      "x1": 888.45,
+      "y1": 471.7,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_AI Inference_May",
+      "x0": 1059.92,
+      "y0": 305.06,
+      "x1": 1083.92,
+      "y1": 321.73,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_AI Inference_Jun",
+      "x0": 1255.39,
+      "y0": 445.94,
+      "x1": 1279.39,
+      "y1": 462.61,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_AI Inference_Jul",
+      "x0": 1450.86,
+      "y0": 418.67,
+      "x1": 1474.86,
+      "y1": 435.34,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "bar_AI Inference_Aug",
+      "x0": 1646.34,
+      "y0": 355.05,
+      "x1": 1670.34,
+      "y1": 371.72,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "ylabel_main",
+      "x0": 50.83,
+      "y0": 325.65,
+      "x1": 73.08,
+      "y1": 591.66,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "legend_main",
+      "x0": 354.09,
+      "y0": 133.83,
+      "x1": 1499.91,
+      "y1": 168.33,
+      "kind": "legend",
+      "check_overlap": true
+    },
+    {
+      "label": "title",
+      "x0": 477.88,
+      "y0": 39.9,
+      "x1": 1322.12,
+      "y1": 69.07,
+      "kind": "title",
+      "check_overlap": true
+    },
+    {
+      "label": "ylabel_sub",
+      "x0": 53.29,
+      "y0": 930.51,
+      "x1": 73.08,
+      "y1": 959.51,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sub_title",
+      "x0": 135.0,
+      "y0": 818.41,
+      "x1": 672.45,
+      "y1": 839.42,
+      "kind": "text",
+      "check_overlap": true
+    }
+  ]
+}

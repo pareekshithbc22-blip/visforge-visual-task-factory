@@ -1,0 +1,24 @@
+{
+  "task_id": "task_075",
+  "family": "visual_3d",
+  "difficulty": "medium",
+  "question_type": "3d_slice_sum",
+  "question": "In this 3D isometric GPU Utilization bar chart (3D-891), what is the total sum (in %) of all bars in the 'AP-South' row across Q1–Q4?",
+  "answer": "177",
+  "answer_type": "number",
+  "unit": "%",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Locate row 'AP-South' along the Y-axis.",
+    "Values across ['Q1', 'Q2', 'Q3', 'Q4']: [25, 77, 36, 39].",
+    "Sum = 25 + 77 + 36 + 39 = 177 %."
+  ],
+  "referenced_entities": [
+    "3D-891",
+    "AP-South",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "task_id": "task_029",
+  "family": "blueprint_cad",
+  "difficulty": "hard",
+  "question_type": "door_hop_count",
+  "question": "Starting inside 'Vault', what is the minimum number of doorways you must pass through to reach 'Control Lab' following the blue door openings?",
+  "answer": "5",
+  "answer_type": "number",
+  "unit": "doors",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Follow shortest doorway path in CAD graph from Vault to Control Lab.",
+    "Minimum doorway crossings = 5."
+  ],
+  "referenced_entities": [
+    "Vault",
+    "Control Lab"
+  ]
+}

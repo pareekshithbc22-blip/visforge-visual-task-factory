@@ -1,0 +1,22 @@
+{
+  "task_id": "task_081",
+  "family": "traffic_scene",
+  "difficulty": "easy",
+  "question_type": "count_approach_vehicles",
+  "question": "How many vehicles total are positioned on the East approach arm?",
+  "answer": "3",
+  "answer_type": "number",
+  "unit": "vehicles",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Inspect the East road approach.",
+    "Vehicles on East: ['V2', 'V3', 'V4'].",
+    "Count = 3."
+  ],
+  "referenced_entities": [
+    "East",
+    "V2",
+    "V3",
+    "V4"
+  ]
+}

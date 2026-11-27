@@ -1,0 +1,18 @@
+{
+  "task_id": "task_026",
+  "family": "medical_monitor",
+  "difficulty": "medium",
+  "question_type": "vital_pulse_pressure",
+  "question": "From the BP (mmHg) readout panel on the right, what is the Pulse Pressure (Systolic minus Diastolic)?",
+  "answer": "38",
+  "answer_type": "number",
+  "unit": "mmHg",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Read BP = 115/77 mmHg (Systolic=115, Diastolic=77).",
+    "Pulse Pressure = 115 - 77 = 38 mmHg."
+  ],
+  "referenced_entities": [
+    "BP"
+  ]
+}

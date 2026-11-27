@@ -1,0 +1,306 @@
+{
+  "task_id": "task_027",
+  "family": "blueprint_cad",
+  "difficulty": "medium",
+  "seed": 422829,
+  "layout_attempt": 0,
+  "title": "Facility CAD Floorplan & Safety Sensor Blueprint (TASK_027)",
+  "image_width": 1200,
+  "image_height": 760,
+  "entities": [
+    "Vault",
+    "Control Lab",
+    "Lobby",
+    "Server Room",
+    "Archive",
+    "Workshop",
+    "Access"
+  ],
+  "data": {
+    "rooms": [
+      {
+        "name": "Vault",
+        "row": 0,
+        "col": 0,
+        "w_m": 11,
+        "h_m": 9,
+        "area": 99,
+        "sensor": "Smoke",
+        "sensor_color": "#ef4444"
+      },
+      {
+        "name": "Control Lab",
+        "row": 0,
+        "col": 1,
+        "w_m": 10,
+        "h_m": 9,
+        "area": 90,
+        "sensor": "Access",
+        "sensor_color": "#10b981"
+      },
+      {
+        "name": "Lobby",
+        "row": 0,
+        "col": 2,
+        "w_m": 5,
+        "h_m": 7,
+        "area": 35,
+        "sensor": "Camera",
+        "sensor_color": "#38bdf8"
+      },
+      {
+        "name": "Server Room",
+        "row": 1,
+        "col": 0,
+        "w_m": 6,
+        "h_m": 5,
+        "area": 30,
+        "sensor": "Camera",
+        "sensor_color": "#38bdf8"
+      },
+      {
+        "name": "Archive",
+        "row": 1,
+        "col": 1,
+        "w_m": 11,
+        "h_m": 4,
+        "area": 44,
+        "sensor": "Camera",
+        "sensor_color": "#38bdf8"
+      },
+      {
+        "name": "Workshop",
+        "row": 1,
+        "col": 2,
+        "w_m": 5,
+        "h_m": 6,
+        "area": 30,
+        "sensor": "Access",
+        "sensor_color": "#10b981"
+      }
+    ],
+    "doors": [
+      [
+        "Vault",
+        "Control Lab"
+      ],
+      [
+        "Control Lab",
+        "Lobby"
+      ],
+      [
+        "Lobby",
+        "Workshop"
+      ],
+      [
+        "Workshop",
+        "Archive"
+      ],
+      [
+        "Archive",
+        "Server Room"
+      ]
+    ],
+    "target_sensor": "Access"
+  },
+  "bounding_boxes": [
+    {
+      "label": "title",
+      "x0": 40.0,
+      "y0": 22.0,
+      "x1": 803.0,
+      "y1": 44.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "subtitle",
+      "x0": 40.0,
+      "y0": 52.0,
+      "x1": 535.0,
+      "y1": 66.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "compass_rose",
+      "x0": 1015.0,
+      "y0": 92.0,
+      "x1": 1175.0,
+      "y1": 245.0,
+      "kind": "legend",
+      "check_overlap": true
+    },
+    {
+      "label": "sensor_legend",
+      "x0": 1015.0,
+      "y0": 275.0,
+      "x1": 1175.0,
+      "y1": 445.0,
+      "kind": "legend",
+      "check_overlap": true
+    },
+    {
+      "label": "room_Vault",
+      "x0": 169.0,
+      "y0": 154.0,
+      "x1": 222.0,
+      "y1": 172.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "dim_Vault",
+      "x0": 154.0,
+      "y0": 194.0,
+      "x1": 236.0,
+      "y1": 209.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sensor_Vault",
+      "x0": 133.0,
+      "y0": 243.0,
+      "x1": 257.0,
+      "y1": 279.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "room_Control Lab",
+      "x0": 435.0,
+      "y0": 154.0,
+      "x1": 545.0,
+      "y1": 172.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "dim_Control Lab",
+      "x0": 449.0,
+      "y0": 194.0,
+      "x1": 531.0,
+      "y1": 209.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sensor_Control Lab",
+      "x0": 428.0,
+      "y0": 243.0,
+      "x1": 552.0,
+      "y1": 279.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "room_Lobby",
+      "x0": 755.0,
+      "y0": 154.0,
+      "x1": 815.0,
+      "y1": 175.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "dim_Lobby",
+      "x0": 748.0,
+      "y0": 194.0,
+      "x1": 821.0,
+      "y1": 209.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sensor_Lobby",
+      "x0": 723.0,
+      "y0": 243.0,
+      "x1": 847.0,
+      "y1": 279.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "room_Server Room",
+      "x0": 133.0,
+      "y0": 439.0,
+      "x1": 256.0,
+      "y1": 457.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "dim_Server Room",
+      "x0": 158.0,
+      "y0": 479.0,
+      "x1": 231.0,
+      "y1": 494.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sensor_Server Room",
+      "x0": 133.0,
+      "y0": 528.0,
+      "x1": 257.0,
+      "y1": 564.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "room_Archive",
+      "x0": 454.0,
+      "y0": 439.0,
+      "x1": 526.0,
+      "y1": 457.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "dim_Archive",
+      "x0": 449.0,
+      "y0": 479.0,
+      "x1": 531.0,
+      "y1": 494.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sensor_Archive",
+      "x0": 428.0,
+      "y0": 528.0,
+      "x1": 552.0,
+      "y1": 564.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "room_Workshop",
+      "x0": 736.0,
+      "y0": 439.0,
+      "x1": 833.0,
+      "y1": 460.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "dim_Workshop",
+      "x0": 748.0,
+      "y0": 479.0,
+      "x1": 821.0,
+      "y1": 494.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sensor_Workshop",
+      "x0": 723.0,
+      "y0": 528.0,
+      "x1": 847.0,
+      "y1": 564.0,
+      "kind": "symbol",
+      "check_overlap": true
+    }
+  ]
+}

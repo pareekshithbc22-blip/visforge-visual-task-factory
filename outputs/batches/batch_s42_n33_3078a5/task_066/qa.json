@@ -1,0 +1,21 @@
+{
+  "task_id": "task_066",
+  "family": "spatial_grid",
+  "difficulty": "medium",
+  "question_type": "relative_above_right",
+  "question": "What is the quantity of the item located directly above cell (R3, C4)?",
+  "answer": "9",
+  "answer_type": "number",
+  "unit": "",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Locate anchor cell (R3, C4).",
+    "Move directly above to cell (R2, C4).",
+    "That cell holds a Red Drum with quantity 9."
+  ],
+  "referenced_entities": [
+    "R3",
+    "C4",
+    "R2-C4"
+  ]
+}

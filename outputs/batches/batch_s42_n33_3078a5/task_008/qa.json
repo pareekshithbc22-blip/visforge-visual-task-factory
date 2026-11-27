@@ -1,0 +1,24 @@
+{
+  "task_id": "task_008",
+  "family": "spatial_grid",
+  "difficulty": "easy",
+  "question_type": "row_sum",
+  "question": "What is the total combined quantity of all items in row R1?",
+  "answer": "31",
+  "answer_type": "number",
+  "unit": "",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Inspect row R1:",
+    "  R1-C1: Red Pallet qty=2",
+    "  R1-C3: Green Crate qty=6",
+    "  R1-C4: Red Pallet qty=23",
+    "Sum = 31."
+  ],
+  "referenced_entities": [
+    "R1",
+    "R1-C1",
+    "R1-C3",
+    "R1-C4"
+  ]
+}

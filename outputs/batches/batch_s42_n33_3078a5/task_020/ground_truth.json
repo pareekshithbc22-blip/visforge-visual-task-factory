@@ -1,0 +1,271 @@
+{
+  "task_id": "task_020",
+  "family": "circuit_schematic",
+  "difficulty": "medium",
+  "seed": 422150,
+  "layout_attempt": 0,
+  "title": "DC Electronic Circuit Schematic — 36V Supply",
+  "image_width": 1200,
+  "image_height": 760,
+  "entities": [
+    "V=36V",
+    "B1",
+    "S1",
+    "LED-A",
+    "R1",
+    "R2",
+    "B2",
+    "S2",
+    "LED-B",
+    "R3",
+    "R4",
+    "B3",
+    "S3",
+    "LED-C",
+    "R5",
+    "R6"
+  ],
+  "data": {
+    "voltage": 36,
+    "branches": [
+      {
+        "branch_id": "B1",
+        "switch_id": "S1",
+        "closed": false,
+        "resistors": [
+          {
+            "id": "R1",
+            "ohms": 2
+          },
+          {
+            "id": "R2",
+            "ohms": 5
+          }
+        ],
+        "branch_resistance": 7,
+        "led_id": "LED-A",
+        "led_color": "#22c55e"
+      },
+      {
+        "branch_id": "B2",
+        "switch_id": "S2",
+        "closed": true,
+        "resistors": [
+          {
+            "id": "R3",
+            "ohms": 3
+          },
+          {
+            "id": "R4",
+            "ohms": 7
+          }
+        ],
+        "branch_resistance": 10,
+        "led_id": "LED-B",
+        "led_color": "#38bdf8"
+      },
+      {
+        "branch_id": "B3",
+        "switch_id": "S3",
+        "closed": true,
+        "resistors": [
+          {
+            "id": "R5",
+            "ohms": 2
+          },
+          {
+            "id": "R6",
+            "ohms": 13
+          }
+        ],
+        "branch_resistance": 15,
+        "led_id": "LED-C",
+        "led_color": "#f59e0b"
+      }
+    ],
+    "equivalent_resistance": 6,
+    "total_current_amps": 6
+  },
+  "bounding_boxes": [
+    {
+      "label": "title",
+      "x0": 40.0,
+      "y0": 22.0,
+      "x1": 615.0,
+      "y1": 44.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "subtitle",
+      "x0": 40.0,
+      "y0": 52.0,
+      "x1": 531.0,
+      "y1": 66.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "dc_source_label",
+      "x0": 41.0,
+      "y0": 378.0,
+      "x1": 109.0,
+      "y1": 392.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "gnd_label",
+      "x0": 1072.0,
+      "y0": 380.0,
+      "x1": 1137.0,
+      "y1": 395.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "branch_B1",
+      "x0": 205.0,
+      "y0": 139.0,
+      "x1": 250.0,
+      "y1": 165.0,
+      "kind": "label",
+      "check_overlap": true
+    },
+    {
+      "label": "sw_S1",
+      "x0": 333.0,
+      "y0": 138.0,
+      "x1": 400.0,
+      "y1": 151.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "res_R1",
+      "x0": 506.0,
+      "y0": 148.0,
+      "x1": 563.0,
+      "y1": 163.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "res_R2",
+      "x0": 706.0,
+      "y0": 148.0,
+      "x1": 763.0,
+      "y1": 163.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "led_LED-A",
+      "x0": 903.0,
+      "y0": 144.0,
+      "x1": 987.0,
+      "y1": 159.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "branch_B2",
+      "x0": 205.0,
+      "y0": 344.0,
+      "x1": 250.0,
+      "y1": 370.0,
+      "kind": "label",
+      "check_overlap": true
+    },
+    {
+      "label": "sw_S2",
+      "x0": 325.0,
+      "y0": 343.0,
+      "x1": 409.0,
+      "y1": 356.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "res_R3",
+      "x0": 506.0,
+      "y0": 353.0,
+      "x1": 563.0,
+      "y1": 368.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "res_R4",
+      "x0": 706.0,
+      "y0": 353.0,
+      "x1": 763.0,
+      "y1": 368.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "led_LED-B",
+      "x0": 906.0,
+      "y0": 349.0,
+      "x1": 984.0,
+      "y1": 364.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "branch_B3",
+      "x0": 205.0,
+      "y0": 549.0,
+      "x1": 250.0,
+      "y1": 575.0,
+      "kind": "label",
+      "check_overlap": true
+    },
+    {
+      "label": "sw_S3",
+      "x0": 325.0,
+      "y0": 548.0,
+      "x1": 409.0,
+      "y1": 561.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "res_R5",
+      "x0": 506.0,
+      "y0": 558.0,
+      "x1": 563.0,
+      "y1": 573.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "res_R6",
+      "x0": 702.0,
+      "y0": 558.0,
+      "x1": 767.0,
+      "y1": 573.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "led_LED-C",
+      "x0": 906.0,
+      "y0": 554.0,
+      "x1": 984.0,
+      "y1": 569.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "footer_formula",
+      "x0": 47.0,
+      "y0": 703.0,
+      "x1": 725.0,
+      "y1": 719.0,
+      "kind": "text",
+      "check_overlap": true
+    }
+  ]
+}

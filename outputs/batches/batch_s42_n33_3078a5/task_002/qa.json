@@ -1,0 +1,27 @@
+{
+  "task_id": "task_002",
+  "family": "topology_graph",
+  "difficulty": "medium",
+  "question_type": "max_path_latency",
+  "question": "Considering all directed paths from INGRESS to EGRESS (regardless of node status), what is the MAXIMUM total path latency in ms (sum of all node latencies plus all edge weights along the path)?",
+  "answer": "209",
+  "answer_type": "number",
+  "unit": "ms",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Enumerate directed paths from INGRESS to EGRESS (4 total).",
+    "Highest-latency path: INGRESS -> CDN-POP -> CACHE-R -> EVENT-BUS -> EGRESS.",
+    "Node latencies: [17, 7, 72, 47, 18].",
+    "Edge weights: [13, 3, 16, 16].",
+    "Total maximum latency = 209 ms."
+  ],
+  "referenced_entities": [
+    "INGRESS",
+    "EGRESS",
+    "INGRESS",
+    "CDN-POP",
+    "CACHE-R",
+    "EVENT-BUS",
+    "EGRESS"
+  ]
+}

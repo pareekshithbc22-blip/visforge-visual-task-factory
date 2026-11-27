@@ -1,0 +1,21 @@
+{
+  "task_id": "task_010",
+  "family": "circuit_schematic",
+  "difficulty": "hard",
+  "question_type": "circuit_current_amps",
+  "question": "With the 30V DC supply and the switch positions shown, what is the total current I (in Amps) flowing through the closed parallel branches?",
+  "answer": "3",
+  "answer_type": "number",
+  "unit": "Amps",
+  "tolerance": 0.0,
+  "reasoning_steps": [
+    "Active CLOSED branches: B1 (15 Ω) and B2 (30 Ω).",
+    "Parallel Req = 10 Ω (OPEN branches carry 0 A).",
+    "Ohm's Law: I = V / Req = 30 / 10 = 3 Amps."
+  ],
+  "referenced_entities": [
+    "V=30V",
+    "B1",
+    "B2"
+  ]
+}

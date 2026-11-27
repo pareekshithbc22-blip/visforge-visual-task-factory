@@ -1,0 +1,500 @@
+{
+  "task_id": "task_064",
+  "family": "invoice_doc",
+  "difficulty": "hard",
+  "seed": 1749883350,
+  "layout_attempt": 0,
+  "title": "Apex Cloud Systems Invoice INV-4844",
+  "image_width": 1200,
+  "image_height": 760,
+  "entities": [
+    "INV-4844",
+    "PAID",
+    "Cloud",
+    "SIEM Audit Pack",
+    "NVMe Rack Unit",
+    "Vector DB Tier",
+    "ZeroTrust Seat",
+    "GPU Node Cluster",
+    "API Gateway Pro"
+  ],
+  "data": {
+    "vendor": "Apex Cloud Systems",
+    "invoice_number": "INV-4844",
+    "stamp": "PAID",
+    "rows": [
+      {
+        "item": "SIEM Audit Pack",
+        "category": "Security",
+        "qty": 2,
+        "unit_price": 60,
+        "line_total": 120
+      },
+      {
+        "item": "NVMe Rack Unit",
+        "category": "Hardware",
+        "qty": 4,
+        "unit_price": 110,
+        "line_total": 440
+      },
+      {
+        "item": "Vector DB Tier",
+        "category": "Cloud",
+        "qty": 5,
+        "unit_price": 100,
+        "line_total": 500
+      },
+      {
+        "item": "ZeroTrust Seat",
+        "category": "Security",
+        "qty": 4,
+        "unit_price": 50,
+        "line_total": 200
+      },
+      {
+        "item": "GPU Node Cluster",
+        "category": "Hardware",
+        "qty": 5,
+        "unit_price": 150,
+        "line_total": 750
+      },
+      {
+        "item": "API Gateway Pro",
+        "category": "Cloud",
+        "qty": 1,
+        "unit_price": 40,
+        "line_total": 40
+      }
+    ],
+    "subtotal": 2050,
+    "tax_rate": 10,
+    "tax_amount": 205,
+    "discount": 50,
+    "net_payable": 2205
+  },
+  "bounding_boxes": [
+    {
+      "label": "vendor_title",
+      "x0": 100.0,
+      "y0": 60.0,
+      "x1": 667.0,
+      "y1": 82.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "inv_meta",
+      "x0": 100.0,
+      "y0": 98.0,
+      "x1": 491.0,
+      "y1": 112.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "stamp_PAID",
+      "x0": 942.0,
+      "y0": 60.0,
+      "x1": 1102.0,
+      "y1": 116.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "hdr_Line Item",
+      "x0": 104.0,
+      "y0": 183.0,
+      "x1": 182.0,
+      "y1": 196.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "hdr_Category",
+      "x0": 394.0,
+      "y0": 184.0,
+      "x1": 468.0,
+      "y1": 199.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "hdr_Qty",
+      "x0": 584.0,
+      "y0": 184.0,
+      "x1": 614.0,
+      "y1": 199.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "hdr_Unit Price",
+      "x0": 724.0,
+      "y0": 183.0,
+      "x1": 804.0,
+      "y1": 196.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "hdr_Line Total",
+      "x0": 924.0,
+      "y0": 183.0,
+      "x1": 1006.0,
+      "y1": 196.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r0_c0",
+      "x0": 104.0,
+      "y0": 227.0,
+      "x1": 219.0,
+      "y1": 240.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r0_c1",
+      "x0": 394.0,
+      "y0": 227.0,
+      "x1": 454.0,
+      "y1": 243.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r0_c2",
+      "x0": 584.0,
+      "y0": 228.0,
+      "x1": 595.0,
+      "y1": 240.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r0_c3",
+      "x0": 724.0,
+      "y0": 227.0,
+      "x1": 753.0,
+      "y1": 242.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r0_c4",
+      "x0": 924.0,
+      "y0": 227.0,
+      "x1": 962.0,
+      "y1": 242.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r1_c0",
+      "x0": 104.0,
+      "y0": 269.0,
+      "x1": 219.0,
+      "y1": 282.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r1_c1",
+      "x0": 394.0,
+      "y0": 269.0,
+      "x1": 466.0,
+      "y1": 282.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r1_c2",
+      "x0": 584.0,
+      "y0": 270.0,
+      "x1": 595.0,
+      "y1": 282.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r1_c3",
+      "x0": 724.0,
+      "y0": 269.0,
+      "x1": 762.0,
+      "y1": 284.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r1_c4",
+      "x0": 924.0,
+      "y0": 269.0,
+      "x1": 962.0,
+      "y1": 284.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r2_c0",
+      "x0": 104.0,
+      "y0": 311.0,
+      "x1": 210.0,
+      "y1": 324.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r2_c1",
+      "x0": 394.0,
+      "y0": 311.0,
+      "x1": 437.0,
+      "y1": 324.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r2_c2",
+      "x0": 584.0,
+      "y0": 312.0,
+      "x1": 595.0,
+      "y1": 324.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r2_c3",
+      "x0": 724.0,
+      "y0": 311.0,
+      "x1": 762.0,
+      "y1": 326.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r2_c4",
+      "x0": 924.0,
+      "y0": 311.0,
+      "x1": 962.0,
+      "y1": 326.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r3_c0",
+      "x0": 104.0,
+      "y0": 354.0,
+      "x1": 213.0,
+      "y1": 366.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r3_c1",
+      "x0": 394.0,
+      "y0": 353.0,
+      "x1": 454.0,
+      "y1": 369.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r3_c2",
+      "x0": 584.0,
+      "y0": 354.0,
+      "x1": 595.0,
+      "y1": 366.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r3_c3",
+      "x0": 724.0,
+      "y0": 353.0,
+      "x1": 753.0,
+      "y1": 368.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r3_c4",
+      "x0": 924.0,
+      "y0": 353.0,
+      "x1": 962.0,
+      "y1": 368.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r4_c0",
+      "x0": 104.0,
+      "y0": 395.0,
+      "x1": 230.0,
+      "y1": 408.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r4_c1",
+      "x0": 394.0,
+      "y0": 395.0,
+      "x1": 466.0,
+      "y1": 408.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r4_c2",
+      "x0": 584.0,
+      "y0": 396.0,
+      "x1": 595.0,
+      "y1": 408.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r4_c3",
+      "x0": 724.0,
+      "y0": 395.0,
+      "x1": 762.0,
+      "y1": 410.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r4_c4",
+      "x0": 924.0,
+      "y0": 395.0,
+      "x1": 962.0,
+      "y1": 410.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r5_c0",
+      "x0": 104.0,
+      "y0": 438.0,
+      "x1": 221.0,
+      "y1": 453.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r5_c1",
+      "x0": 394.0,
+      "y0": 437.0,
+      "x1": 437.0,
+      "y1": 450.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r5_c2",
+      "x0": 584.0,
+      "y0": 438.0,
+      "x1": 595.0,
+      "y1": 450.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r5_c3",
+      "x0": 724.0,
+      "y0": 437.0,
+      "x1": 753.0,
+      "y1": 452.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "r5_c4",
+      "x0": 924.0,
+      "y0": 437.0,
+      "x1": 953.0,
+      "y1": 452.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sum_lbl_0",
+      "x0": 769.0,
+      "y0": 568.0,
+      "x1": 835.0,
+      "y1": 581.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sum_val_0",
+      "x0": 944.0,
+      "y0": 568.0,
+      "x1": 991.0,
+      "y1": 583.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sum_lbl_1",
+      "x0": 768.0,
+      "y0": 600.0,
+      "x1": 847.0,
+      "y1": 614.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sum_val_1",
+      "x0": 944.0,
+      "y0": 600.0,
+      "x1": 982.0,
+      "y1": 615.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sum_lbl_2",
+      "x0": 769.0,
+      "y0": 632.0,
+      "x1": 838.0,
+      "y1": 645.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sum_val_2",
+      "x0": 944.0,
+      "y0": 632.0,
+      "x1": 978.0,
+      "y1": 647.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sum_lbl_3",
+      "x0": 769.0,
+      "y0": 664.0,
+      "x1": 873.0,
+      "y1": 680.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "sum_val_3",
+      "x0": 944.0,
+      "y0": 664.0,
+      "x1": 996.0,
+      "y1": 679.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "footer_note",
+      "x0": 104.0,
+      "y0": 592.0,
+      "x1": 308.0,
+      "y1": 608.0,
+      "kind": "text",
+      "check_overlap": true
+    }
+  ]
+}

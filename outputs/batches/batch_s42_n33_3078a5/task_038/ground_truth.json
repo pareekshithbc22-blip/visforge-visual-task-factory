@@ -1,0 +1,224 @@
+{
+  "task_id": "task_038",
+  "family": "traffic_scene",
+  "difficulty": "hard",
+  "seed": 1765096136,
+  "layout_attempt": 0,
+  "title": "Intersection Traffic Telemetry Scene (TASK_038)",
+  "image_width": 1200,
+  "image_height": 760,
+  "entities": [
+    "North",
+    "South",
+    "East",
+    "West",
+    "RED",
+    "GREEN",
+    "YELLOW",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6"
+  ],
+  "data": {
+    "speed_limit": 60,
+    "signals": {
+      "North": "RED",
+      "South": "YELLOW",
+      "East": "GREEN",
+      "West": "YELLOW"
+    },
+    "counts_by_approach": {
+      "North": 2,
+      "South": 1,
+      "East": 3,
+      "West": 0
+    },
+    "vehicles": [
+      {
+        "id": "V1",
+        "type": "Sedan",
+        "color": "#38bdf8",
+        "approach": "North",
+        "signal_facing": "RED",
+        "cx": 495,
+        "cy": 130
+      },
+      {
+        "id": "V2",
+        "type": "Bus",
+        "color": "#a855f7",
+        "approach": "North",
+        "signal_facing": "RED",
+        "cx": 495,
+        "cy": 200
+      },
+      {
+        "id": "V3",
+        "type": "Truck",
+        "color": "#f59e0b",
+        "approach": "South",
+        "signal_facing": "YELLOW",
+        "cx": 495,
+        "cy": 555
+      },
+      {
+        "id": "V4",
+        "type": "Bus",
+        "color": "#a855f7",
+        "approach": "East",
+        "signal_facing": "GREEN",
+        "cx": 910,
+        "cy": 345
+      },
+      {
+        "id": "V5",
+        "type": "Sedan",
+        "color": "#38bdf8",
+        "approach": "East",
+        "signal_facing": "GREEN",
+        "cx": 1025,
+        "cy": 345
+      },
+      {
+        "id": "V6",
+        "type": "Sedan",
+        "color": "#38bdf8",
+        "approach": "East",
+        "signal_facing": "GREEN",
+        "cx": 910,
+        "cy": 435
+      }
+    ]
+  },
+  "bounding_boxes": [
+    {
+      "label": "title",
+      "x0": 40.0,
+      "y0": 20.0,
+      "x1": 649.0,
+      "y1": 42.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "subtitle",
+      "x0": 39.0,
+      "y0": 50.0,
+      "x1": 574.0,
+      "y1": 64.0,
+      "kind": "text",
+      "check_overlap": true
+    },
+    {
+      "label": "speed_sign",
+      "x0": 62.0,
+      "y0": 106.0,
+      "x1": 178.0,
+      "y1": 174.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "vehicle_legend",
+      "x0": 62.0,
+      "y0": 535.0,
+      "x1": 225.0,
+      "y1": 705.0,
+      "kind": "legend",
+      "check_overlap": true
+    },
+    {
+      "label": "signal_North",
+      "x0": 245.0,
+      "y0": 170.0,
+      "x1": 385.0,
+      "y1": 248.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "signal_East",
+      "x0": 820.0,
+      "y0": 170.0,
+      "x1": 960.0,
+      "y1": 248.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "signal_South",
+      "x0": 820.0,
+      "y0": 535.0,
+      "x1": 960.0,
+      "y1": 613.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "signal_West",
+      "x0": 245.0,
+      "y0": 535.0,
+      "x1": 385.0,
+      "y1": 613.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "veh_V1",
+      "x0": 464.0,
+      "y0": 110.0,
+      "x1": 525.0,
+      "y1": 166.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "veh_V2",
+      "x0": 472.0,
+      "y0": 174.0,
+      "x1": 518.0,
+      "y1": 241.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "veh_V3",
+      "x0": 466.0,
+      "y0": 531.0,
+      "x1": 525.0,
+      "y1": 595.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "veh_V4",
+      "x0": 884.0,
+      "y0": 329.0,
+      "x1": 936.0,
+      "y1": 376.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "veh_V5",
+      "x0": 994.0,
+      "y0": 332.0,
+      "x1": 1055.0,
+      "y1": 374.0,
+      "kind": "symbol",
+      "check_overlap": true
+    },
+    {
+      "label": "veh_V6",
+      "x0": 879.0,
+      "y0": 422.0,
+      "x1": 940.0,
+      "y1": 464.0,
+      "kind": "symbol",
+      "check_overlap": true
+    }
+  ]
+}
