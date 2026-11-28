@@ -1,7 +1,8 @@
-import gc
 """Batch generation orchestrator with stratified distribution, auto-retry, and continuous stream."""
 
 from __future__ import annotations
+
+import gc
 
 import hashlib
 import json
