@@ -108,6 +108,12 @@ def init_db(output_root: Path | str | None = None, db_path: Path | str | None = 
                 value TEXT NOT NULL
             );
 
+            CREATE TABLE IF NOT EXISTS app_state (
+                key TEXT PRIMARY KEY,
+                value TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+
             CREATE TABLE IF NOT EXISTS discovery_windows (
                 batch_id TEXT NOT NULL,
                 window_id INTEGER NOT NULL,
@@ -610,3 +616,136 @@ def get_vault_stats(
         "eval_results": int(evals_cnt),
         "ranking_snapshots": int(ranks_cnt),
     }
+
+
+def get_app_state(
+    key: str,
+    default: str | None = None,
+    output_root: Path | str | None = None,
+    db_path: Path | str | None = None,
+) -> str | None:
+    """Read a persistent key from the SQLite app_state table."""
+    path = init_db(output_root=output_root, db_path=db_path)
+    with _connect(path) as conn:
+        row = conn.execute("SELECT value FROM app_state WHERE key = ?", (str(key),)).fetchone()
+    return str(row["value"]) if row else default
+
+
+def set_app_state(
+    key: str,
+    value: Any,
+    output_root: Path | str | None = None,
+    db_path: Path | str | None = None,
+) -> None:
+    """Persist an arbitrary string/JSON value into SQLite app_state."""
+    path = init_db(output_root=output_root, db_path=db_path)
+    now = datetime.now(timezone.utc).isoformat()
+    val_str = value if isinstance(value, str) else json.dumps(value)
+    with _connect(path) as conn:
+        conn.execute(
+            """
+            INSERT INTO app_state (key, value, updated_at) VALUES (?, ?, ?)
+            ON CONFLICT(key) DO UPDATE SET
+                value = excluded.value,
+                updated_at = excluded.updated_at
+            """,
+            (str(key), val_str, now),
+        )
+        conn.commit()
+
+
+def get_cycle_counter(
+    output_root: Path | str | None = None,
+    db_path: Path | str | None = None,
+) -> int:
+    """Return the persistent autonomous Phase #N counter (defaults to 0)."""
+    raw = get_app_state("cycle_counter", default="0", output_root=output_root, db_path=db_path)
+    try:
+        return max(0, int(raw or 0))
+    except (TypeError, ValueError):
+        return 0
+
+
+def increment_cycle_counter(
+    output_root: Path | str | None = None,
+    db_path: Path | str | None = None,
+) -> int:
+    """Atomically increment and persist cycle_counter in SQLite app_state."""
+    path = init_db(output_root=output_root, db_path=db_path)
+    now = datetime.now(timezone.utc).isoformat()
+    with _connect(path) as conn:
+        row = conn.execute("SELECT value FROM app_state WHERE key = 'cycle_counter'").fetchone()
+        try:
+            cur = max(0, int(row["value"])) if row else 0
+        except (TypeError, ValueError):
+            cur = 0
+        nxt = cur + 1
+        conn.execute(
+            """
+            INSERT INTO app_state (key, value, updated_at) VALUES ('cycle_counter', ?, ?)
+            ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
+            """,
+            (str(nxt), now),
+        )
+        conn.commit()
+    return nxt
+
+
+def get_previous_cycle_ranking(
+    output_root: Path | str | None = None,
+    db_path: Path | str | None = None,
+) -> dict[str, Any] | None:
+    """Return the single immediately preceding cycle's ranking snapshot (Cycle N-1 ONLY)."""
+    raw = get_app_state("previous_cycle_ranking", default=None, output_root=output_root, db_path=db_path)
+    if not raw:
+        return None
+    try:
+        parsed = json.loads(raw)
+        return parsed if isinstance(parsed, dict) else None
+    except Exception:
+        return None
+
+
+def get_current_cycle_ranking(
+    output_root: Path | str | None = None,
+    db_path: Path | str | None = None,
+) -> dict[str, Any] | None:
+    """Return the most recent completed current cycle ranking snapshot stored in app_state."""
+    raw = get_app_state("current_cycle_ranking", default=None, output_root=output_root, db_path=db_path)
+    if not raw:
+        return None
+    try:
+        parsed = json.loads(raw)
+        return parsed if isinstance(parsed, dict) else None
+    except Exception:
+        return None
+
+
+def list_extra_api_keys(
+    known_providers: Iterable[str],
+    output_root: Path | str | None = None,
+    db_path: Path | str | None = None,
+) -> list[dict[str, Any]]:
+    """Return user-added extra API key providers saved in SQLite."""
+    known = {str(p).strip().lower() for p in known_providers}
+    known.add("__openai_base_url__")
+    known.add("cloudflare_account_id")
+    path = init_db(output_root=output_root, db_path=db_path)
+    with _connect(path) as conn:
+        rows = conn.execute(
+            "SELECT provider, env_var, api_key, updated_at FROM api_keys ORDER BY provider ASC"
+        ).fetchall()
+    out: list[dict[str, Any]] = []
+    for r in rows:
+        prov = str(r["provider"]).strip()
+        if prov.lower() in known or not str(r["api_key"] or "").strip():
+            continue
+        out.append(
+            {
+                "provider": prov,
+                "env_var": str(r["env_var"] or ""),
+                "configured": True,
+                "updated_at": str(r["updated_at"] or ""),
+            }
+        )
+    return out

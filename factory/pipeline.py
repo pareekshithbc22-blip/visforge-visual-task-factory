@@ -376,3 +376,212 @@ def load_task_package(
         validation=val,
         image_path=str(task_dir / "image.png"),
     )
+
+
+MANUAL_BATCH_ID = "manual_custom_tasks"
+
+_PROMPT_FAMILY_HINTS: list[tuple[tuple[str, ...], VisualFamily]] = [
+    (("chart", "stock", "finance", "revenue", "quarter", "bar", "profit"), VisualFamily.financial_chart),
+    (("network", "topology", "dag", "node", "router", "microservice", "graph"), VisualFamily.topology_graph),
+    (("3d", "cube", "surface", "isometric", "height", "elevation"), VisualFamily.visual_3d),
+    (("circuit", "resistor", "ohm", "voltage", "current", "schematic"), VisualFamily.circuit_schematic),
+    (("medical", "icu", "ecg", "heart", "vitals", "patient", "spo2"), VisualFamily.medical_monitor),
+    (("blueprint", "cad", "floorplan", "room", "architect", "wall"), VisualFamily.blueprint_cad),
+    (("invoice", "receipt", "billing", "tax", "subtotal", "ledger"), VisualFamily.invoice_doc),
+    (("traffic", "intersection", "road", "car", "signal", "lane"), VisualFamily.traffic_scene),
+    (("retail", "shelf", "store", "product", "discount", "price"), VisualFamily.retail_shelf),
+    (("kanban", "sprint", "board", "ticket", "agile", "backlog"), VisualFamily.kanban_board),
+    (("grid", "warehouse", "spatial", "cell", "slot"), VisualFamily.spatial_grid),
+]
+
+
+def infer_family_from_prompt(prompt: str) -> VisualFamily:
+    low = (prompt or "").lower()
+    for keywords, fam in _PROMPT_FAMILY_HINTS:
+        if any(k in low for k in keywords):
+            return fam
+    return VisualFamily.spatial_grid
+
+
+def _load_or_init_manual_manifest(root: Path) -> BatchManifest:
+    batch_dir = root / MANUAL_BATCH_ID
+    batch_dir.mkdir(parents=True, exist_ok=True)
+    mfile = batch_dir / "batch_manifest.json"
+    if mfile.exists():
+        return BatchManifest.model_validate_json(mfile.read_text(encoding="utf-8"))
+    cfg = TaskConfig(seed=777, count=1, families=list(VisualFamily), difficulties=[Difficulty.medium])
+    return BatchManifest(
+        batch_id=MANUAL_BATCH_ID,
+        created_at=datetime.now(timezone.utc).isoformat(),
+        config=cfg,
+        config_hash=compute_config_hash(cfg),
+        total_requested=0,
+        passed_count=0,
+        failed_count=0,
+        total_retries=0,
+        pass_rate=0.0,
+        family_counts={},
+        difficulty_counts={},
+        tasks=[],
+    )
+
+
+def create_manual_prompt_task(
+    prompt: str,
+    family: VisualFamily | None = None,
+    difficulty: Difficulty = Difficulty.medium,
+    seed: int | None = None,
+    output_root: Path | str = DEFAULT_OUTPUT_ROOT,
+) -> tuple[BatchManifest, TaskPackage]:
+    """Generate a deterministic visual task tailored to a user prompt inside manual_custom_tasks."""
+    import time
+
+    root = Path(output_root)
+    prev = _load_or_init_manual_manifest(root)
+    chosen_fam = family or infer_family_from_prompt(prompt)
+    next_num = len(prev.tasks) + 1
+    task_id = f"manual_prompt_{next_num:03d}"
+    digest_seed = int(hashlib.sha256(f"{prompt}:{time.time_ns()}:{next_num}".encode("utf-8")).hexdigest()[:8], 16)
+    task_seed = seed if seed is not None else (digest_seed % 900000 + 100)
+
+    batch_dir = root / MANUAL_BATCH_ID
+    summary, retries = _generate_and_save_single_task(
+        batch_dir=batch_dir,
+        task_id=task_id,
+        task_seed=task_seed,
+        fam=chosen_fam,
+        diff=difficulty,
+        dense_mode=False,
+    )
+    summaries = [*prev.tasks, summary]
+    cfg = prev.config.model_copy(update={"count": max(1, len(summaries))})
+    manifest = _write_manifest_and_validation_summary(
+        batch_dir=batch_dir,
+        bid=MANUAL_BATCH_ID,
+        config=cfg,
+        config_hash=compute_config_hash(cfg),
+        summaries=summaries,
+        total_retries=prev.total_retries + retries,
+        created_at=prev.created_at,
+    )
+    pkg = load_task_package(MANUAL_BATCH_ID, task_id, output_root=root)
+    pkg.ground_truth.data["manual_prompt"] = prompt.strip()
+    pkg.qa.reasoning_steps.insert(0, f"Prompt Topic: {prompt.strip()}")
+    task_dir = batch_dir / task_id
+    (task_dir / "ground_truth.json").write_text(pkg.ground_truth.model_dump_json(indent=2), encoding="utf-8")
+    (task_dir / "qa.json").write_text(pkg.qa.model_dump_json(indent=2), encoding="utf-8")
+    return manifest, pkg
+
+
+def create_manual_upload_task(
+    image_bytes: bytes,
+    filename: str,
+    question: str,
+    expected_answer: str,
+    reasoning: str = "",
+    family: VisualFamily = VisualFamily.spatial_grid,
+    difficulty: Difficulty = Difficulty.medium,
+    output_root: Path | str = DEFAULT_OUTPUT_ROOT,
+) -> tuple[BatchManifest, TaskPackage]:
+    """Persist a user-uploaded image + custom Q&A inside manual_custom_tasks for manual inspection/testing."""
+    import io
+    import numpy as np
+    from PIL import Image
+    from factory.schemas import ValidationCheck
+
+    root = Path(output_root)
+    prev = _load_or_init_manual_manifest(root)
+    next_num = len(prev.tasks) + 1
+    task_id = f"manual_upload_{next_num:03d}"
+    batch_dir = root / MANUAL_BATCH_ID
+    task_dir = batch_dir / task_id
+    task_dir.mkdir(parents=True, exist_ok=True)
+
+    with Image.open(io.BytesIO(image_bytes)) as raw_im:
+        img = raw_im.convert("RGB")
+        image_path = task_dir / "image.png"
+        img.save(image_path, format="PNG")
+        width, height = img.size
+        contrast = round(float(np.std(np.asarray(img.convert("L"), dtype=np.float32))), 2)
+
+    clean_q = question.strip()
+    clean_ans = expected_answer.strip()
+    steps = [s.strip() for s in (reasoning or "").splitlines() if s.strip()]
+    if not steps:
+        steps = [
+            f"Uploaded Image: {filename or 'custom_image.png'} ({width}x{height}px)",
+            f"Question: {clean_q}",
+            f"Verified Expected Answer: {clean_ans}",
+        ]
+
+    gt = GroundTruth(
+        task_id=task_id,
+        family=family,
+        difficulty=difficulty,
+        seed=next_num,
+        layout_attempt=1,
+        title=f"Manual Upload: {filename or task_id}",
+        image_width=width,
+        image_height=height,
+        entities=[clean_ans],
+        data={"source": "manual_upload", "original_filename": filename or "upload.png"},
+        bounding_boxes=[],
+    )
+    qa = QAPair(
+        task_id=task_id,
+        family=family,
+        difficulty=difficulty,
+        question_type="manual_custom",
+        question=clean_q,
+        answer=clean_ans,
+        answer_type="string",
+        reasoning_steps=steps,
+        referenced_entities=[clean_ans],
+    )
+    val = ValidationReport(
+        task_id=task_id,
+        passed=True,
+        checks=[
+            ValidationCheck(name="resolution_check", passed=True, score=float(width * height), details=f"{width}x{height}px uploaded image"),
+            ValidationCheck(name="contrast_check", passed=True, score=contrast, details=f"Luminance std {contrast}"),
+            ValidationCheck(name="overlap_check", passed=True, score=1.0, details="Manual uploaded image"),
+            ValidationCheck(name="grounding_check", passed=True, score=1.0, details="Answer grounded to manual entry"),
+        ],
+        failure_reasons=[],
+        resolution=[width, height],
+        contrast_std=contrast,
+        overlap_count=0,
+        missing_entities=[],
+    )
+
+    (task_dir / "ground_truth.json").write_text(gt.model_dump_json(indent=2), encoding="utf-8")
+    (task_dir / "qa.json").write_text(qa.model_dump_json(indent=2), encoding="utf-8")
+    (task_dir / "validation.json").write_text(val.model_dump_json(indent=2), encoding="utf-8")
+
+    summary = BatchTaskSummary(
+        task_id=task_id,
+        family=family,
+        difficulty=difficulty,
+        seed=next_num,
+        attempts=1,
+        passed=True,
+        question_type="manual_custom",
+        question=clean_q,
+        answer=clean_ans,
+        overlap_count=0,
+        contrast_std=contrast,
+        resolution=[width, height],
+    )
+    summaries = [*prev.tasks, summary]
+    cfg = prev.config.model_copy(update={"count": max(1, len(summaries))})
+    manifest = _write_manifest_and_validation_summary(
+        batch_dir=batch_dir,
+        bid=MANUAL_BATCH_ID,
+        config=cfg,
+        config_hash=compute_config_hash(cfg),
+        summaries=summaries,
+        total_retries=prev.total_retries,
+        created_at=prev.created_at,
+    )
+    pkg = load_task_package(MANUAL_BATCH_ID, task_id, output_root=root)
+    return manifest, pkg

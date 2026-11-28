@@ -194,6 +194,44 @@ class DiscoveryWindowRequest(BaseModel):
     openai_base_url: str | None = None
 
 
+class AutonomousPrepRequest(BaseModel):
+    count: int = Field(default=25, ge=1, le=200)
+    seed: int | None = None
+    families: list[VisualFamily] | None = None
+    difficulties: list[Difficulty] | None = None
+    dense_mode: bool = False
+    force_reprobe: bool = True
+    background: bool = True
+
+
+class AutonomousUploadRequest(BaseModel):
+    batch_id: str | None = None
+    models: list[str | ModelSpec] | None = None
+    api_keys: dict[str, str] = Field(default_factory=dict)
+    background: bool = True
+
+
+class AutonomousCollectRequest(BaseModel):
+    batch_id: str | None = None
+    models: list[str | ModelSpec] | None = None
+    api_keys: dict[str, str] = Field(default_factory=dict)
+
+
+class AutonomousEvalStepRequest(BaseModel):
+    batch_id: str | None = None
+    chunk_size: int = Field(default=7, ge=1, le=100)
+    models: list[str | ModelSpec] | None = None
+    api_keys: dict[str, str] = Field(default_factory=dict)
+    openai_base_url: str | None = None
+
+
+class ManualPromptTaskRequest(BaseModel):
+    prompt: str = Field(min_length=2, description="Topic or visual prompt for on-demand task creation.")
+    family: VisualFamily | None = None
+    difficulty: Difficulty = Difficulty.medium
+    seed: int | None = None
+
+
 class EvalResult(BaseModel):
     task_id: str
     model: str

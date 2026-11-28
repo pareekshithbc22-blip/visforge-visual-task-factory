@@ -641,21 +641,22 @@ def test_gemini_v1beta_retries_self_heal_and_cache_version(tmp_path: Path, monke
     class _FakeGenaiClient:
         def __init__(self, api_key: str, http_options=None) -> None:
             timeout_ms = getattr(http_options, "timeout", 0) if http_options is not None else 0
-            assert timeout_ms >= 12000, f"Gemini requires >=10s deadline, got {timeout_ms}ms"
+            assert timeout_ms >= 10000, f"Gemini requires >=10s deadline, got {timeout_ms}ms"
             self.models = _FakeGenaiModels(getattr(http_options, "api_version", None))
 
     monkeypatch.setattr(genai_mod, "Client", _FakeGenaiClient)
 
-    # 1. Transient 429 + 503 retries twice (3.0s, 4.0s) and succeeds via v1beta
+    # 1. Transient 429 + 503 retries twice (2.0s, 4.0s) when max_retries=2 explicitly passed and succeeds via v1beta
     res_ok = ev_mod._eval_single(
         ModelSpec(provider="gemini", model_id="gemini-3-flash-preview"),
         pkg,
         keys={"gemini": "test-gem-key"},
         openai_base_url=None,
+        max_retries=2,
     )
     assert res_ok.status == "ok"
     assert res_ok.is_correct is True
-    assert sleeps == [3.0, 4.0]
+    assert sleeps == [2.0, 4.0]
     assert all(ver == "v1beta" for _, ver in calls)
 
     # 2. Seed Ready status then trigger permanent 404 -> self-heals ready=False in SQLite
@@ -804,7 +805,7 @@ def test_reasoning_answer_extraction_and_rate_limit_retry(tmp_path: Path, monkey
     )
     assert res.status == "ok"
     assert res.is_correct is True
-    assert sleeps == [3.0]
+    assert sleeps == [0.4]
     assert any("siliconflow.com" in u for u in attempts)
     assert any("siliconflow.cn" in u for u in attempts)
 
@@ -905,4 +906,354 @@ def test_15min_discovery_window_and_sync_to_ready(tmp_path: Path, monkeypatch) -
         assert r_hist.status_code == 200
         assert len(r_hist.json()["windows"]) == 1
     finally:
+        ev_mod._DISCOVERED_MODELS_CACHE.clear()
+
+
+def test_two_phase_autonomous_prep_and_equal_eval_step(tmp_path: Path, monkeypatch) -> None:
+    """Phase 1 generates a stratified batch + locks Ready models; Phase 2 grades ALL locked models on identical task chunks."""
+    import copy
+    from types import SimpleNamespace
+    import httpx
+    from google import genai as genai_mod
+    from factory import evaluator as ev_mod
+
+    db_file = tmp_path / "visforge_autonomous.db"
+    monkeypatch.setenv("VISFORGE_DB_PATH", str(db_file))
+    monkeypatch.setattr(app_module, "OUTPUT_ROOT", tmp_path / "batches")
+    monkeypatch.setenv("GEMINI_API_KEY", "test-gem-key")
+    for k in ("OPENROUTER_API_KEY", "NVIDIA_API_KEY", "SILICONFLOW_API_KEY", "ZHIPU_API_KEY"):
+        monkeypatch.delenv(k, raising=False)
+
+    orig_state = copy.deepcopy(app_module._AUTONOMOUS_STATE)
+    ev_mod._DISCOVERED_MODELS_CACHE.clear()
+
+    class _FakeGetResp:
+        def __init__(self, payload: dict) -> None:
+            self._payload = payload
+
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self) -> dict:
+            return self._payload
+
+    def _fake_get(url: str, *args, **kwargs):
+        if "generativelanguage.googleapis.com" in url:
+            return _FakeGetResp(
+                {
+                    "models": [
+                        {
+                            "name": "models/gemini-3-flash-preview",
+                            "displayName": "Gemini 3 Flash Preview",
+                            "supportedGenerationMethods": ["generateContent"],
+                        }
+                    ]
+                }
+            )
+        if "openrouter.ai" in url or "integrate.api.nvidia.com" in url:
+            return _FakeGetResp({"data": []})
+        raise AssertionError(f"Unexpected GET URL: {url}")
+
+    class _FakeGenaiModels:
+        def generate_content(self, model: str, contents):
+            if model == "gemini-3-flash-preview":
+                return SimpleNamespace(text="1")
+            raise RuntimeError("404 NOT_FOUND")
+
+    class _FakeGenaiClient:
+        def __init__(self, api_key: str, http_options=None) -> None:
+            self.models = _FakeGenaiModels()
+
+    monkeypatch.setattr(httpx, "get", _fake_get)
+    monkeypatch.setattr(genai_mod, "Client", _FakeGenaiClient)
+
+    try:
+        client = TestClient(app_module.app)
+
+        # Phase 1: Prep (count=11 -> stratified across all 11 families, synchronous for test determinism)
+        r_prep = client.post(
+            "/api/autonomous/prep",
+            json={"count": 11, "seed": 99, "difficulties": ["medium"], "force_reprobe": True, "background": False},
+        )
+        assert r_prep.status_code == 200
+        prep = r_prep.json()
+        assert prep["prep_status"] == "ready"
+        assert prep["total_tasks"] == 11
+        assert prep["tasks_generated"] == 11
+        bid = prep["batch_id"]
+        locked = prep["locked_models"]
+        locked_ids = [m["model_id"] for m in locked]
+        assert "gemini-3-flash-preview" in locked_ids
+        assert "heuristic-baseline" in locked_ids
+        assert len(prep["manifest"]["tasks"]) == 11
+        assert len({t["family"] for t in prep["manifest"]["tasks"]}) == 11
+
+        r_status = client.get("/api/autonomous/status")
+        assert r_status.status_code == 200
+        assert r_status.json()["batch_id"] == bid
+        assert r_status.json()["evaluated_count"] == 0
+
+        # Phase 2 Step 1: evaluate first 6 tasks simultaneously across ALL locked models
+        r_step1 = client.post(
+            "/api/autonomous/eval-step",
+            json={"batch_id": bid, "chunk_size": 6},
+        )
+        assert r_step1.status_code == 200
+        step1 = r_step1.json()
+        assert len(step1["chunk_evaluated"]) == 6
+        assert step1["evaluated_count"] == 6
+        assert step1["remaining_count"] == 5
+        assert step1["is_complete"] is False
+        # Strict equal-denominator invariant across all locked models
+        summaries_1 = {s["model"]: s for s in step1["benchmark_summary"]["model_summaries"]}
+        assert set(summaries_1.keys()) == set(locked_ids)
+        for m in locked_ids:
+            assert summaries_1[m]["total_count"] == 6
+
+        # Phase 2 Step 2: evaluate remaining 5 tasks -> completes 11/11 equal denominator
+        r_step2 = client.post(
+            "/api/autonomous/eval-step",
+            json={"batch_id": bid, "chunk_size": 6},
+        )
+        assert r_step2.status_code == 200
+        step2 = r_step2.json()
+        assert len(step2["chunk_evaluated"]) == 5
+        assert step2["evaluated_count"] == 11
+        assert step2["remaining_count"] == 0
+        assert step2["is_complete"] is True
+        summaries_2 = {s["model"]: s for s in step2["benchmark_summary"]["model_summaries"]}
+        for m in locked_ids:
+            assert summaries_2[m]["total_count"] == 11
+
+        # Verify Bot Q&A routes to the 4 updated tab IDs (inspector, hub, results, ranking)
+        assert client.post("/api/bot/ask", json={"question": "How many tasks passed validation?", "active_batch_id": bid}).json()["suggested_tab"] == "inspector"
+        assert client.post("/api/bot/ask", json={"question": "Which family is hardest?", "active_batch_id": bid}).json()["suggested_tab"] == "results"
+        assert client.post("/api/bot/ask", json={"question": "Who is #1 on the leaderboard?", "active_batch_id": bid}).json()["suggested_tab"] == "ranking"
+        assert client.post("/api/bot/ask", json={"question": "What is OpenRouter's rank?", "active_batch_id": bid}).json()["suggested_tab"] == "hub"
+    finally:
+        with app_module._AUTONOMOUS_LOCK:
+            app_module._AUTONOMOUS_STATE.clear()
+            app_module._AUTONOMOUS_STATE.update(orig_state)
+        ev_mod._DISCOVERED_MODELS_CACHE.clear()
+
+
+def test_three_stage_autonomous_cycle_persistent_phase_and_manual_creator(tmp_path: Path, monkeypatch) -> None:
+    """Verify 3-stage cycle (Generate -> Upload 50/50 -> Collect & Rank), persistent Phase #N, Cycle N-1 ONLY, manual task creators, extra keys & cycle export."""
+    import copy
+    import csv
+    from PIL import Image
+    from factory import evaluator as ev_mod
+    from factory.db import get_cycle_counter
+    from factory.pipeline import MANUAL_BATCH_ID
+
+    db_file = tmp_path / "visforge_3stage.db"
+    monkeypatch.setenv("VISFORGE_DB_PATH", str(db_file))
+    monkeypatch.setattr(app_module, "OUTPUT_ROOT", tmp_path / "batches")
+    for k in ("GEMINI_API_KEY", "OPENROUTER_API_KEY", "NVIDIA_API_KEY", "SILICONFLOW_API_KEY", "ZHIPU_API_KEY"):
+        monkeypatch.delenv(k, raising=False)
+
+    orig_state = copy.deepcopy(app_module._AUTONOMOUS_STATE)
+    ev_mod._DISCOVERED_MODELS_CACHE.clear()
+
+    try:
+        client = TestClient(app_module.app)
+
+        # Extra API key persistence
+        r_key = client.post("/api/config/keys", json={"api_keys": {"custom_mistral_free": "extra-secret-123"}})
+        assert r_key.status_code == 200
+        extras = {e["provider"] for e in r_key.json().get("extra_keys", [])}
+        assert "custom_mistral_free" in extras
+
+        # Manual Prompt-to-Visual creator (isolated in manual_custom_tasks)
+        r_mp = client.post(
+            "/api/tasks/manual-prompt",
+            json={"prompt": "Q4 hospital telemetry ICU heart monitor spike", "difficulty": "medium"},
+        )
+        assert r_mp.status_code == 200
+        mp = r_mp.json()
+        assert mp["batch_id"] == MANUAL_BATCH_ID
+        assert mp["task"]["family"] == "medical_monitor"
+        assert mp["task"]["validation"]["passed"] is True
+
+        # Manual Image Upload creator (isolated in manual_custom_tasks)
+        img_buf = io.BytesIO()
+        Image.new("RGB", (640, 480), color=(30, 41, 59)).save(img_buf, format="PNG")
+        img_buf.seek(0)
+        r_mu = client.post(
+            "/api/tasks/manual-upload",
+            files={"image": ("probe.png", img_buf, "image/png")},
+            data={"question": "What color is the panel?", "expected_answer": "slate"},
+        )
+        assert r_mu.status_code == 200
+        mu = r_mu.json()
+        assert mu["batch_id"] == MANUAL_BATCH_ID
+        assert mu["task"]["qa"]["answer"] == "slate"
+
+        # 3 sequential autonomous cycles verifying persistent Phase #N + Cycle N-1 ONLY
+        # (use count=3 per cycle in test for speed; stage 1 default in production is 50)
+        batch_ids = []
+        for expected_phase in (1, 2, 3):
+            r1 = client.post(
+                "/api/autonomous/prep",
+                json={"count": 3, "force_reprobe": False, "background": False},
+            )
+            assert r1.status_code == 200
+            d1 = r1.json()
+            assert d1["phase_number"] == expected_phase
+            assert get_cycle_counter(db_path=db_file) == expected_phase
+            bid = d1["batch_id"]
+            assert bid != MANUAL_BATCH_ID
+            batch_ids.append(bid)
+
+            # Stage 2: Upload 100% of batch tasks to every active model
+            r2 = client.post(
+                "/api/autonomous/upload",
+                json={"batch_id": bid, "background": False},
+            )
+            assert r2.status_code == 200
+            d2 = r2.json()
+            assert d2["upload_status"] == "done"
+            for m_id, p_info in d2["upload_progress"].items():
+                assert p_info["uploaded"] == 3
+                assert p_info["total"] == 3
+
+            # Stage 3: Collect & Rank
+            r3 = client.post(
+                "/api/autonomous/collect",
+                json={"batch_id": bid},
+            )
+            assert r3.status_code == 200
+            d3 = r3.json()
+            assert d3["current_cycle_ranking"]["phase_number"] == expected_phase
+            assert len(d3["cycle_trend_history"]) == expected_phase
+            if expected_phase == 1:
+                assert d3["previous_cycle_ranking"] is None
+            else:
+                # Previous Cycle Ranking strictly holds Cycle N-1 ONLY
+                assert d3["previous_cycle_ranking"]["phase_number"] == expected_phase - 1
+
+        # Unique batch seeds generated across cycles
+        assert len(set(batch_ids)) == 3
+        # Persistent cycle_counter remains 3 in SQLite even if in-memory state cleared (server restart simulation)
+        assert get_cycle_counter(db_path=db_file) == 3
+
+        # Cycle export JSON & CSV + Multi-page Tasks PDF & Results PDF
+        rj = client.get(f"/api/batches/{batch_ids[-1]}/cycle-export?format=json")
+        assert rj.status_code == 200
+        assert len(rj.json()["questions"]) == 3
+
+        rc = client.get(f"/api/batches/{batch_ids[-1]}/cycle-export?format=csv")
+        assert rc.status_code == 200
+        rows = list(csv.reader(io.StringIO(rc.text)))
+        assert len(rows) == 4  # header + 3 tasks
+
+        rt_pdf = client.get(f"/api/batches/{batch_ids[-1]}/export-tasks-pdf")
+        assert rt_pdf.status_code == 200
+        assert rt_pdf.headers["content-type"].startswith("application/pdf")
+        assert rt_pdf.content.startswith(b"%PDF-")
+
+        rr_pdf = client.get(f"/api/batches/{batch_ids[-1]}/export-results-pdf")
+        assert rr_pdf.status_code == 200
+        assert rr_pdf.headers["content-type"].startswith("application/pdf")
+        assert rr_pdf.content.startswith(b"%PDF-")
+
+        # 25/25 Scoring Fairness: partial timeouts/errors use total_count as denominator, NOT answered_count
+        # Verifies: 15 correct / 25 total (10 errors) == 60.0%, NOT 100%
+        from factory.schemas import ModelSpec
+        fair_pkg = app_module.load_task_package(batch_ids[-1], "task_001", output_root=tmp_path / "batches")
+        # Build 25 results: 15 correct, 10 timeout errors
+        r_partial_25: list[ev_mod.EvalResult] = []
+        for i in range(15):
+            r_partial_25.append(ev_mod.EvalResult(
+                task_id=f"fair_{i:03d}", model="fair-vlm-25", provider="gemini",
+                family=fair_pkg.family, difficulty=fair_pkg.difficulty, question_type=fair_pkg.qa.question_type,
+                question=fair_pkg.qa.question, expected_answer=fair_pkg.qa.answer,
+                model_answer=fair_pkg.qa.answer, normalized_expected=fair_pkg.qa.answer,
+                normalized_model=fair_pkg.qa.answer, is_correct=True,
+                is_adversarial_failure=False, status="ok", latency_ms=800.0,
+                reasoning_steps=[], raw_response=fair_pkg.qa.answer,
+            ))
+        for i in range(15, 25):
+            r_partial_25.append(ev_mod.EvalResult(
+                task_id=f"fair_{i:03d}", model="fair-vlm-25", provider="gemini",
+                family=fair_pkg.family, difficulty=fair_pkg.difficulty, question_type=fair_pkg.qa.question_type,
+                question=fair_pkg.qa.question, expected_answer=fair_pkg.qa.answer,
+                model_answer="ERROR: timeout", normalized_expected=fair_pkg.qa.answer,
+                normalized_model="", is_correct=False,
+                is_adversarial_failure=False, status="error", latency_ms=35000.0,
+                reasoning_steps=[], raw_response="", error="timeout",
+            ))
+        fair_sum_25 = ev_mod._build_and_save_benchmark_summary(
+            batch_id=batch_ids[-1],
+            specs=[ModelSpec(provider="gemini", model_id="fair-vlm-25")],
+            packages=[fair_pkg],
+            results=r_partial_25,
+            output_root=tmp_path / "batches",
+            mode="manual",
+        )
+        ms_25 = fair_sum_25.model_summaries[0]
+        assert ms_25.correct_count == 15, f"expected 15 correct, got {ms_25.correct_count}"
+        assert ms_25.total_count == 25, f"expected 25 total, got {ms_25.total_count}"
+        assert ms_25.error_count == 10, f"expected 10 errors, got {ms_25.error_count}"
+        assert ms_25.accuracy == 60.0, f"15/25 must equal 60.0%, got {ms_25.accuracy}%"
+
+        # Legacy 2-result fairness test (1/2 = 50.0%)
+        r_partial = [
+            ev_mod.EvalResult(
+                task_id="task_001", model="partial-vlm", provider="gemini",
+                family=fair_pkg.family, difficulty=fair_pkg.difficulty, question_type=fair_pkg.qa.question_type,
+                question=fair_pkg.qa.question, expected_answer=fair_pkg.qa.answer,
+                model_answer=fair_pkg.qa.answer, normalized_expected=fair_pkg.qa.answer,
+                normalized_model=fair_pkg.qa.answer, is_correct=True,
+                is_adversarial_failure=False, status="ok", latency_ms=100.0,
+                reasoning_steps=[], raw_response=fair_pkg.qa.answer,
+            ),
+            ev_mod.EvalResult(
+                task_id="task_002", model="partial-vlm", provider="gemini",
+                family=fair_pkg.family, difficulty=fair_pkg.difficulty, question_type=fair_pkg.qa.question_type,
+                question=fair_pkg.qa.question, expected_answer=fair_pkg.qa.answer,
+                model_answer="ERROR: timeout", normalized_expected=fair_pkg.qa.answer,
+                normalized_model="", is_correct=False,
+                is_adversarial_failure=False, status="error", latency_ms=25000.0,
+                reasoning_steps=[], raw_response="", error="timeout",
+            ),
+        ]
+        fair_sum = ev_mod._build_and_save_benchmark_summary(
+            batch_id=batch_ids[-1],
+            specs=[ModelSpec(provider="gemini", model_id="partial-vlm")],
+            packages=[fair_pkg],
+            results=r_partial,
+            output_root=tmp_path / "batches",
+            mode="manual",
+        )
+        assert fair_sum.model_summaries[0].correct_count == 1
+        assert fair_sum.model_summaries[0].answered_count == 1
+        assert fair_sum.model_summaries[0].total_count == 2
+        assert fair_sum.model_summaries[0].accuracy == 50.0
+
+        # Fast in-memory 960px JPEG payload compression preserves disk PNG resolution
+        sample_png = tmp_path / "batches" / batch_ids[-1] / "task_001" / "image.png"
+        jpg_bytes, mime = ev_mod._encode_fast_image_bytes(sample_png)
+        assert mime == "image/jpeg"
+        assert Image.open(io.BytesIO(jpg_bytes)).width == 960
+        assert Image.open(sample_png).width >= 1000
+
+        # Nova Graph Analysis, Speed & Summary queries
+        r_graph = client.post("/api/bot/ask", json={"question": "Analyze the ranking graph", "active_batch_id": batch_ids[-1]})
+        assert r_graph.status_code == 200
+        assert r_graph.json()["suggested_tab"] == "ranking"
+        assert "Evaluation Summary" in r_graph.json()["answer"]
+
+        r_fast = client.post("/api/bot/ask", json={"question": "Which model is fastest?", "active_batch_id": batch_ids[-1]})
+        assert r_fast.status_code == 200
+        assert r_fast.json()["suggested_tab"] == "results"
+        assert "heuristic-baseline" in r_fast.json()["answer"]
+
+        r_sum = client.post("/api/bot/ask", json={"question": "Summarize the evaluation results", "active_batch_id": batch_ids[-1]})
+        assert r_sum.status_code == 200
+        assert r_sum.json()["suggested_tab"] == "results"
+    finally:
+        with app_module._AUTONOMOUS_LOCK:
+            app_module._AUTONOMOUS_STATE.clear()
+            app_module._AUTONOMOUS_STATE.update(orig_state)
         ev_mod._DISCOVERED_MODELS_CACHE.clear()

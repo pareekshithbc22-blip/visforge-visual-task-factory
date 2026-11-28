@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import csv
+import io
 import json
 import os
 import random
@@ -14,13 +15,19 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
+
+import httpx
+from PIL import Image
 
 from factory.db import (
+    get_current_cycle_ranking,
+    get_previous_cycle_ranking,
     get_verified_models,
     record_eval_results,
     record_ranking_snapshot,
     save_verified_models,
+    set_app_state,
 )
 from factory.pipeline import DEFAULT_OUTPUT_ROOT, load_batch_manifest, load_task_package
 from factory.schemas import (
@@ -112,10 +119,45 @@ for _m in MODEL_REGISTRY:
     _REGISTRY_BY_ID.setdefault(_m["model_id"], _m)
 
 _DISCOVERED_MODELS_CACHE: list[dict[str, Any]] = []
-PROBE_ENGINE_VERSION = "2026-11-v3-v1beta-12s-window"
-_GEMINI_SEM = threading.Semaphore(2)
+PROBE_ENGINE_VERSION = "2026-11-v4-fast960-keepalive"
+# Gemini: max 3 concurrent calls shared across ALL Gemini/Gemma models to avoid 429 drops
+_GEMINI_SEM = threading.Semaphore(3)
 _GEMINI_38_SEM = _GEMINI_SEM
-_ZHIPU_SEM = threading.Semaphore(2)
+_ZHIPU_SEM = threading.Semaphore(6)
+
+_IMG_JPEG_LOCK = threading.Lock()
+_IMG_JPEG_CACHE: dict[tuple[str, int], bytes] = {}
+_CLIENT_POOL_LOCK = threading.Lock()
+_OPENAI_CLIENT_CACHE: dict[tuple[Any, ...], Any] = {}
+_GENAI_CLIENT_CACHE: dict[tuple[Any, ...], Any] = {}
+
+
+def _encode_fast_image_bytes(image_path: Path, max_width: int = 960) -> tuple[bytes, str]:
+    """Resize image in-memory to max width 960px and encode as crisp JPEG (quality=85), keeping disk PNG full-res."""
+    try:
+        mtime = image_path.stat().st_mtime_ns
+    except OSError:
+        mtime = 0
+    cache_key = (str(image_path), mtime)
+    with _IMG_JPEG_LOCK:
+        cached = _IMG_JPEG_CACHE.get(cache_key)
+        if cached is not None:
+            return cached, "image/jpeg"
+
+    with Image.open(image_path) as im:
+        rgb = im.convert("RGB")
+        if rgb.width > max_width:
+            new_h = max(1, int(round(rgb.height * (max_width / float(rgb.width)))))
+            rgb = rgb.resize((max_width, new_h), Image.Resampling.LANCZOS)
+        buf = io.BytesIO()
+        rgb.save(buf, format="JPEG", quality=85, optimize=True)
+        jpeg_bytes = buf.getvalue()
+
+    with _IMG_JPEG_LOCK:
+        if len(_IMG_JPEG_CACHE) > 256:
+            _IMG_JPEG_CACHE.clear()
+        _IMG_JPEG_CACHE[cache_key] = jpeg_bytes
+    return jpeg_bytes, "image/jpeg"
 
 
 def _merged_registry_models(extra_models: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
@@ -460,7 +502,7 @@ def discover_live_models(
         try:
             resp = httpx.get(
                 f"https://generativelanguage.googleapis.com/v1beta/models?key={gkey}",
-                timeout=8.0,
+                timeout=5.0,
             )
             resp.raise_for_status()
             items = resp.json().get("models", [])
@@ -473,7 +515,7 @@ def discover_live_models(
                 low = mid.lower()
                 if not mid or ("gemini" not in low and "gemma" not in low):
                     continue
-                if any(bad in low for bad in ("embedding", "imagen", "veo", "tts", "aqa", "robotics")):
+                if any(bad in low for bad in ("embedding", "imagen", "-image", "nano-banana", "veo", "tts", "aqa", "robotics")):
                     continue
                 label = str(m.get("displayName") or mid).strip()
                 found.append({"provider": "gemini", "model_id": mid, "label": label, "tier": "free", "discovered": True})
@@ -488,7 +530,7 @@ def discover_live_models(
             okey = keys.get("openrouter", "").strip()
             if okey:
                 headers["Authorization"] = f"Bearer {okey}"
-            resp = httpx.get("https://openrouter.ai/api/v1/models", headers=headers, timeout=8.0)
+            resp = httpx.get("https://openrouter.ai/api/v1/models", headers=headers, timeout=5.0)
             resp.raise_for_status()
             items = resp.json().get("data", [])
             found: list[dict[str, Any]] = []
@@ -502,7 +544,7 @@ def discover_live_models(
                 if not is_free_price or "image" not in modalities:
                     continue
                 mid = str(m.get("id", "")).strip()
-                if not mid:
+                if not mid or "lyria" in mid.lower():
                     continue
                 label = str(m.get("name") or mid).strip()
                 found.append({"provider": "openrouter", "model_id": mid, "label": label, "tier": "free", "discovered": True})
@@ -517,7 +559,7 @@ def discover_live_models(
             nkey = keys.get("nvidia", "").strip()
             if nkey:
                 headers["Authorization"] = f"Bearer {nkey}"
-            resp = httpx.get("https://integrate.api.nvidia.com/v1/models", headers=headers, timeout=8.0)
+            resp = httpx.get("https://integrate.api.nvidia.com/v1/models", headers=headers, timeout=5.0)
             resp.raise_for_status()
             items = resp.json().get("data", [])
             found: list[dict[str, Any]] = []
@@ -560,19 +602,25 @@ def discover_live_models(
         ]
         if to_probe:
             probe_entries: list[dict[str, Any]] = []
-            with ThreadPoolExecutor(max_workers=min(12, len(to_probe))) as probe_pool:
+            pending_flush: list[dict[str, Any]] = []
+            with ThreadPoolExecutor(max_workers=min(32, len(to_probe))) as probe_pool:
                 probe_futs = [
-                    probe_pool.submit(_probe_single_model, m["provider"], m["model_id"], keys, 8.0)
+                    probe_pool.submit(_probe_single_model, m["provider"], m["model_id"], keys, 6.0)
                     for m in to_probe
                 ]
                 for pf in as_completed(probe_futs):
                     try:
-                        probe_entries.append(pf.result())
+                        entry = pf.result()
+                        probe_entries.append(entry)
+                        pending_flush.append(entry)
+                        if len(pending_flush) >= 6:
+                            save_verified_models(pending_flush)
+                            pending_flush.clear()
                     except Exception:
                         continue
-            if probe_entries:
-                save_verified_models(probe_entries)
-                probed_now = len(probe_entries)
+            if pending_flush:
+                save_verified_models(pending_flush)
+            probed_now = len(probe_entries)
 
     catalog = get_model_catalog(extra_models=discovered)
     return {
@@ -830,35 +878,57 @@ def _run_gemini(
     pkg: TaskPackage,
     api_key: str,
     model_name: str = "gemini-3.5-flash-lite",
-    timeout_s: float = 15.0,
-    max_retries: int = 2,
+    timeout_s: float = 35.0,
+    max_retries: int = 3,
 ) -> tuple[str, str, float, str | None]:
     from google import genai
     from google.genai import types
 
     t0 = time.perf_counter()
     last_err: str | None = None
-    backoffs = (3.0, 4.0)
-    http_opts = types.HttpOptions(api_version="v1beta", timeout=max(12000, int(timeout_s * 1000)))
+    backoffs = (2.0, 4.0, 6.0)
+    timeout_ms = max(5000, int(timeout_s * 1000))
+    http_opts = types.HttpOptions(api_version="v1beta", timeout=timeout_ms)
+    img_bytes, mime_type = _encode_fast_image_bytes(Path(pkg.image_path))
+    is_real_client = getattr(genai.Client, "__module__", "").startswith("google.genai")
+    gen_config = (
+        types.GenerateContentConfig(temperature=0.0, max_output_tokens=64)
+        if is_real_client
+        else None
+    )
+
     for attempt in range(max_retries + 1):
         try:
-            client = genai.Client(api_key=api_key, http_options=http_opts)
-            img_bytes = Path(pkg.image_path).read_bytes()
+            cache_key = (id(genai.Client), api_key, timeout_ms)
+            with _CLIENT_POOL_LOCK:
+                client = _GENAI_CLIENT_CACHE.get(cache_key)
+                if client is None:
+                    client = genai.Client(api_key=api_key, http_options=http_opts)
+                    _GENAI_CLIENT_CACHE[cache_key] = client
             prompt = f"{VLM_SYSTEM_PROMPT}\n\nQuestion: {pkg.qa.question}"
-            response = client.models.generate_content(
-                model=model_name,
-                contents=[
-                    types.Part.from_bytes(data=img_bytes, mime_type="image/png"),
-                    prompt,
-                ],
-            )
+            contents = [
+                types.Part.from_bytes(data=img_bytes, mime_type=mime_type),
+                prompt,
+            ]
+            if gen_config is not None:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=contents,
+                    config=gen_config,
+                )
+            else:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=contents,
+                )
             raw_text = (response.text or "").strip()
             clean_ans = extract_clean_answer(raw_text)
             elapsed = round((time.perf_counter() - t0) * 1000.0, 2)
             return clean_ans, raw_text, elapsed, None
         except Exception as exc:
             last_err = str(exc)
-            if attempt < max_retries and _is_rate_limit_error(last_err):
+            is_timeout = "timeout" in last_err.lower() or "timed out" in last_err.lower()
+            if attempt < max_retries and (_is_rate_limit_error(last_err) or is_timeout):
                 time.sleep(backoffs[min(attempt, len(backoffs) - 1)])
                 continue
             break
@@ -872,27 +942,42 @@ def _run_openai_compatible(
     model_name: str = "openrouter/free",
     base_url: str | None = None,
     extra_headers: dict[str, str] | None = None,
-    timeout_s: float = 15.0,
-    max_retries: int = 2,
+    timeout_s: float = 25.0,
+    max_retries: int = 1,
 ) -> tuple[str, str, float, str | None]:
-    from openai import OpenAI
+    import openai as openai_mod
 
     t0 = time.perf_counter()
-    b64 = base64.b64encode(Path(pkg.image_path).read_bytes()).decode("ascii")
+    img_bytes, mime_type = _encode_fast_image_bytes(Path(pkg.image_path))
+    b64 = base64.b64encode(img_bytes).decode("ascii")
     last_err: str | None = None
-    backoffs = (3.0, 4.0)
+    backoffs = (0.4,)
+    openai_cls = openai_mod.OpenAI
+    is_real_openai = getattr(openai_cls, "__module__", "").startswith("openai")
+
     for attempt in range(max_retries + 1):
         try:
-            kwargs: dict[str, Any] = {"api_key": api_key, "timeout": float(timeout_s), "max_retries": 0}
-            if base_url:
-                kwargs["base_url"] = base_url
-            if extra_headers:
-                kwargs["default_headers"] = extra_headers
-            client = OpenAI(**kwargs)
+            headers_key = tuple(sorted((extra_headers or {}).items()))
+            cache_key = (id(openai_cls), api_key, base_url or "", headers_key, float(timeout_s))
+            with _CLIENT_POOL_LOCK:
+                client = _OPENAI_CLIENT_CACHE.get(cache_key)
+                if client is None:
+                    kwargs: dict[str, Any] = {"api_key": api_key, "timeout": float(timeout_s), "max_retries": 0}
+                    if base_url:
+                        kwargs["base_url"] = base_url
+                    if extra_headers:
+                        kwargs["default_headers"] = extra_headers
+                    if is_real_openai:
+                        kwargs["http_client"] = httpx.Client(
+                            limits=httpx.Limits(max_keepalive_connections=32, max_connections=64),
+                            timeout=float(timeout_s),
+                        )
+                    client = openai_cls(**kwargs)
+                    _OPENAI_CLIENT_CACHE[cache_key] = client
             resp = client.chat.completions.create(
                 model=model_name,
                 temperature=0.0,
-                max_tokens=512,
+                max_tokens=64,
                 messages=[
                     {"role": "system", "content": VLM_SYSTEM_PROMPT},
                     {
@@ -901,7 +986,7 @@ def _run_openai_compatible(
                             {"type": "text", "text": pkg.qa.question},
                             {
                                 "type": "image_url",
-                                "image_url": {"url": f"data:image/png;base64,{b64}"},
+                                "image_url": {"url": f"data:{mime_type};base64,{b64}"},
                             },
                         ],
                     },
@@ -926,8 +1011,8 @@ def _eval_single(
     pkg: TaskPackage,
     keys: dict[str, str],
     openai_base_url: str | None,
-    timeout_s: float = 15.0,
-    max_retries: int = 2,
+    timeout_s: float = 25.0,
+    max_retries: int = 1,
     self_heal: bool = True,
 ) -> EvalResult:
     """Safely evaluate one (model, task) pair; never raises and self-heals permanent 400/404/410/limit:0 errors."""
@@ -1107,7 +1192,8 @@ def _build_and_save_benchmark_summary(
         total_cnt = len(m_res)
         answered_cnt = max(0, total_cnt - err_cnt)
         correct_cnt = sum(1 for r in m_res if r.is_correct and r.status == "ok")
-        acc = round((correct_cnt / answered_cnt) * 100.0, 2) if answered_cnt > 0 else 0.0
+        wrong_cnt = answered_cnt - correct_cnt
+        acc = round((correct_cnt / total_cnt) * 100.0, 2) if total_cnt > 0 else 0.0
         m_status = "OK" if answered_cnt > 0 else "API_ERROR"
         sample_err = next((r.error for r in m_res if r.status == "error" and r.error), None)
         avg_lat = round(sum(r.latency_ms for r in m_res) / total_cnt, 2) if total_cnt else 0.0
@@ -1279,6 +1365,7 @@ def _build_and_save_benchmark_summary(
                     "accuracy": item.accuracy,
                     "accuracy_pct": item.accuracy,
                     "correct_count": item.correct_count,
+                    "wrong_count": item.answered_count - item.correct_count,
                     "answered_count": item.answered_count,
                     "total_count": item.total_count,
                     "error_count": item.error_count,
@@ -1500,6 +1587,298 @@ def evaluate_single_task_models(
     return task_results, updated_summary
 
 
+def evaluate_task_chunk(
+    batch_id: str,
+    task_ids: list[str],
+    models: list[str | ModelSpec | dict[str, Any]] | None = None,
+    output_root: Path | str = DEFAULT_OUTPUT_ROOT,
+    api_keys: dict[str, str] | None = None,
+    openai_base_url: str | None = None,
+    openai_model: str = "openrouter/free",
+    trigger: str = "phase2_equal_eval",
+) -> tuple[list[EvalResult], BenchmarkSummary]:
+    """Evaluate ALL locked models on the exact same `task_ids` slice for equal-denominator live ranking."""
+    o_base = (openai_base_url or os.getenv("OPENAI_BASE_URL", "")).strip() or None
+    if models is None or len(models) == 0:
+        specs = get_active_ready_models()
+    else:
+        specs = _resolve_model_specs(models, openai_model=openai_model, openai_base_url=o_base)
+    keys = _collect_runtime_keys(api_keys=api_keys)
+
+    manifest = load_batch_manifest(batch_id, output_root=output_root)
+    packages = [load_task_package(batch_id, t.task_id, output_root=output_root) for t in manifest.tasks]
+    target_set = set(task_ids)
+    target_pkgs = [p for p in packages if p.task_id in target_set]
+
+    indexed: dict[tuple[int, int], EvalResult] = {}
+    if specs and target_pkgs:
+        worker_count = min(64, max(16, len(specs) * 10))
+        with ThreadPoolExecutor(max_workers=worker_count) as pool:
+            future_map = {
+                pool.submit(_eval_single, spec, pkg, keys, o_base, 25.0, 1, True): (m_idx, t_idx)
+                for t_idx, pkg in enumerate(target_pkgs)
+                for m_idx, spec in enumerate(specs)
+            }
+            for fut in as_completed(future_map):
+                idx_pair = future_map[fut]
+                try:
+                    indexed[idx_pair] = fut.result()
+                except Exception as exc:
+                    m_idx, t_idx = idx_pair
+                    spec = specs[m_idx]
+                    pkg = target_pkgs[t_idx]
+                    indexed[idx_pair] = EvalResult(
+                        task_id=pkg.task_id,
+                        model=spec.model_id,
+                        provider=spec.provider,
+                        family=pkg.family,
+                        difficulty=pkg.difficulty,
+                        question_type=pkg.qa.question_type,
+                        question=pkg.qa.question,
+                        expected_answer=pkg.qa.answer,
+                        model_answer=f"ERROR: {exc}",
+                        normalized_expected=normalize_answer(pkg.qa.answer, pkg.qa.answer_type),
+                        normalized_model="",
+                        is_correct=False,
+                        is_adversarial_failure=False,
+                        status="error",
+                        latency_ms=0.0,
+                        reasoning_steps=pkg.qa.reasoning_steps,
+                        raw_response="",
+                        error=str(exc),
+                    )
+
+    chunk_results: list[EvalResult] = [
+        indexed[(m_idx, t_idx)]
+        for m_idx in range(len(specs))
+        for t_idx in range(len(target_pkgs))
+        if (m_idx, t_idx) in indexed
+    ]
+
+    active_ids = {s.model_id for s in specs}
+    report_path = Path(output_root) / batch_id / "live_benchmark_report.json"
+    existing_results: list[EvalResult] = []
+    if report_path.exists():
+        prev = BenchmarkSummary.model_validate_json(report_path.read_text(encoding="utf-8"))
+        existing_results = [
+            r for r in prev.results
+            if r.model in active_ids and r.task_id not in target_set
+        ]
+
+    all_results = [*existing_results, *chunk_results]
+    evaluated_task_ids = {r.task_id for r in all_results}
+    eval_packages = [p for p in packages if p.task_id in evaluated_task_ids] or packages
+    updated_summary = _build_and_save_benchmark_summary(
+        batch_id=batch_id,
+        specs=specs,
+        packages=eval_packages,
+        results=all_results,
+        output_root=output_root,
+        trigger=trigger,
+        mode="live",
+    )
+    return chunk_results, updated_summary
+
+
+def dispatch_upload_all_models(
+    batch_id: str,
+    models: list[str | ModelSpec | dict[str, Any]] | None = None,
+    output_root: Path | str = DEFAULT_OUTPUT_ROOT,
+    api_keys: dict[str, str] | None = None,
+    openai_base_url: str | None = None,
+    openai_model: str = "openrouter/free",
+    progress_cb: Callable[[str, int, int, str], None] | None = None,
+) -> list[EvalResult]:
+    """Stage 2 (3m Question Upload): Dispatch ALL batch questions to EVERY active Ready model with live per-model progress."""
+    o_base = (openai_base_url or os.getenv("OPENAI_BASE_URL", "")).strip() or None
+    if models is None or len(models) == 0:
+        specs = get_active_ready_models()
+    else:
+        specs = _resolve_model_specs(models, openai_model=openai_model, openai_base_url=o_base)
+    keys = _collect_runtime_keys(api_keys=api_keys)
+
+    manifest = load_batch_manifest(batch_id, output_root=output_root)
+    packages = [load_task_package(batch_id, t.task_id, output_root=output_root) for t in manifest.tasks]
+    total_tasks = len(packages)
+    per_model_done: dict[str, int] = {s.model_id: 0 for s in specs}
+    prog_lock = threading.Lock()
+    if progress_cb:
+        for s in specs:
+            progress_cb(s.model_id, 0, total_tasks, "uploading" if total_tasks else "uploaded")
+
+    indexed: dict[tuple[int, int], EvalResult] = {}
+    if specs and packages:
+        worker_count = min(64, max(16, len(specs) * 10))
+        with ThreadPoolExecutor(max_workers=worker_count) as pool:
+            # Submit task-first across all models so every Ready model uploads Questions 1..25 simultaneously
+            future_map = {
+                pool.submit(_eval_single, spec, pkg, keys, o_base, 25.0, 1, True): (m_idx, t_idx)
+                for t_idx, pkg in enumerate(packages)
+                for m_idx, spec in enumerate(specs)
+            }
+            for fut in as_completed(future_map):
+                m_idx, t_idx = future_map[fut]
+                spec = specs[m_idx]
+                pkg = packages[t_idx]
+                try:
+                    res = fut.result()
+                except Exception as exc:
+                    res = EvalResult(
+                        task_id=pkg.task_id,
+                        model=spec.model_id,
+                        provider=spec.provider,
+                        family=pkg.family,
+                        difficulty=pkg.difficulty,
+                        question_type=pkg.qa.question_type,
+                        question=pkg.qa.question,
+                        expected_answer=pkg.qa.answer,
+                        model_answer=f"ERROR: {exc}",
+                        normalized_expected=normalize_answer(pkg.qa.answer, pkg.qa.answer_type),
+                        normalized_model="",
+                        is_correct=False,
+                        is_adversarial_failure=False,
+                        status="error",
+                        latency_ms=0.0,
+                        reasoning_steps=pkg.qa.reasoning_steps,
+                        raw_response="",
+                        error=str(exc),
+                    )
+                indexed[(m_idx, t_idx)] = res
+                with prog_lock:
+                    per_model_done[spec.model_id] = per_model_done.get(spec.model_id, 0) + 1
+                    cnt = per_model_done[spec.model_id]
+                if progress_cb:
+                    progress_cb(spec.model_id, cnt, total_tasks, "uploaded" if cnt >= total_tasks else "uploading")
+
+    staged_results: list[EvalResult] = [
+        indexed[(m_idx, t_idx)]
+        for m_idx in range(len(specs))
+        for t_idx in range(len(packages))
+        if (m_idx, t_idx) in indexed
+    ]
+    staged_path = Path(output_root) / batch_id / "staged_upload_results.json"
+    staged_path.parent.mkdir(parents=True, exist_ok=True)
+    staged_path.write_text(
+        json.dumps([r.model_dump(mode="json") for r in staged_results], indent=2),
+        encoding="utf-8",
+    )
+    return staged_results
+
+
+def collect_and_rank_cycle(
+    batch_id: str,
+    models: list[str | ModelSpec | dict[str, Any]] | None = None,
+    cycle_number: int = 1,
+    output_root: Path | str = DEFAULT_OUTPUT_ROOT,
+    api_keys: dict[str, str] | None = None,
+    openai_base_url: str | None = None,
+    openai_model: str = "openrouter/free",
+) -> tuple[BenchmarkSummary, dict[str, Any], dict[str, Any] | None]:
+    """Stage 3 (7m Collect & Rank): Finalize grading on ALL 25 questions and update Cycle N vs Cycle N-1 ONLY."""
+    o_base = (openai_base_url or os.getenv("OPENAI_BASE_URL", "")).strip() or None
+    if models is None or len(models) == 0:
+        specs = get_active_ready_models()
+    else:
+        specs = _resolve_model_specs(models, openai_model=openai_model, openai_base_url=o_base)
+    keys = _collect_runtime_keys(api_keys=api_keys)
+
+    manifest = load_batch_manifest(batch_id, output_root=output_root)
+    packages = [load_task_package(batch_id, t.task_id, output_root=output_root) for t in manifest.tasks]
+    active_ids = {s.model_id for s in specs}
+
+    # Re-use Stage 2 uploaded responses if already dispatched
+    staged_path = Path(output_root) / batch_id / "staged_upload_results.json"
+    existing_map: dict[tuple[str, str], EvalResult] = {}
+    if staged_path.exists():
+        try:
+            raw_list = json.loads(staged_path.read_text(encoding="utf-8"))
+            if isinstance(raw_list, list):
+                for row in raw_list:
+                    r = EvalResult.model_validate(row)
+                    if r.model in active_ids:
+                        existing_map[(r.model, r.task_id)] = r
+        except Exception:
+            existing_map = {}
+
+    missing_pairs = [
+        (spec, pkg)
+        for spec in specs
+        for pkg in packages
+        if (spec.model_id, pkg.task_id) not in existing_map
+    ]
+    if missing_pairs:
+        with ThreadPoolExecutor(max_workers=16) as pool:
+            futs = {
+                pool.submit(_eval_single, spec, pkg, keys, o_base): (spec, pkg)
+                for spec, pkg in missing_pairs
+            }
+            for fut in as_completed(futs):
+                spec, pkg = futs[fut]
+                try:
+                    existing_map[(spec.model_id, pkg.task_id)] = fut.result()
+                except Exception as exc:
+                    existing_map[(spec.model_id, pkg.task_id)] = EvalResult(
+                        task_id=pkg.task_id,
+                        model=spec.model_id,
+                        provider=spec.provider,
+                        family=pkg.family,
+                        difficulty=pkg.difficulty,
+                        question_type=pkg.qa.question_type,
+                        question=pkg.qa.question,
+                        expected_answer=pkg.qa.answer,
+                        model_answer=f"ERROR: {exc}",
+                        normalized_expected=normalize_answer(pkg.qa.answer, pkg.qa.answer_type),
+                        normalized_model="",
+                        is_correct=False,
+                        is_adversarial_failure=False,
+                        status="error",
+                        latency_ms=0.0,
+                        reasoning_steps=pkg.qa.reasoning_steps,
+                        raw_response="",
+                        error=str(exc),
+                    )
+
+    all_results: list[EvalResult] = [
+        existing_map[(spec.model_id, pkg.task_id)]
+        for spec in specs
+        for pkg in packages
+        if (spec.model_id, pkg.task_id) in existing_map
+    ]
+
+    summary = _build_and_save_benchmark_summary(
+        batch_id=batch_id,
+        specs=specs,
+        packages=packages,
+        results=all_results,
+        output_root=output_root,
+        trigger=f"cycle_{cycle_number}",
+        mode="live",
+    )
+
+    # Shift previous completed cycle into previous_cycle_ranking (Cycle N-1 ONLY)
+    prev_current = get_current_cycle_ranking(output_root=output_root)
+    latest_snap = summary.ranking_history[-1] if summary.ranking_history else {
+        "cycle": cycle_number,
+        "timestamp": summary.evaluated_at,
+        "trigger": f"cycle_{cycle_number}",
+        "total_tasks": summary.total_tasks,
+        "models": [],
+    }
+    current_snap = {
+        **latest_snap,
+        "phase_number": cycle_number,
+        "batch_id": batch_id,
+    }
+    prev_snapshot_out = get_previous_cycle_ranking(output_root=output_root)
+    if prev_current and (
+        prev_current.get("batch_id") != batch_id or prev_current.get("phase_number") != cycle_number
+    ):
+        prev_snapshot_out = prev_current
+        set_app_state("previous_cycle_ranking", prev_snapshot_out, output_root=output_root)
+    set_app_state("current_cycle_ranking", current_snap, output_root=output_root)
+    return summary, current_snap, prev_snapshot_out
+
+
 def _select_packages(packages: list[TaskPackage], max_tasks: int | None) -> list[TaskPackage]:
     """Select up to `max_tasks` tasks with stratified 1-per-family priority first."""
     if max_tasks is None or max_tasks <= 0 or len(packages) <= max_tasks:
@@ -1559,11 +1938,12 @@ def evaluate_batch(
     indexed_results: dict[tuple[int, int], EvalResult] = {}
 
     if has_remote and len(specs) * len(packages) > 1:
-        with ThreadPoolExecutor(max_workers=16) as pool:
+        worker_count = min(64, max(16, len(specs) * 10))
+        with ThreadPoolExecutor(max_workers=worker_count) as pool:
             future_map = {
-                pool.submit(_eval_single, spec, pkg, keys, o_base): (m_idx, t_idx)
-                for m_idx, spec in enumerate(specs)
+                pool.submit(_eval_single, spec, pkg, keys, o_base, 25.0, 1, True): (m_idx, t_idx)
                 for t_idx, pkg in enumerate(packages)
+                for m_idx, spec in enumerate(specs)
             }
             for fut in as_completed(future_map):
                 idx_pair = future_map[fut]
