@@ -1,3 +1,4 @@
+import gc
 """Batch generation orchestrator with stratified distribution, auto-retry, and continuous stream."""
 
 from __future__ import annotations
@@ -133,6 +134,7 @@ def _generate_and_save_single_task(
         contrast_std=last_val.contrast_std,
         resolution=last_val.resolution,
     )
+    gc.collect()
     return summary, retries_used
 
 
