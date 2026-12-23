@@ -6,6 +6,7 @@ import csv
 import io
 import json
 import os
+import random
 import tempfile
 import threading
 import time
@@ -22,14 +23,25 @@ from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 from PIL import Image
 from pydantic import BaseModel, Field
 
+from factory.agent import (
+    current_run,
+    list_missions,
+    load_mission,
+    mission_image,
+    mission_markdown,
+    start_run,
+    wilson_interval,
+)
 from factory.db import (
     clear_batch_eval_data,
     clear_verified_models,
     get_app_state,
+    get_batch_eval_results,
     get_current_cycle_ranking,
     get_cycle_counter,
     get_discovery_windows,
     get_previous_cycle_ranking,
+    get_skill_rows,
     get_vault_stats,
     hydrate_env_from_db,
     increment_cycle_counter,
@@ -43,6 +55,7 @@ from factory.db import (
 from factory.evaluator import (
     PROBE_ENGINE_VERSION,
     PROVIDER_INFO,
+    answers_match,
     collect_and_rank_cycle,
     discover_live_models,
     discover_live_vision_models,
@@ -80,6 +93,7 @@ from factory.schemas import (
     EvalRequest,
     HumanVerifyRequest,
     ManualPromptTaskRequest,
+    ModelSpec,
     MutationAuditReport,
     MutationCaseResult,
     ResetEvalRequest,
@@ -503,6 +517,8 @@ _AUTONOMOUS_STATE: dict[str, Any] = {
     "collect_status": "idle",
     "stage_started_at": None,
     "stage_duration_sec": 180,
+    "paused": False,
+    "paused_at": None,
     "batch_id": None,
     "tasks_generated": 0,
     "total_tasks": 25,
@@ -559,7 +575,8 @@ def _build_status_snapshot(target_root: Path | None = None) -> dict[str, Any]:
     dur = int(snap.get("stage_duration_sec") or 180)
     started = snap.get("stage_started_at")
     if started is not None:
-        elapsed = max(0.0, time.time() - float(started))
+        clock = float(snap["paused_at"]) if snap.get("paused") and snap.get("paused_at") else time.time()
+        elapsed = max(0.0, clock - float(started))
         snap["stage_countdown_sec"] = max(0, int(round(dur - elapsed)))
     else:
         snap["stage_countdown_sec"] = dur
@@ -891,6 +908,26 @@ def api_autonomous_collect(req: AutonomousCollectRequest | None = None) -> dict:
         "previous_cycle_ranking": prev_snap,
         "cycle_trend_history": trends,
     }
+
+
+class PauseRequest(BaseModel):
+    paused: bool
+
+
+@app.post("/api/autonomous/pause")
+def api_autonomous_pause(req: PauseRequest) -> dict:
+    """Freeze or resume the stage countdown. A step that is already running finishes; no new one starts."""
+    with _AUTONOMOUS_LOCK:
+        now = time.time()
+        was_paused = bool(_AUTONOMOUS_STATE.get("paused"))
+        if req.paused and not was_paused:
+            _AUTONOMOUS_STATE.update({"paused": True, "paused_at": now})
+        elif not req.paused and was_paused:
+            started, paused_at = _AUTONOMOUS_STATE.get("stage_started_at"), _AUTONOMOUS_STATE.get("paused_at")
+            if started is not None and paused_at is not None:
+                _AUTONOMOUS_STATE["stage_started_at"] = float(started) + (now - max(float(paused_at), float(started)))
+            _AUTONOMOUS_STATE.update({"paused": False, "paused_at": None})
+    return _build_status_snapshot(OUTPUT_ROOT)
 
 
 @app.get("/api/autonomous/status")
@@ -1510,6 +1547,168 @@ def api_validator_mutation_test() -> MutationAuditReport:
         caught_count=caught_count,
         cases=cases,
     )
+
+
+# ---------------------------------------------------------------- Red-Team Agent
+class AgentStartRequest(BaseModel):
+    goal: str = Field(default="Find the visual skill this model is weakest at.", min_length=3, max_length=400)
+    model: ModelSpec
+    rounds: int = Field(default=5, ge=2, le=10)
+    tasks_per_round: int = Field(default=5, ge=3, le=8)
+    use_llm: bool = True
+    api_keys: dict[str, str] = Field(default_factory=dict)
+
+
+@app.post("/api/agent/start")
+def api_agent_start(req: AgentStartRequest) -> dict:
+    """Start a mission. The agent plans, draws new tests, asks the model and adapts on its own."""
+    ready = {(m.provider, m.model_id) for m in get_active_ready_models()}
+    if (req.model.provider, req.model.model_id) not in ready:
+        raise HTTPException(status_code=400, detail="That model is not ready. Add its API key in Model & API Hub first.")
+    try:
+        run = start_run(
+            goal=req.goal.strip(),
+            target=req.model,
+            output_root=OUTPUT_ROOT,
+            rounds=req.rounds,
+            tasks_per_round=req.tasks_per_round,
+            use_llm=req.use_llm,
+            api_keys=req.api_keys,
+        )
+    except RuntimeError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    return run.snapshot()
+
+
+@app.post("/api/agent/stop")
+def api_agent_stop() -> dict:
+    run = current_run()
+    if run is None:
+        raise HTTPException(status_code=404, detail="No mission is running.")
+    run.stop()
+    return run.snapshot()
+
+
+@app.get("/api/agent/status")
+def api_agent_status() -> dict:
+    run = current_run()
+    return {"mission": run.snapshot() if run else None}
+
+
+@app.get("/api/agent/missions")
+def api_agent_missions() -> dict:
+    return {"missions": list_missions(OUTPUT_ROOT)}
+
+
+@app.get("/api/agent/missions/{run_id}")
+def api_agent_mission(run_id: str) -> dict:
+    mission = load_mission(run_id, OUTPUT_ROOT)
+    if mission is None:
+        raise HTTPException(status_code=404, detail="Mission not found.")
+    return mission
+
+
+@app.get("/api/agent/missions/{run_id}/report")
+def api_agent_report(run_id: str) -> StreamingResponse:
+    mission = api_agent_mission(run_id)
+    headers = {"Content-Disposition": f'attachment; filename="visforge_agent_report_{run_id}.md"'}
+    return StreamingResponse(io.BytesIO(mission_markdown(mission).encode("utf-8")), media_type="text/markdown", headers=headers)
+
+
+@app.get("/api/agent/images/{batch_id}/{task_id}")
+def api_agent_image(batch_id: str, task_id: str) -> FileResponse:
+    path = mission_image(batch_id, task_id, OUTPUT_ROOT)
+    if path is None:
+        raise HTTPException(status_code=404, detail="Image not found.")
+    return FileResponse(path, media_type="image/png")
+
+
+# ---------------------------------------------------------------- Skill map
+@app.get("/api/insights/skills")
+def api_skill_map() -> dict:
+    """Accuracy per model and visual family over every cycle, with a 95% range for each cell."""
+    models: dict[str, dict[str, Any]] = {}
+    for row in get_skill_rows(output_root=OUTPUT_ROOT):
+        m = models.setdefault(row["model_id"], {"model": row["model_id"], "provider": row["provider"], "asked": 0, "correct": 0, "families": {}})
+        cell = m["families"].setdefault(row["family"], {"asked": 0, "correct": 0})
+        for target in (m, cell):
+            target["asked"] += row["asked"]
+            target["correct"] += row["correct"]
+    for m in models.values():
+        m["simulated"] = m["provider"] == "offline"
+        for item in [m, *m["families"].values()]:
+            item["accuracy"] = round(item["correct"] / item["asked"] * 100, 1)
+            item["low"], item["high"] = wilson_interval(item["correct"], item["asked"])
+    ordered = sorted(models.values(), key=lambda m: (m["simulated"], -m["accuracy"]))
+    return {"families": [f.value for f in VisualFamily], "models": ordered}
+
+
+# ---------------------------------------------------------------- Beat the AI
+class HumanAnswerRequest(BaseModel):
+    batch_id: str
+    task_id: str
+    answer: str = Field(min_length=1, max_length=200)
+
+
+def _human_score() -> dict[str, int]:
+    try:
+        raw = json.loads(get_app_state("human_score", default="{}", output_root=OUTPUT_ROOT) or "{}")
+        return {"asked": int(raw.get("asked", 0)), "correct": int(raw.get("correct", 0))}
+    except Exception:
+        return {"asked": 0, "correct": 0}
+
+
+@app.get("/api/human/round")
+def api_human_round(count: int = 5) -> dict:
+    """Questions for a person to answer, taken from the newest batch the models have already answered."""
+    count = max(1, min(count, 15))
+    batches = [b for b in list_batches(output_root=OUTPUT_ROOT) if b.batch_id != MANUAL_BATCH_ID]
+    for batch in batches:
+        answered = {r["task_id"] for r in get_batch_eval_results(batch.batch_id, output_root=OUTPUT_ROOT) if r["status"] == "ok"}
+        tasks = [t for t in batch.tasks if t.passed and t.task_id in answered]
+        if tasks:
+            break
+    else:
+        batch = batches[0] if batches else None
+        tasks = [t for t in batch.tasks if t.passed] if batch else []
+    random.shuffle(tasks)
+    return {
+        "batch_id": batch.batch_id if batch else None,
+        "tasks": [
+            {"task_id": t.task_id, "family": t.family.value, "difficulty": t.difficulty.value, "question": t.question}
+            for t in tasks[:count]
+        ],
+        "score": _human_score(),
+    }
+
+
+@app.post("/api/human/answer")
+def api_human_answer(req: HumanAnswerRequest) -> dict:
+    """Grade a person with the same rules as the models, and show how the models did on this question."""
+    if req.batch_id not in {b.batch_id for b in list_batches(output_root=OUTPUT_ROOT)}:
+        raise HTTPException(status_code=404, detail="Batch not found.")
+    try:
+        manifest = load_batch_manifest(req.batch_id, output_root=OUTPUT_ROOT)
+        if req.task_id not in {t.task_id for t in manifest.tasks}:
+            raise FileNotFoundError("Task not found.")
+        pkg = load_task_package(req.batch_id, req.task_id, output_root=OUTPUT_ROOT)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    correct, _, _ = answers_match(pkg.qa.answer, req.answer, pkg.qa.answer_type, pkg.qa.tolerance)
+    score = _human_score()
+    score = {"asked": score["asked"] + 1, "correct": score["correct"] + int(correct)}
+    set_app_state("human_score", score, output_root=OUTPUT_ROOT)
+    return {
+        "correct": correct,
+        "expected": f"{pkg.qa.answer} {pkg.qa.unit}".strip(),
+        "steps": pkg.qa.reasoning_steps,
+        "models": [
+            {"model": r["model_id"], "simulated": r["provider"] == "offline", "correct": bool(r["is_correct"])}
+            for r in get_batch_eval_results(req.batch_id, output_root=OUTPUT_ROOT)
+            if r["task_id"] == req.task_id and r["status"] == "ok"
+        ],
+        "score": score,
+    }
 
 
 class BotAskRequest(BaseModel):

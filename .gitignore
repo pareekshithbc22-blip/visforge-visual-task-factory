@@ -10,3 +10,5 @@ outputs/visforge.db
 *.db-shm
 *.db-wal
 *.zip
+# Generated images, reports and the local database
+outputs/

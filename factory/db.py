@@ -721,6 +721,36 @@ def get_current_cycle_ranking(
         return None
 
 
+def get_skill_rows(
+    output_root: Path | str | None = None,
+    db_path: Path | str | None = None,
+    model_id: str | None = None,
+    include_agent: bool = False,
+) -> list[dict[str, Any]]:
+    """Answered questions per model x family x difficulty across all cycles (validated images only).
+
+    Agent missions aim at weak spots on purpose, so they are left out unless asked for.
+    """
+    path = init_db(output_root=output_root, db_path=db_path)
+    query = """
+        SELECT e.model_id, MAX(e.provider) AS provider, t.family, t.difficulty,
+               COUNT(*) AS asked, SUM(e.is_correct) AS correct
+        FROM eval_results e
+        JOIN tasks t ON t.batch_id = e.batch_id AND t.task_id = e.task_id
+        WHERE e.status = 'ok' AND t.validation_passed = 1 AND e.batch_id != 'manual_custom_tasks'
+    """
+    args: list[Any] = []
+    if not include_agent:
+        query += " AND e.batch_id NOT LIKE 'agent\\_%' ESCAPE '\\'"
+    if model_id:
+        query += " AND e.model_id = ?"
+        args.append(model_id)
+    query += " GROUP BY e.model_id, t.family, t.difficulty ORDER BY e.model_id, t.family, t.difficulty"
+    with _connect(path) as conn:
+        rows = conn.execute(query, args).fetchall()
+    return [dict(r) for r in rows]
+
+
 def list_extra_api_keys(
     known_providers: Iterable[str],
     output_root: Path | str | None = None,

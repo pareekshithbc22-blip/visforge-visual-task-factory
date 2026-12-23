@@ -88,7 +88,7 @@ def generate_medical_monitor(
 
     title_str = f"ICU Bed Telemetry Monitor — Lead II ECG & Vitals ({task_id.upper()})"
     title_art = fig.suptitle(title_str, color="#f8fafc", fontsize=15, fontweight="bold", x=0.06, y=0.955, ha="left")
-    sub_art = fig.text(0.06, 0.905, f"Peak Alarm Threshold: {thresh_mv:.2f} mV  |  Real-Time Millivolt Telemetry", color="#94a3b8", fontsize=10.5)
+    sub_art = fig.text(0.06, 0.885, f"Peak Alarm Threshold: {thresh_mv:.2f} mV  |  Real-Time Millivolt Telemetry", color="#94a3b8", fontsize=10.5)
 
     # Build clean ECG curve with crisp R-peaks at x_centers
     x_centers = np.linspace(1.1, n_peaks * 1.65, n_peaks)

@@ -56,6 +56,17 @@ flowchart LR
 
 ---
 
+## Red-Team Agent and other additions
+
+- **Red-Team Agent (agentic AI)**: give it a goal and a model. It runs an observe, plan, act, learn loop on its own: it recalls earlier results from SQLite, a planner chooses the next tool (`probe`, `recheck` or `finish`), new images are drawn from code, the model is questioned, and the graded answers steer the next decision. The planner is a connected LLM when an API key is set, with strict JSON validation, and falls back to built-in rules otherwise. The planner only chooses *what* to test: images, answers, grading and all report numbers stay deterministic. Reports download as Markdown. Code: `factory/agent.py`.
+- **Skill Map**: accuracy per model and visual family across all cycles, with 95% Wilson ranges. Click a cell to send the agent to investigate it.
+- **Beat the AI**: a person answers the same questions under the same grading rules and is compared with the models.
+- **Honest rankings**: the leaderboard shows the likely accuracy range and says when a model may tie with #1. `heuristic-baseline` is labelled **Simulated**: it knows the answers and errs at fixed rates, so it is for testing without API keys, not a real model.
+- **Cycle control**: pause and resume (`POST /api/autonomous/pause`), automatic recovery after a failed stage or a server restart.
+- **Reproducible baseline**: the simulator now gives the same answers in every process.
+
+---
+
 ## Quickstart
 
 ### 1. Setup Environment
@@ -89,7 +100,7 @@ python cli.py evaluate --model heuristic-baseline
 ```bash
 uvicorn app:app --reload
 ```
-Open `http://127.0.0.1:8000` in your browser to access the 5-tab Studio (**Factory Studio**, **Task Inspector**, **Model Benchmark Arena**, **Export & Reproducibility**, **Live Model Ranking**).
+Open `http://127.0.0.1:8000` in your browser to access the Studio (**Task Inspector**, **Model & API Hub**, **Evaluation Results**, **Ranking the Model**, **Red-Team Agent**, **Skill Map**, **Beat the AI**).
 
 ### 5. Run with Docker
 ```bash

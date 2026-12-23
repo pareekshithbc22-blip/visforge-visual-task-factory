@@ -404,8 +404,8 @@ def _generate_scatter3d(
     fig.subplots_adjust(left=0.04, right=0.96, top=0.87, bottom=0.05)
 
     for axis_pane in (ax.xaxis, ax.yaxis, ax.zaxis):
-        axis_pane.set_pane_color((0.067, 0.094, 0.153, 1.0))
-        axis_pane._axinfo["grid"]["color"] = (0.18, 0.24, 0.35, 0.6)
+        axis_pane.set_pane_color((0.16, 0.22, 0.34, 1.0))
+        axis_pane._axinfo["grid"]["color"] = (0.36, 0.44, 0.58, 0.8)
 
     ax.view_init(elev=27 + layout_attempt * 7, azim=-46 + layout_attempt * 10)
     ax.set_xlim(0, 100)
@@ -426,6 +426,7 @@ def _generate_scatter3d(
             s=115,
             edgecolors="#f8fafc",
             linewidths=0.9,
+            depthshade=False,
             label=f"{cname} ({len(c_pts)})" if q_type != "3d_cluster_count" else cname,
             zorder=5,
         )
@@ -461,6 +462,7 @@ def _generate_scatter3d(
         frameon=True,
         facecolor="#1e293b",
         edgecolor="#334155",
+        labelcolor="#f8fafc",
         fontsize=9.2,
     )
     artists_to_track.append(("legend", leg, "legend", True))

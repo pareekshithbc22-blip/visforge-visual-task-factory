@@ -11,6 +11,7 @@ import random
 import re
 import threading
 import time
+import zlib
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -111,7 +112,7 @@ MODEL_REGISTRY: list[dict[str, str]] = [
     {"provider": "zhipu", "model_id": "glm-4.6v-flash", "label": "Z.ai GLM-4.6V-Flash", "tier": "free"},
     {"provider": "zhipu", "model_id": "glm-5.2", "label": "Z.ai GLM-5.2", "tier": "free"},
     # 6. Built-in Offline
-    {"provider": "offline", "model_id": "heuristic-baseline", "label": "Heuristic Baseline (Offline)", "tier": "offline"},
+    {"provider": "offline", "model_id": "heuristic-baseline", "label": "Simulated Baseline (not a real AI)", "tier": "offline"},
 ]
 
 _REGISTRY_BY_ID: dict[str, dict[str, str]] = {}
@@ -390,7 +391,7 @@ def get_model_catalog(extra_models: list[dict[str, Any]] | None = None) -> dict[
         if p_key == "offline":
             ready = True
             probed = True
-            reason = "Built-in offline baseline"
+            reason = "Built-in simulator for testing without API keys. It is not a real AI model."
         elif not is_conf:
             ready = False
             probed = False
@@ -469,7 +470,7 @@ def get_active_ready_models(
         )
     if include_offline and "heuristic-baseline" not in seen:
         specs.append(
-            ModelSpec(provider="offline", model_id="heuristic-baseline", label="Heuristic Baseline (Offline)")
+            ModelSpec(provider="offline", model_id="heuristic-baseline", label="Simulated Baseline (not a real AI)")
         )
     return specs
 
@@ -676,7 +677,7 @@ def _resolve_model_specs(
     openai_base_url: str | None = None,
 ) -> list[ModelSpec]:
     if not models:
-        return [ModelSpec(provider="offline", model_id="heuristic-baseline", label="Heuristic Baseline (Offline)")]
+        return [ModelSpec(provider="offline", model_id="heuristic-baseline", label="Simulated Baseline (not a real AI)")]
 
     specs: list[ModelSpec] = []
     seen: set[str] = set()
@@ -775,9 +776,9 @@ def answers_match(expected: str, model_ans: str, answer_type: str, tolerance: fl
 
 
 def _run_heuristic_baseline(pkg: TaskPackage) -> tuple[str, str, float]:
-    """Deterministic offline VLM simulator exhibiting realistic perceptual errors by difficulty."""
+    """Simulator, not a model: it knows the answer and errs at fixed rates per difficulty (same result every run)."""
     t0 = time.perf_counter()
-    rng = random.Random(pkg.seed * 313 + hash(pkg.task_id) % 997)
+    rng = random.Random(pkg.seed * 313 + zlib.crc32(pkg.task_id.encode("utf-8")) % 997)
     diff = pkg.difficulty
     pass_probs = {
         Difficulty.easy: 0.78,

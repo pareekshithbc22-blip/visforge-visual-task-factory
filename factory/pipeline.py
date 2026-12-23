@@ -7,6 +7,7 @@ import gc
 import hashlib
 import json
 import random
+import threading
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -29,6 +30,8 @@ from factory.validator import validate_task
 
 DEFAULT_OUTPUT_ROOT = Path("outputs/batches")
 MAX_LAYOUT_ATTEMPTS = 3
+# pyplot keeps global state, so only one image may be drawn at a time (cycle, agent and manual tasks share it)
+_RENDER_LOCK = threading.Lock()
 
 
 def compute_config_hash(config: TaskConfig) -> str:
@@ -94,13 +97,14 @@ def _generate_and_save_single_task(
 
     for attempt in range(MAX_LAYOUT_ATTEMPTS):
         attempts_used = attempt + 1
-        gt, qa, img = gen_fn(
-            seed=task_seed,
-            difficulty=diff,
-            task_id=task_id,
-            layout_attempt=attempt,
-            dense_mode=dense_mode,
-        )
+        with _RENDER_LOCK:
+            gt, qa, img = gen_fn(
+                seed=task_seed,
+                difficulty=diff,
+                task_id=task_id,
+                layout_attempt=attempt,
+                dense_mode=dense_mode,
+            )
         img.save(image_path, format="PNG")
         val_report = validate_task(image_path, gt, qa)
         last_gt, last_qa, last_val = gt, qa, val_report
