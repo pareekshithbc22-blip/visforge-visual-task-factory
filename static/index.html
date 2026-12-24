@@ -1470,7 +1470,7 @@
 
     window.deleteProviderKey = async (providerKey) => {
       state.runtimeApiKeys[providerKey] = '';
-      try { localStorage.setItem('visforge_api_keys', JSON.stringify(state.runtimeApiKeys || {})); } catch (_) {}
+      try { if (!state.permanentStorage) localStorage.setItem('visforge_api_keys', JSON.stringify(state.runtimeApiKeys || {})); } catch (_) {}
       const res = await fetch('/api/config/keys', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1494,7 +1494,7 @@
       for (const [k, v] of Object.entries(state.runtimeApiKeys || {})) {
         if (String(v || '').trim()) nonEmptyKeys[k] = String(v).trim();
       }
-      try { localStorage.setItem('visforge_api_keys', JSON.stringify(state.runtimeApiKeys || {})); } catch (_) {}
+      try { if (!state.permanentStorage) localStorage.setItem('visforge_api_keys', JSON.stringify(state.runtimeApiKeys || {})); } catch (_) {}
       try {
         const res = await fetch('/api/config/keys', {
           method: 'POST',
@@ -2915,7 +2915,21 @@
     async function init() {
       try {
         try {
-          const savedRaw = localStorage.getItem('visforge_api_keys');
+          // With permanent storage the website itself remembers the keys, so an old copy in this browser must not replace them.
+          const health = await fetch('/api/health').then(r => r.json()).catch(() => ({}));
+          state.permanentStorage = health.storage === 'permanent';
+          if (state.permanentStorage) {
+            const old = JSON.parse(localStorage.getItem('visforge_api_keys') || '{}') || {};
+            const config = await fetch('/api/config').then(r => r.json());
+            const missing = Object.fromEntries(Object.entries(old).filter(([p, v]) => String(v || '').trim() && !(config.configured_map || {})[p]
+              && !(config.extra_keys || []).some(e => e.provider === p)));
+            let moved = true;
+            if (Object.keys(missing).length) {
+              moved = (await fetch('/api/config/keys', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ api_keys: missing }) })).ok;
+            }
+            if (moved) localStorage.removeItem('visforge_api_keys');
+          }
+          const savedRaw = state.permanentStorage ? null : localStorage.getItem('visforge_api_keys');
           if (savedRaw) {
             const parsed = JSON.parse(savedRaw);
             if (parsed && typeof parsed === 'object') {

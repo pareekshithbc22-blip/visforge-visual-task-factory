@@ -82,6 +82,9 @@ cp .env.example .env
 ```
 Add any desired provider keys (e.g., `GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`, `GROQ_API_KEY`, etc.) in `.env` or directly in the **API Key Manager Modal** in the UI. Offline evaluation works out-of-the-box with `heuristic-baseline`.
 
+### Permanent storage online (optional)
+Free hosts such as Render erase local files on every restart. Set `DATABASE_URL` to a Postgres connection string (a free one from [Neon](https://neon.com) is enough) and VisForge keeps API keys, tasks, images, rankings and reports there: they are saved after each change and brought back at startup. `GET /api/health` shows `"storage":"permanent"` when it is on. Without `DATABASE_URL`, everything stays in the local `outputs` folder. Code: `factory/cloud_store.py`.
+
 ### 2. Run Automated Tests
 ```bash
 pytest -v

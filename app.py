@@ -23,6 +23,7 @@ from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 from PIL import Image
 from pydantic import BaseModel, Field
 
+from factory.cloud_store import CloudStore
 from factory.agent import (
     current_run,
     list_missions,
@@ -33,6 +34,7 @@ from factory.agent import (
     wilson_interval,
 )
 from factory.db import (
+    resolve_db_path,
     clear_batch_eval_data,
     clear_verified_models,
     get_app_state,
@@ -110,6 +112,7 @@ load_dotenv()
 APP_ROOT = Path(__file__).resolve().parent
 STATIC_DIR = APP_ROOT / "static"
 OUTPUT_ROOT = Path(os.getenv("VISFORGE_OUTPUT_ROOT", str(DEFAULT_OUTPUT_ROOT)))
+cloud_store = CloudStore(os.getenv("DATABASE_URL", "").strip(), OUTPUT_ROOT, resolve_db_path(output_root=OUTPUT_ROOT))
 ENV_VAR_MAP = {k: v["env_var"] for k, v in PROVIDER_INFO.items() if v.get("env_var")}
 
 
@@ -177,9 +180,12 @@ def ensure_balanced_startup_batch() -> None:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    cloud_store.restore()
     _sync_existing_batches_to_db()
     ensure_balanced_startup_batch()
+    cloud_store.start()
     yield
+    cloud_store.close()
 
 
 app = FastAPI(
@@ -206,7 +212,7 @@ def serve_index() -> HTMLResponse:
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"status": "ok", "service": "visforge"}
+    return {"status": "ok", "service": "visforge", "storage": cloud_store.state}
 
 
 @app.get("/api/config")
@@ -241,6 +247,7 @@ def save_env_keys(req: ApiKeysSaveRequest) -> dict:
         env_var_map=ENV_VAR_MAP,
         openai_base_url=req.openai_base_url,
     )
+    cloud_store.save()
     changed_providers = [
         p.strip().lower()
         for p in (req.api_keys or {}).keys()
