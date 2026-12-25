@@ -341,11 +341,12 @@ def list_batches(output_root: Path | str = DEFAULT_OUTPUT_ROOT) -> list[BatchMan
     if not root.exists():
         return []
     manifests: list[BatchManifest] = []
-    for p in sorted(root.iterdir(), key=lambda d: d.stat().st_mtime, reverse=True):
+    for p in root.iterdir():
         mfile = p / "batch_manifest.json"
         if p.is_dir() and mfile.exists():
             manifests.append(BatchManifest.model_validate_json(mfile.read_text(encoding="utf-8")))
-    return manifests
+    # Newest first by creation time: file times change when a batch is ranked or restored
+    return sorted(manifests, key=lambda m: m.created_at, reverse=True)
 
 
 def load_batch_manifest(batch_id: str, output_root: Path | str = DEFAULT_OUTPUT_ROOT) -> BatchManifest:

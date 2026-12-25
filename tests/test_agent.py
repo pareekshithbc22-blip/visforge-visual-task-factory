@@ -140,23 +140,6 @@ def test_skill_map_and_human_round(client, tmp_path):
     assert client.post("/api/human/answer", json={"batch_id": "../x", "task_id": tid, "answer": "1"}).status_code == 404
 
 
-def test_pause_freezes_countdown(client, monkeypatch):
-    clock = [1000.0]
-    monkeypatch.setattr(app_module.time, "time", lambda: clock[0])
-    monkeypatch.setitem(app_module._AUTONOMOUS_STATE, "stage_started_at", 1000.0)
-    monkeypatch.setitem(app_module._AUTONOMOUS_STATE, "stage_duration_sec", 180)
-    monkeypatch.setitem(app_module._AUTONOMOUS_STATE, "paused", False)
-    monkeypatch.setitem(app_module._AUTONOMOUS_STATE, "paused_at", None)
-    left = lambda: client.get("/api/autonomous/status").json()["stage_countdown_sec"]
-    clock[0] += 30
-    assert client.post("/api/autonomous/pause", json={"paused": True}).json()["paused"] is True
-    clock[0] += 500
-    assert left() == 150
-    assert client.post("/api/autonomous/pause", json={"paused": False}).json()["paused"] is False
-    clock[0] += 10
-    assert left() == 140
-
-
 def test_baseline_is_the_same_in_every_process(tmp_path):
     code = (
         "from pathlib import Path\n"

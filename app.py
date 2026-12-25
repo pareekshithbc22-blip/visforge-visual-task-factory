@@ -39,10 +39,8 @@ from factory.db import (
     clear_verified_models,
     get_app_state,
     get_batch_eval_results,
-    get_current_cycle_ranking,
     get_cycle_counter,
     get_discovery_windows,
-    get_previous_cycle_ranking,
     get_skill_rows,
     get_vault_stats,
     hydrate_env_from_db,
@@ -58,16 +56,15 @@ from factory.evaluator import (
     PROBE_ENGINE_VERSION,
     PROVIDER_INFO,
     answers_match,
-    collect_and_rank_cycle,
     discover_live_models,
     discover_live_vision_models,
     dispatch_upload_all_models,
     evaluate_batch,
     evaluate_single_task_models,
-    evaluate_task_chunk,
     get_active_ready_models,
     get_model_catalog,
     get_provider_key_status,
+    rank_uploaded_answers,
 )
 from factory.generators import GENERATOR_REGISTRY
 from factory.pipeline import (
@@ -83,10 +80,6 @@ from factory.pipeline import (
 )
 from factory.schemas import (
     ApiKeysSaveRequest,
-    AutonomousCollectRequest,
-    AutonomousEvalStepRequest,
-    AutonomousPrepRequest,
-    AutonomousUploadRequest,
     BatchManifest,
     BenchmarkSummary,
     BoundingBox,
@@ -94,7 +87,9 @@ from factory.schemas import (
     DiscoveryWindowRequest,
     EvalRequest,
     HumanVerifyRequest,
+    ManualGenerateRequest,
     ManualPromptTaskRequest,
+    ManualUploadRequest,
     ModelSpec,
     MutationAuditReport,
     MutationCaseResult,
@@ -160,29 +155,10 @@ def _sync_existing_batches_to_db() -> None:
                 pass
 
 
-def ensure_balanced_startup_batch() -> None:
-    """Ensure a balanced 25-task batch (across all 11 families x 3 difficulties) exists on startup."""
-    _hydrate_autonomous_from_db(OUTPUT_ROOT)
-    existing = list_batches(output_root=OUTPUT_ROOT)
-    has_balanced = any(
-        b.batch_id != MANUAL_BATCH_ID
-        and b.total_requested >= 22
-        and len(b.family_counts) == len(VisualFamily)
-        and len(b.difficulty_counts) == len(Difficulty)
-        for b in existing
-    )
-    if not has_balanced:
-        run_batch_pipeline(
-            TaskConfig(seed=42, count=25, families=list(VisualFamily)),
-            output_root=OUTPUT_ROOT,
-        )
-
-
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     cloud_store.restore()
     _sync_existing_batches_to_db()
-    ensure_balanced_startup_batch()
     cloud_store.start()
     yield
     cloud_store.close()
@@ -242,17 +218,17 @@ def env_config() -> dict:
 @app.post("/api/config/keys")
 def save_env_keys(req: ApiKeysSaveRequest) -> dict:
     """Persist API keys cleanly into local SQLite vault + runtime environment."""
+    changed_providers = [
+        name
+        for p, key in (req.api_keys or {}).items()
+        if (name := p.strip().lower()) in ENV_VAR_MAP and os.getenv(ENV_VAR_MAP[name], "").strip() != str(key or "").strip()
+    ]
     saved = save_api_keys(
         keys=req.api_keys,
         env_var_map=ENV_VAR_MAP,
         openai_base_url=req.openai_base_url,
     )
     cloud_store.save()
-    changed_providers = [
-        p.strip().lower()
-        for p in (req.api_keys or {}).keys()
-        if p and p.strip().lower() not in {"__openai_base_url__", "cloudflare_account_id"}
-    ]
     if changed_providers:
         clear_verified_models(providers=changed_providers)
     config_payload = env_config()
@@ -284,7 +260,7 @@ def api_generate(config: TaskConfig) -> BatchManifest:
 
 @app.get("/api/tasks/manual")
 def api_get_manual_tasks() -> dict:
-    """Return all user-created manual tasks (never modified by autonomous cycles)."""
+    """Return all user-created manual tasks (kept apart from generated batches)."""
     try:
         manifest = load_batch_manifest(MANUAL_BATCH_ID, output_root=OUTPUT_ROOT)
         return {"batch_id": MANUAL_BATCH_ID, "manifest": manifest.model_dump(mode="json")}
@@ -426,7 +402,7 @@ def api_stream_eval(batch_id: str, req: StreamEvalRequest) -> dict:
 
 @app.post("/api/batches/{batch_id}/discovery-window")
 def api_run_discovery_window(batch_id: str, req: DiscoveryWindowRequest | None = None) -> dict:
-    """15-minute model refresh cycle: re-probe free providers, evaluate all newly Ready models, and record a window snapshot."""
+    """Model refresh, only when called: re-probe free providers, evaluate all newly Ready models, and record a window snapshot."""
     try:
         prev_manifest = load_batch_manifest(batch_id, output_root=OUTPUT_ROOT)
     except FileNotFoundError as exc:
@@ -507,526 +483,168 @@ def api_get_discovery_windows(batch_id: str) -> dict:
     return {"batch_id": batch_id, "windows": windows}
 
 
-_STAGE_DURATIONS = {
-    "generate": 180,
-    "upload": 180,
-    "collect": 420,
-}
-
-_AUTONOMOUS_LOCK = threading.Lock()
-_AUTONOMOUS_STATE: dict[str, Any] = {
-    "stage": "idle",  # idle | generate | upload | collect
-    "phase": "prep",  # kept for backwards compatibility
-    "phase_number": 0,
-    "cycle_number": 0,
-    "prep_status": "idle",
-    "upload_status": "idle",
-    "collect_status": "idle",
-    "stage_started_at": None,
-    "stage_duration_sec": 180,
-    "paused": False,
-    "paused_at": None,
-    "batch_id": None,
-    "tasks_generated": 0,
-    "total_tasks": 25,
-    "locked_models": [],
-    "prev_cycle_models": [],
-    "upload_progress": {},
-    "evaluated_task_ids": [],
-    "last_updated": None,
-    "error": None,
-    "previous_summary": None,
-    "current_cycle_ranking": None,
-    "previous_cycle_ranking": None,
-    "cycle_trend_history": [],
-}
+# ---------------------------------------------------------------- Manual steps
+# Nothing here runs by itself: every step starts only when its button is pressed.
+_JOB_LOCK = threading.Lock()
+_JOB: dict[str, Any] = {"busy": None, "done": 0, "total": 0, "progress": {}, "error": None}
+_JOB_NAMES = {"generate": "Generating tasks", "upload": "Uploading questions", "rank": "Ranking"}
 
 
-def _load_cycle_trend_history(target_root: Path) -> list[dict[str, Any]]:
-    raw = get_app_state("cycle_trend_history", default="[]", output_root=target_root)
+def _load_state_json(key: str, default: Any) -> Any:
     try:
-        parsed = json.loads(raw or "[]")
-        return parsed if isinstance(parsed, list) else []
-    except Exception:
-        return []
+        parsed = json.loads(get_app_state(key, default="", output_root=OUTPUT_ROOT) or "null")
+    except ValueError:
+        parsed = None
+    return parsed if isinstance(parsed, type(default)) else default
 
 
-def _hydrate_autonomous_from_db(target_root: Path) -> None:
-    db_counter = get_cycle_counter(output_root=target_root)
-    prev_rank = get_previous_cycle_ranking(output_root=target_root)
-    cur_rank = get_current_cycle_ranking(output_root=target_root)
-    trends = _load_cycle_trend_history(target_root)
-    with _AUTONOMOUS_LOCK:
-        _AUTONOMOUS_STATE["phase_number"] = db_counter
-        _AUTONOMOUS_STATE["cycle_number"] = db_counter
-        _AUTONOMOUS_STATE["previous_cycle_ranking"] = prev_rank
-        _AUTONOMOUS_STATE["current_cycle_ranking"] = cur_rank
-        _AUTONOMOUS_STATE["cycle_trend_history"] = trends
+def _manual_runs() -> list[dict[str, Any]]:
+    """Every manual comparison run, oldest first. The first call collects runs made before this list existed."""
+    if get_app_state("manual_runs", output_root=OUTPUT_ROOT) is not None:
+        return _load_state_json("manual_runs", [])
+    runs = [
+        {**snap, "batch_id": m.batch_id}
+        for m in list_batches(output_root=OUTPUT_ROOT)
+        if not m.batch_id.startswith("agent_")
+        for snap in (_read_json_safe(OUTPUT_ROOT / m.batch_id / "manual_ranking_history.json", None) or [])
+        if isinstance(snap, dict)
+    ]
+    runs.sort(key=lambda r: str(r.get("timestamp", "")))
+    return [{**r, "cycle": n} for n, r in enumerate(runs, start=1)][-40:]
 
 
-def _build_status_snapshot(target_root: Path | None = None) -> dict[str, Any]:
-    root = target_root or OUTPUT_ROOT
-    with _AUTONOMOUS_LOCK:
-        snap = dict(_AUTONOMOUS_STATE)
-        snap["upload_progress"] = {k: dict(v) for k, v in (_AUTONOMOUS_STATE.get("upload_progress") or {}).items()}
-    if snap.get("phase_number", 0) == 0:
-        snap["phase_number"] = get_cycle_counter(output_root=root)
-        snap["cycle_number"] = snap["phase_number"]
-    if snap.get("previous_cycle_ranking") is None:
-        snap["previous_cycle_ranking"] = get_previous_cycle_ranking(output_root=root)
-    if snap.get("current_cycle_ranking") is None:
-        snap["current_cycle_ranking"] = get_current_cycle_ranking(output_root=root)
-    if not snap.get("cycle_trend_history"):
-        snap["cycle_trend_history"] = _load_cycle_trend_history(root)
+def _record_manual_run(summary: BenchmarkSummary) -> None:
+    latest = summary.ranking_history[-1]
+    # Before the list exists, the run just finished is already in the files that _manual_runs() reads
+    runs = [r for r in _manual_runs() if r.get("timestamp") != latest.get("timestamp")]
+    number = (runs[-1]["cycle"] if runs else 0) + 1
+    set_app_state("manual_runs", [*runs, {**latest, "batch_id": summary.batch_id, "cycle": number}][-40:], output_root=OUTPUT_ROOT)
 
-    dur = int(snap.get("stage_duration_sec") or 180)
-    started = snap.get("stage_started_at")
-    if started is not None:
-        clock = float(snap["paused_at"]) if snap.get("paused") and snap.get("paused_at") else time.time()
-        elapsed = max(0.0, clock - float(started))
-        snap["stage_countdown_sec"] = max(0, int(round(dur - elapsed)))
+
+def _manual_status() -> dict[str, Any]:
+    with _JOB_LOCK:
+        job = {**_JOB, "progress": {k: dict(v) for k, v in _JOB["progress"].items()}}
+    last_upload = _load_state_json("manual_upload", {})
+    return {
+        **job,
+        "progress": job["progress"] if job["busy"] == "upload" else {m["model_id"]: m for m in last_upload.get("models", [])},
+        "last_upload": last_upload or None,
+        "batch_number": get_cycle_counter(output_root=OUTPUT_ROOT),
+        "runs": _manual_runs(),
+    }
+
+
+def _start_job(name: str, total: int, work: Any, background: bool) -> dict[str, Any]:
+    """Run one step at a time, so a double click or a second open page cannot send the same questions twice."""
+    with _JOB_LOCK:
+        if _JOB["busy"]:
+            raise HTTPException(status_code=409, detail=f"{_JOB_NAMES[_JOB['busy']]} is still running. Wait until it finishes.")
+        _JOB.update({"busy": name, "done": 0, "total": total, "progress": {}, "error": None})
+
+    def _run() -> None:
+        error = None
+        try:
+            work()
+        except Exception as exc:
+            error = f"{_JOB_NAMES[name]} failed: {exc}"
+        with _JOB_LOCK:
+            _JOB.update({"busy": None, "error": error})
+
+    if background:
+        threading.Thread(target=_run, daemon=True).start()
     else:
-        snap["stage_countdown_sec"] = dur
-    snap["evaluated_count"] = len(snap.get("evaluated_task_ids") or [])
-    return snap
+        _run()
+    return _manual_status()
 
 
-def _execute_autonomous_prep(
-    req: AutonomousPrepRequest,
-    target_output_root: Path,
-) -> dict[str, Any]:
-    now_iso = datetime.now(timezone.utc).isoformat()
-    next_phase = increment_cycle_counter(output_root=target_output_root)
-    prev_rank = get_previous_cycle_ranking(output_root=target_output_root)
-    cur_rank = get_current_cycle_ranking(output_root=target_output_root)
-    trends = _load_cycle_trend_history(target_output_root)
-
-    with _AUTONOMOUS_LOCK:
-        prev_locked = list(_AUTONOMOUS_STATE.get("locked_models") or [])
-        _AUTONOMOUS_STATE.update(
-            {
-                "stage": "generate",
-                "phase": "prep",
-                "phase_number": next_phase,
-                "cycle_number": next_phase,
-                "prep_status": "running",
-                "upload_status": "idle",
-                "collect_status": "idle",
-                "stage_started_at": time.time(),
-                "stage_duration_sec": _STAGE_DURATIONS["generate"],
-                "tasks_generated": 0,
-                "total_tasks": req.count,
-                "prev_cycle_models": prev_locked,
-                "upload_progress": {},
-                "evaluated_task_ids": [],
-                "error": None,
-                "last_updated": now_iso,
-                "previous_cycle_ranking": prev_rank,
-                "current_cycle_ranking": cur_rank,
-                "cycle_trend_history": trends,
-            }
-        )
-
-    try:
-        from concurrent.futures import ThreadPoolExecutor
-
-        # Unique incremental seed across cycles so every 25-task batch has completely fresh images
-        unique_cycle_seed = (
-            req.seed
-            if req.seed is not None
-            else (next_phase * 10007 + (int(time.time()) % 9973))
-        )
-        families = req.families or list(VisualFamily)
-        difficulties = req.difficulties or list(Difficulty)
-
-        def _on_progress(done_n: int, total_n: int, _tid: str) -> None:
-            with _AUTONOMOUS_LOCK:
-                _AUTONOMOUS_STATE["tasks_generated"] = done_n
-                _AUTONOMOUS_STATE["total_tasks"] = total_n
-
-        # Run model discovery + 25-task stratified generation simultaneously in parallel
-        with ThreadPoolExecutor(max_workers=2) as stage1_pool:
-            disc_fut = stage1_pool.submit(discover_live_models, force_reprobe=bool(req.force_reprobe))
-            gen_fut = stage1_pool.submit(
-                run_batch_pipeline,
-                TaskConfig(
-                    seed=unique_cycle_seed,
-                    count=req.count,
-                    families=families,
-                    difficulties=difficulties,
-                    dense_mode=req.dense_mode,
-                ),
-                output_root=target_output_root,
-                progress_cb=_on_progress,
-            )
-            discovery = disc_fut.result()
-            manifest = gen_fut.result()
-
-        active_specs = get_active_ready_models(extra_models=discovery.get("discovered_models"))
-        locked = [
-            {"provider": s.provider, "model_id": s.model_id, "label": s.label}
-            for s in active_specs
-        ]
-        init_prog = {
-            m["model_id"]: {
-                "model_id": m["model_id"],
-                "provider": m["provider"],
-                "label": m["label"],
-                "uploaded": 0,
-                "total": manifest.total_requested,
-                "status": "pending",
-            }
-            for m in locked
-        }
-        done_iso = datetime.now(timezone.utc).isoformat()
-        with _AUTONOMOUS_LOCK:
-            _AUTONOMOUS_STATE.update(
-                {
-                    "prep_status": "ready",
-                    "batch_id": manifest.batch_id,
-                    "tasks_generated": manifest.passed_count,
-                    "total_tasks": manifest.total_requested,
-                    "locked_models": locked,
-                    "upload_progress": init_prog,
-                    "last_updated": done_iso,
-                }
-            )
-        snapshot = _build_status_snapshot(target_output_root)
-        return {**snapshot, "discovery": discovery, "manifest": manifest.model_dump(mode="json")}
-    except Exception as exc:
-        with _AUTONOMOUS_LOCK:
-            _AUTONOMOUS_STATE["prep_status"] = "error"
-            _AUTONOMOUS_STATE["error"] = str(exc)
-        return _build_status_snapshot(target_output_root)
+@app.get("/api/manual/status")
+def api_manual_status() -> dict:
+    """Progress of the step that is running, the last upload, and all manual runs."""
+    return _manual_status()
 
 
-def _execute_autonomous_upload(
-    req: AutonomousUploadRequest,
-    target_output_root: Path,
-) -> dict[str, Any]:
-    with _AUTONOMOUS_LOCK:
-        bid = req.batch_id or _AUTONOMOUS_STATE.get("batch_id")
-        locked = list(_AUTONOMOUS_STATE.get("locked_models") or [])
-    if not bid:
-        batches = list_batches(output_root=target_output_root)
-        if not batches:
-            raise HTTPException(status_code=404, detail="No batch found for Stage 2 upload.")
-        bid = batches[0].batch_id
+@app.post("/api/manual/generate")
+def api_manual_generate(req: ManualGenerateRequest | None = None) -> dict:
+    """Step 1: draw and check a new batch of tasks. No AI model is contacted."""
+    r = req or ManualGenerateRequest()
 
-    manifest = load_batch_manifest(bid, output_root=target_output_root)
-    total_tasks = len(manifest.tasks)
-    eval_models: list = req.models if req.models else (locked if locked else get_active_ready_models())
-    if not locked:
-        locked = [
-            {"provider": m["provider"], "model_id": m["model_id"], "label": m.get("label", m["model_id"])}
-            if isinstance(m, dict)
-            else {"provider": getattr(m, "provider", "offline"), "model_id": getattr(m, "model_id", str(m)), "label": getattr(m, "label", str(m))}
-            for m in eval_models
-        ]
+    def _on_progress(done: int, total: int, _tid: str) -> None:
+        with _JOB_LOCK:
+            _JOB.update({"done": done, "total": total})
 
-    init_prog = {
-        m["model_id"]: {
-            "model_id": m["model_id"],
-            "provider": m["provider"],
-            "label": m.get("label", m["model_id"]),
-            "uploaded": 0,
-            "total": total_tasks,
-            "status": "uploading",
-        }
-        for m in locked
-    }
-    with _AUTONOMOUS_LOCK:
-        _AUTONOMOUS_STATE.update(
-            {
-                "stage": "upload",
-                "phase": "eval",
-                "upload_status": "running",
-                "collect_status": "idle",
-                "batch_id": bid,
-                "locked_models": locked,
-                "stage_started_at": time.time(),
-                "stage_duration_sec": _STAGE_DURATIONS["upload"],
-                "total_tasks": total_tasks,
-                "upload_progress": init_prog,
-                "last_updated": datetime.now(timezone.utc).isoformat(),
-                "error": None,
-            }
-        )
-
-    def _on_upload_prog(model_id: str, uploaded_n: int, total_n: int, st: str) -> None:
-        with _AUTONOMOUS_LOCK:
-            prog_map = _AUTONOMOUS_STATE.setdefault("upload_progress", {})
-            entry = prog_map.setdefault(
-                model_id,
-                {"model_id": model_id, "provider": "", "label": model_id, "uploaded": 0, "total": total_n, "status": "uploading"},
-            )
-            entry["uploaded"] = uploaded_n
-            entry["total"] = total_n
-            entry["status"] = st
-
-    try:
-        dispatch_upload_all_models(
-            batch_id=bid,
-            models=eval_models,
-            output_root=target_output_root,
-            api_keys=req.api_keys,
-            progress_cb=_on_upload_prog,
-        )
-        with _AUTONOMOUS_LOCK:
-            _AUTONOMOUS_STATE["upload_status"] = "done"
-            _AUTONOMOUS_STATE["last_updated"] = datetime.now(timezone.utc).isoformat()
-    except Exception as exc:
-        with _AUTONOMOUS_LOCK:
-            _AUTONOMOUS_STATE["upload_status"] = "error"
-            _AUTONOMOUS_STATE["error"] = str(exc)
-
-    return _build_status_snapshot(target_output_root)
-
-
-@app.post("/api/autonomous/prep")
-def api_autonomous_prep(req: AutonomousPrepRequest | None = None) -> dict:
-    """Stage 1 (3m Generate & Discover): Advance persistent Phase #N, lock Ready models, and build 25 stratified tasks."""
-    r = req or AutonomousPrepRequest()
-    target_root = OUTPUT_ROOT
-    if r.background:
-        with _AUTONOMOUS_LOCK:
-            if _AUTONOMOUS_STATE.get("stage") == "generate" and _AUTONOMOUS_STATE.get("prep_status") == "running":
-                return _build_status_snapshot(target_root)
-        t = threading.Thread(target=_execute_autonomous_prep, args=(r, target_root), daemon=True)
-        t.start()
-        snap = _build_status_snapshot(target_root)
-        snap.update({"started": True, "stage": "generate", "prep_status": "running", "total_tasks": r.count})
-        return snap
-    return _execute_autonomous_prep(r, target_root)
-
-
-@app.post("/api/autonomous/upload")
-def api_autonomous_upload(req: AutonomousUploadRequest | None = None) -> dict:
-    """Stage 2 (3m Question Upload): Upload ALL 25 questions to EVERY active Ready model with live X/25 progress."""
-    r = req or AutonomousUploadRequest()
-    target_root = OUTPUT_ROOT
-    if r.background:
-        with _AUTONOMOUS_LOCK:
-            if _AUTONOMOUS_STATE.get("stage") == "upload" and _AUTONOMOUS_STATE.get("upload_status") == "running":
-                return _build_status_snapshot(target_root)
-        t = threading.Thread(target=_execute_autonomous_upload, args=(r, target_root), daemon=True)
-        t.start()
-        snap = _build_status_snapshot(target_root)
-        snap.update({"started": True, "stage": "upload", "upload_status": "running"})
-        return snap
-    return _execute_autonomous_upload(r, target_root)
-
-
-@app.post("/api/autonomous/collect")
-def api_autonomous_collect(req: AutonomousCollectRequest | None = None) -> dict:
-    """Stage 3 (7m Collect & Rank): Grade all 25 responses per model, update charts & Cycle N vs Cycle N-1 ONLY rankings."""
-    r = req or AutonomousCollectRequest()
-    target_root = OUTPUT_ROOT
-    with _AUTONOMOUS_LOCK:
-        bid = r.batch_id or _AUTONOMOUS_STATE.get("batch_id")
-        locked = list(_AUTONOMOUS_STATE.get("locked_models") or [])
-        phase_num = int(_AUTONOMOUS_STATE.get("phase_number") or get_cycle_counter(output_root=target_root) or 1)
-    if not bid:
-        batches = list_batches(output_root=target_root)
-        if not batches:
-            raise HTTPException(status_code=404, detail="No active batch found for Stage 3 collection.")
-        bid = batches[0].batch_id
-
-    eval_models: list = r.models if r.models else (locked if locked else get_active_ready_models())
-    if not locked:
-        locked = [
-            {"provider": m["provider"], "model_id": m["model_id"], "label": m.get("label", m["model_id"])}
-            if isinstance(m, dict)
-            else {"provider": getattr(m, "provider", "offline"), "model_id": getattr(m, "model_id", str(m)), "label": getattr(m, "label", str(m))}
-            for m in eval_models
-        ]
-
-    with _AUTONOMOUS_LOCK:
-        _AUTONOMOUS_STATE.update(
-            {
-                "stage": "collect",
-                "phase": "eval",
-                "collect_status": "running",
-                "stage_started_at": time.time(),
-                "stage_duration_sec": _STAGE_DURATIONS["collect"],
-                "batch_id": bid,
-            }
-        )
-
-    summary, current_snap, prev_snap = collect_and_rank_cycle(
-        batch_id=bid,
-        models=eval_models,
-        cycle_number=phase_num,
-        output_root=target_root,
-        api_keys=r.api_keys,
-    )
-
-    trends = _load_cycle_trend_history(target_root)
-    trend_entry = {
-        "cycle": phase_num,
-        "phase_number": phase_num,
-        "batch_id": bid,
-        "timestamp": current_snap.get("timestamp", summary.evaluated_at),
-        "total_tasks": summary.total_tasks,
-        "models": current_snap.get("models", []),
-    }
-    trends = [t for t in trends if not (t.get("phase_number") == phase_num and t.get("batch_id") == bid)]
-    trends.append(trend_entry)
-    trends = trends[-40:]
-    set_app_state("cycle_trend_history", trends, output_root=target_root)
-
-    all_ids = [row.task_id for row in summary.question_matrix]
-    done_prog = {
-        m["model_id"]: {
-            "model_id": m["model_id"],
-            "provider": m["provider"],
-            "label": m.get("label", m["model_id"]),
-            "uploaded": summary.total_tasks,
-            "total": summary.total_tasks,
-            "status": "uploaded",
-        }
-        for m in locked
-    }
-
-    with _AUTONOMOUS_LOCK:
-        _AUTONOMOUS_STATE.update(
-            {
-                "stage": "collect",
-                "collect_status": "done",
-                "upload_status": "done",
-                "batch_id": bid,
-                "locked_models": locked,
-                "upload_progress": done_prog,
-                "evaluated_task_ids": all_ids,
-                "total_tasks": summary.total_tasks,
-                "previous_summary": summary.model_dump(mode="json"),
-                "current_cycle_ranking": current_snap,
-                "previous_cycle_ranking": prev_snap,
-                "cycle_trend_history": trends,
-                "last_updated": datetime.now(timezone.utc).isoformat(),
-            }
-        )
-
-    snap = _build_status_snapshot(target_root)
-    return {
-        **snap,
-        "benchmark_summary": summary.model_dump(mode="json"),
-        "current_cycle_ranking": current_snap,
-        "previous_cycle_ranking": prev_snap,
-        "cycle_trend_history": trends,
-    }
-
-
-class PauseRequest(BaseModel):
-    paused: bool
-
-
-@app.post("/api/autonomous/pause")
-def api_autonomous_pause(req: PauseRequest) -> dict:
-    """Freeze or resume the stage countdown. A step that is already running finishes; no new one starts."""
-    with _AUTONOMOUS_LOCK:
-        now = time.time()
-        was_paused = bool(_AUTONOMOUS_STATE.get("paused"))
-        if req.paused and not was_paused:
-            _AUTONOMOUS_STATE.update({"paused": True, "paused_at": now})
-        elif not req.paused and was_paused:
-            started, paused_at = _AUTONOMOUS_STATE.get("stage_started_at"), _AUTONOMOUS_STATE.get("paused_at")
-            if started is not None and paused_at is not None:
-                _AUTONOMOUS_STATE["stage_started_at"] = float(started) + (now - max(float(paused_at), float(started)))
-            _AUTONOMOUS_STATE.update({"paused": False, "paused_at": None})
-    return _build_status_snapshot(OUTPUT_ROOT)
-
-
-@app.get("/api/autonomous/status")
-def api_autonomous_status() -> dict:
-    """Return persistent Phase #N, active 3-stage cycle progress, upload_progress X/25, and Cycle N vs N-1 rankings."""
-    return _build_status_snapshot(OUTPUT_ROOT)
-
-
-@app.post("/api/autonomous/eval-step")
-def api_autonomous_eval_step(req: AutonomousEvalStepRequest | None = None) -> dict:
-    """Phase 2 (15m Equal Eval): Evaluate next N tasks simultaneously across all locked Ready models."""
-    r = req or AutonomousEvalStepRequest()
-    with _AUTONOMOUS_LOCK:
-        bid = r.batch_id or _AUTONOMOUS_STATE.get("batch_id")
-        locked = list(_AUTONOMOUS_STATE.get("locked_models") or [])
-        prev_models = list(_AUTONOMOUS_STATE.get("prev_cycle_models") or [])
-        cycle_num = int(_AUTONOMOUS_STATE.get("cycle_number") or 1)
-        state_done = set(_AUTONOMOUS_STATE.get("evaluated_task_ids") or [])
-
-    if not bid:
-        batches = list_batches(output_root=OUTPUT_ROOT)
-        if not batches:
-            raise HTTPException(status_code=404, detail="No prepared batch found. Run Phase 1 Prep first.")
-        bid = batches[0].batch_id
-
-    try:
-        manifest = load_batch_manifest(bid, output_root=OUTPUT_ROOT)
-    except FileNotFoundError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
-
-    eval_models: list = r.models if r.models else (locked if locked else get_active_ready_models())
-    if not locked:
-        locked = [
-            {"provider": m["provider"], "model_id": m["model_id"], "label": m.get("label", m["model_id"])}
-            if isinstance(m, dict)
-            else {"provider": getattr(m, "provider", "offline"), "model_id": getattr(m, "model_id", str(m)), "label": getattr(m, "label", str(m))}
-            for m in eval_models
-        ]
-
-    # Sync done task IDs with live_benchmark_report.json on disk for restart resilience
-    live_report_path = OUTPUT_ROOT / bid / "live_benchmark_report.json"
-    if not state_done and live_report_path.exists():
-        loaded_rep = _read_json_safe(live_report_path, None)
-        if isinstance(loaded_rep, dict):
-            state_done = {row["task_id"] for row in loaded_rep.get("question_matrix", []) if row.get("task_id")}
-
-    all_task_ids = [t.task_id for t in manifest.tasks]
-    next_slice = [tid for tid in all_task_ids if tid not in state_done][: r.chunk_size]
-
-    summary_dict: dict | None = None
-    if next_slice:
-        _chunk_res, updated_summary = evaluate_task_chunk(
-            batch_id=bid,
-            task_ids=next_slice,
-            models=eval_models,
+    def _work() -> None:
+        number = increment_cycle_counter(output_root=OUTPUT_ROOT)
+        seed = r.seed if r.seed is not None else number * 10007 + int(time.time()) % 9973
+        run_batch_pipeline(
+            TaskConfig(seed=seed, count=r.count, families=list(VisualFamily), difficulties=list(Difficulty)),
             output_root=OUTPUT_ROOT,
-            api_keys=r.api_keys,
-            openai_base_url=r.openai_base_url,
-            trigger="phase2_equal_eval",
+            progress_cb=_on_progress,
         )
-        summary_dict = updated_summary.model_dump(mode="json")
-        state_done.update(next_slice)
-    elif live_report_path.exists():
-        summary_dict = _read_json_safe(live_report_path, None)
 
-    done_sorted = [tid for tid in all_task_ids if tid in state_done]
-    remaining = max(0, len(all_task_ids) - len(done_sorted))
-    is_complete = remaining == 0 and len(all_task_ids) > 0
+    return _start_job("generate", r.count, _work, r.background)
 
-    with _AUTONOMOUS_LOCK:
-        _AUTONOMOUS_STATE["phase"] = "eval"
-        _AUTONOMOUS_STATE["batch_id"] = bid
-        _AUTONOMOUS_STATE["locked_models"] = locked
-        _AUTONOMOUS_STATE["evaluated_task_ids"] = done_sorted
-        _AUTONOMOUS_STATE["last_updated"] = datetime.now(timezone.utc).isoformat()
-        if is_complete and summary_dict is not None:
-            _AUTONOMOUS_STATE["previous_summary"] = summary_dict
 
-    return {
-        "batch_id": bid,
-        "phase": "eval",
-        "cycle_number": cycle_num,
-        "chunk_evaluated": next_slice,
-        "evaluated_task_ids": done_sorted,
-        "evaluated_count": len(done_sorted),
-        "total_tasks": len(all_task_ids),
-        "remaining_count": remaining,
-        "is_complete": is_complete,
-        "locked_models": locked,
-        "prev_cycle_models": prev_models,
-        "benchmark_summary": summary_dict,
+@app.post("/api/manual/upload")
+def api_manual_upload(req: ManualUploadRequest) -> dict:
+    """Step 3: send every question of the batch to the chosen models and keep the answers. Nothing is ranked yet."""
+    if not req.models:
+        raise HTTPException(status_code=400, detail="Select at least one model in Model & API Hub first.")
+    try:
+        total = len(load_batch_manifest(req.batch_id, output_root=OUTPUT_ROOT).tasks)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail="Generate tasks first.") from exc
+    if not total:
+        raise HTTPException(status_code=400, detail="This task list is empty.")
+    models = {
+        m.model_id: {"provider": m.provider, "model_id": m.model_id, "uploaded": 0, "total": total, "failed": 0}
+        for m in req.models
     }
+
+    def _on_progress(model_id: str, uploaded: int, _total: int, _status: str) -> None:
+        with _JOB_LOCK:
+            _JOB["progress"].setdefault(model_id, dict(models[model_id]))["uploaded"] = uploaded
+            _JOB["done"] = sum(p["uploaded"] for p in _JOB["progress"].values())
+
+    def _work() -> None:
+        results = dispatch_upload_all_models(
+            batch_id=req.batch_id,
+            models=req.models,
+            output_root=OUTPUT_ROOT,
+            api_keys=req.api_keys,
+            progress_cb=_on_progress,
+        )
+        for m in models.values():
+            m["uploaded"] = total
+            m["failed"] = sum(1 for res in results if res.model == m["model_id"] and res.status == "error")
+        set_app_state(
+            "manual_upload",
+            {
+                "batch_id": req.batch_id,
+                "uploaded_at": datetime.now(timezone.utc).isoformat(),
+                "total_tasks": total,
+                "models": list(models.values()),
+                "ranked": False,
+            },
+            output_root=OUTPUT_ROOT,
+        )
+
+    return _start_job("upload", total * len(models), _work, req.background)
+
+
+@app.post("/api/manual/rank")
+def api_manual_rank() -> dict:
+    """Step 4: grade the answers of the last upload and add one run to the ranking. No model is asked again."""
+    upload = _load_state_json("manual_upload", {})
+    if not upload:
+        raise HTTPException(status_code=400, detail="Upload questions to a model first.")
+    if upload["ranked"]:
+        raise HTTPException(status_code=400, detail="These answers are already ranked. Upload again for a new run.")
+
+    def _work() -> None:
+        _record_manual_run(rank_uploaded_answers(upload["batch_id"], upload["models"], output_root=OUTPUT_ROOT))
+        set_app_state("manual_upload", {**upload, "ranked": True}, output_root=OUTPUT_ROOT)
+
+    return _start_job("rank", 1, _work, background=False)
 
 
 @app.get("/api/batches", response_model=list[BatchManifest])
@@ -1135,10 +753,6 @@ def api_get_batch(batch_id: str) -> dict:
         "live_ranking_history": live_hist,
         "discovery_windows": windows,
         "ranking_history": live_hist,
-        "previous_cycle_ranking": get_previous_cycle_ranking(output_root=OUTPUT_ROOT),
-        "current_cycle_ranking": get_current_cycle_ranking(output_root=OUTPUT_ROOT),
-        "cycle_trend_history": _load_cycle_trend_history(OUTPUT_ROOT),
-        "cycle_counter": get_cycle_counter(output_root=OUTPUT_ROOT),
         "human_audit": human_audit,
     }
 
@@ -1236,7 +850,7 @@ def api_evaluate(req: EvalRequest) -> BenchmarkSummary:
     if not req.models:
         raise HTTPException(status_code=400, detail="Select at least one model to evaluate.")
     try:
-        return evaluate_batch(
+        summary = evaluate_batch(
             batch_id=req.batch_id,
             models=req.models,
             output_root=OUTPUT_ROOT,
@@ -1250,6 +864,8 @@ def api_evaluate(req: EvalRequest) -> BenchmarkSummary:
         )
     except FileNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+    _record_manual_run(summary)
+    return summary
 
 
 @app.post("/api/batches/{batch_id}/reset-eval")
@@ -1296,6 +912,8 @@ def api_reset_batch_eval(batch_id: str, req: ResetEvalRequest | None = None) -> 
             fpath.unlink()
             removed_files.append(fname)
 
+    if scope != "live":
+        set_app_state("manual_runs", [], output_root=OUTPUT_ROOT)
     db_cleared = clear_batch_eval_data(batch_id, output_root=OUTPUT_ROOT, scope=scope)
     fresh_manifest = None
     if req and req.create_fresh_11:
@@ -1362,7 +980,7 @@ def api_export_results_pdf(batch_id: str) -> StreamingResponse:
     manual_rep = _read_json_safe(batch_dir / "manual_benchmark_report.json", None) or _read_json_safe(
         batch_dir / "benchmark_report.json", None
     )
-    report = live_rep or manual_rep
+    report = manual_rep or live_rep
     if not report:
         raise HTTPException(status_code=404, detail=f"No evaluation results found yet for batch '{batch_id}'.")
 
@@ -1382,7 +1000,7 @@ def api_export_cycle_results(batch_id: str, format: str = "json") -> StreamingRe
     manual_rep = _read_json_safe(batch_dir / "manual_benchmark_report.json", None) or _read_json_safe(
         batch_dir / "benchmark_report.json", None
     )
-    report = live_rep or manual_rep
+    report = manual_rep or live_rep
     if not report:
         raise HTTPException(status_code=404, detail=f"No evaluation results found yet for batch '{batch_id}'.")
 
@@ -1633,7 +1251,7 @@ def api_agent_image(batch_id: str, task_id: str) -> FileResponse:
 # ---------------------------------------------------------------- Skill map
 @app.get("/api/insights/skills")
 def api_skill_map() -> dict:
-    """Accuracy per model and visual family over every cycle, with a 95% range for each cell."""
+    """Accuracy per model and visual family over every run, with a 95% range for each cell."""
     models: dict[str, dict[str, Any]] = {}
     for row in get_skill_rows(output_root=OUTPUT_ROOT):
         m = models.setdefault(row["model_id"], {"model": row["model_id"], "provider": row["provider"], "asked": 0, "correct": 0, "families": {}})
@@ -1748,7 +1366,7 @@ def api_bot_ask(req: BotAskRequest) -> dict:
     benchmark = None
     ranking_history: list[dict] = []
     if batch_id:
-        for report_name in ("live_benchmark_report.json", "manual_benchmark_report.json", "benchmark_report.json"):
+        for report_name in ("manual_benchmark_report.json", "benchmark_report.json", "live_benchmark_report.json"):
             bench_path = OUTPUT_ROOT / batch_id / report_name
             if bench_path.exists():
                 try:
@@ -1756,7 +1374,7 @@ def api_bot_ask(req: BotAskRequest) -> dict:
                     break
                 except Exception:
                     benchmark = None
-        for hist_name in ("live_ranking_history.json", "manual_ranking_history.json", "ranking_history.json"):
+        for hist_name in ("manual_ranking_history.json", "live_ranking_history.json", "ranking_history.json"):
             hist_path = OUTPUT_ROOT / batch_id / hist_name
             if hist_path.exists():
                 try:
@@ -1769,18 +1387,18 @@ def api_bot_ask(req: BotAskRequest) -> dict:
         if not ranking_history:
             ranking_history = get_ranking_snapshots(batch_id, output_root=OUTPUT_ROOT)
 
-    cur_cycle_snap = get_current_cycle_ranking(output_root=OUTPUT_ROOT)
-    prev_cycle_snap = get_previous_cycle_ranking(output_root=OUTPUT_ROOT)
-    cycle_trends = _load_cycle_trend_history(OUTPUT_ROOT)
-    phase_num = get_cycle_counter(output_root=OUTPUT_ROOT)
+    runs = _manual_runs()
+    last_run = runs[-1] if runs else None
+    prev_run = runs[-2] if len(runs) > 1 else None
+    ranked_batch = last_run["batch_id"] if last_run else batch_id
 
     key_status = get_provider_key_status()
     vault_stats = get_vault_stats(output_root=OUTPUT_ROOT)
 
     ranked: list[dict] = []
-    if cur_cycle_snap and cur_cycle_snap.get("models"):
+    if last_run and last_run.get("models"):
         ranked = sorted(
-            cur_cycle_snap["models"],
+            last_run["models"],
             key=lambda x: (
                 0 if x.get("answered_count", x.get("total_count", 0) - x.get("error_count", 0)) > 0 and x.get("status") != "API_ERROR" else 1,
                 -x.get("accuracy", 0.0),
@@ -1816,7 +1434,7 @@ def api_bot_ask(req: BotAskRequest) -> dict:
     if any(tok in q for tok in ["analyze", "graph", "chart", "trend", "summarize", "summary", "evaluation results", "and why", "why is"]):
         if not valid_ranked:
             return {
-                "answer": f"No graded model results are available yet on Phase #{phase_num or 1}. Wait for Stage 3 Collect & Rank or run a benchmark in Model & API Hub.",
+                "answer": "No graded model results yet. Click Upload Questions, then Collect & Rank, or run a benchmark in Model & API Hub.",
                 "suggested_tab": "hub",
                 "suggested_action": None,
                 "source": "live_state",
@@ -1830,16 +1448,16 @@ def api_bot_ask(req: BotAskRequest) -> dict:
         )
         fastest = min(valid_ranked, key=lambda x: x.get("avg_latency_ms", 1e9))
         delta_note = ""
-        if prev_cycle_snap and prev_cycle_snap.get("models"):
-            prev_match = next((p for p in prev_cycle_snap["models"] if p.get("model") == top.get("model")), None)
+        if prev_run and prev_run.get("models"):
+            prev_match = next((p for p in prev_run["models"] if p.get("model") == top.get("model")), None)
             if prev_match is not None:
                 diff = round(float(top.get("accuracy", 0)) - float(prev_match.get("accuracy", 0)), 1)
                 sign = "+" if diff >= 0 else ""
-                delta_note = f" Compared to Cycle N-1, {top['model']} changed by {sign}{diff}%."
-        trend_note = f" Across {len(cycle_trends)} recorded cycle(s), mean leader latency is {top.get('avg_latency_ms', 0)} ms and fastest model overall is `{fastest['model']}` at {fastest.get('avg_latency_ms', 0)} ms."
+                delta_note = f" Compared to the previous run, {top['model']} changed by {sign}{diff}%."
+        trend_note = f" Across {len(runs)} manual run(s), mean leader latency is {top.get('avg_latency_ms', 0)} ms and fastest model overall is `{fastest['model']}` at {fastest.get('avg_latency_ms', 0)} ms."
         return {
             "answer": (
-                f"Evaluation Summary on `{batch_id or 'active batch'}` (Phase #{phase_num or 1}): **`{top['model']}`** ranks **#1** at **{top['accuracy']}%** accuracy "
+                f"Evaluation Summary on `{ranked_batch or 'active batch'}`: **`{top['model']}`** ranks **#1** at **{top['accuracy']}%** accuracy "
                 f"({top['correct_count']}/{top.get('total_count', ans_cnt)} correct, {top.get('avg_latency_ms', 0)} ms avg latency), {lead_gap}.{delta_note}{trend_note}"
             ),
             "suggested_tab": "ranking" if "ranking" in q or "why" in q else "results",
@@ -1851,7 +1469,7 @@ def api_bot_ask(req: BotAskRequest) -> dict:
     if any(tok in q for tok in ["fastest", "speed", "latency", "quickest", "slowest"]):
         if not valid_ranked:
             return {
-                "answer": "No model latency measurements exist yet. Run a benchmark in Model & API Hub or wait for Stage 3.",
+                "answer": "No model latency measurements exist yet. Run a benchmark in Model & API Hub first.",
                 "suggested_tab": "hub",
                 "suggested_action": None,
                 "source": "live_state",
@@ -1887,7 +1505,7 @@ def api_bot_ask(req: BotAskRequest) -> dict:
         runner = f" Runner-up (#2): `{valid_ranked[1]['model']}` at {valid_ranked[1]['accuracy']}%." if len(valid_ranked) > 1 else ""
         return {
             "answer": (
-                f"**#1 Right Now** on `{batch_id}` is **`{top['model']}`** ({top.get('provider', 'offline')}) "
+                f"**#1 Right Now** on `{ranked_batch}` is **`{top['model']}`** ({top.get('provider', 'offline')}) "
                 f"with **{top['accuracy']}%** accuracy ({top['correct_count']}/{top.get('total_count', ans_cnt)} total, "
                 f"{top.get('avg_latency_ms', 0)} ms avg latency).{runner}"
             ),
@@ -1931,7 +1549,7 @@ def api_bot_ask(req: BotAskRequest) -> dict:
             return {
                 "answer": (
                     f"**`{m['model']}`** ({m.get('provider', '')}) is currently **Rank #{matched_idx} of {len(ranked)}** "
-                    f"on `{batch_id}` with **{m['accuracy']}%** ({m['correct_count']}/{m['total_count']} correct, "
+                    f"on `{ranked_batch}` with **{m['accuracy']}%** ({m['correct_count']}/{m['total_count']} correct, "
                     f"{m.get('avg_latency_ms', 0)} ms avg latency)."
                 ),
                 "suggested_tab": "ranking",
@@ -1955,7 +1573,7 @@ def api_bot_ask(req: BotAskRequest) -> dict:
         if ranked:
             summary_list = ", ".join(f"#{i+1} `{m['model']}` ({m['accuracy']}%)" for i, m in enumerate(ranked[:5]))
             return {
-                "answer": f"Live Leaderboard on `{batch_id}` ({len(ranked)} evaluated model(s)): {summary_list}.",
+                "answer": f"Leaderboard on `{ranked_batch}` ({len(ranked)} evaluated model(s)): {summary_list}.",
                 "suggested_tab": "ranking",
                 "suggested_action": None,
                 "source": "live_state",
@@ -2025,12 +1643,11 @@ def api_bot_ask(req: BotAskRequest) -> dict:
 
     # 6. LLM Fallback when GEMINI_API_KEY is configured
     context_summary = {
-        "phase_number": phase_num,
         "active_batch": batch_id,
         "tasks_passed": f"{manifest.passed_count}/{manifest.total_requested}" if manifest else "0/0",
         "visual_families": len(manifest.family_counts) if manifest else 11,
         "leaderboard": valid_ranked[:6],
-        "previous_cycle_ranking": prev_cycle_snap,
+        "previous_run": prev_run,
         "external_keys_configured": f"{key_status['external_configured']}/{key_status['total_external']}",
     }
     gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
@@ -2062,7 +1679,7 @@ def api_bot_ask(req: BotAskRequest) -> dict:
     batch_str = f"`{manifest.batch_id}` ({manifest.passed_count}/{manifest.total_requested} tasks passing)" if manifest else "No batch loaded"
     return {
         "answer": (
-            f"Hi, I'm Nova! Live VisForge Summary (Phase #{phase_num or 1}) — Batch: {batch_str}; Leaderboard: {top_str}; "
+            f"Hi, I'm Nova! VisForge Summary — Batch: {batch_str}; Leaderboard: {top_str}; "
             f"External API keys configured: {key_status['external_configured']}/{key_status['total_external']}. "
             f"Try asking: *'Analyze the ranking graph'*, *'Who is #1 and why?'*, or *'Which model is fastest?'*."
         ),

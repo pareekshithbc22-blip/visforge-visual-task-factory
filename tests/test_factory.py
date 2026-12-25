@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import sqlite3
 import zipfile
 from pathlib import Path
 
@@ -909,141 +910,57 @@ def test_15min_discovery_window_and_sync_to_ready(tmp_path: Path, monkeypatch) -
         ev_mod._DISCOVERED_MODELS_CACHE.clear()
 
 
-def test_two_phase_autonomous_prep_and_equal_eval_step(tmp_path: Path, monkeypatch) -> None:
-    """Phase 1 generates a stratified batch + locks Ready models; Phase 2 grades ALL locked models on identical task chunks."""
-    import copy
-    from types import SimpleNamespace
-    import httpx
-    from google import genai as genai_mod
-    from factory import evaluator as ev_mod
-
-    db_file = tmp_path / "visforge_autonomous.db"
-    monkeypatch.setenv("VISFORGE_DB_PATH", str(db_file))
+def test_nothing_starts_without_a_button(tmp_path: Path, monkeypatch) -> None:
+    """Opening the app, reading its pages and saving a key create no task and contact no model."""
+    monkeypatch.setenv("VISFORGE_DB_PATH", str(tmp_path / "quiet.db"))
     monkeypatch.setattr(app_module, "OUTPUT_ROOT", tmp_path / "batches")
-    monkeypatch.setenv("GEMINI_API_KEY", "test-gem-key")
-    for k in ("OPENROUTER_API_KEY", "NVIDIA_API_KEY", "SILICONFLOW_API_KEY", "ZHIPU_API_KEY"):
-        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY", "")
 
-    orig_state = copy.deepcopy(app_module._AUTONOMOUS_STATE)
-    ev_mod._DISCOVERED_MODELS_CACHE.clear()
+    def _forbidden(*_args, **_kwargs):
+        raise AssertionError("started by itself")
 
-    class _FakeGetResp:
-        def __init__(self, payload: dict) -> None:
-            self._payload = payload
-
-        def raise_for_status(self) -> None:
-            return None
-
-        def json(self) -> dict:
-            return self._payload
-
-    def _fake_get(url: str, *args, **kwargs):
-        if "generativelanguage.googleapis.com" in url:
-            return _FakeGetResp(
-                {
-                    "models": [
-                        {
-                            "name": "models/gemini-3-flash-preview",
-                            "displayName": "Gemini 3 Flash Preview",
-                            "supportedGenerationMethods": ["generateContent"],
-                        }
-                    ]
-                }
-            )
-        if "openrouter.ai" in url or "integrate.api.nvidia.com" in url:
-            return _FakeGetResp({"data": []})
-        raise AssertionError(f"Unexpected GET URL: {url}")
-
-    class _FakeGenaiModels:
-        def generate_content(self, model: str, contents):
-            if model == "gemini-3-flash-preview":
-                return SimpleNamespace(text="1")
-            raise RuntimeError("404 NOT_FOUND")
-
-    class _FakeGenaiClient:
-        def __init__(self, api_key: str, http_options=None) -> None:
-            self.models = _FakeGenaiModels()
-
-    monkeypatch.setattr(httpx, "get", _fake_get)
-    monkeypatch.setattr(genai_mod, "Client", _FakeGenaiClient)
-
-    try:
-        client = TestClient(app_module.app)
-
-        # Phase 1: Prep (count=11 -> stratified across all 11 families, synchronous for test determinism)
-        r_prep = client.post(
-            "/api/autonomous/prep",
-            json={"count": 11, "seed": 99, "difficulties": ["medium"], "force_reprobe": True, "background": False},
-        )
-        assert r_prep.status_code == 200
-        prep = r_prep.json()
-        assert prep["prep_status"] == "ready"
-        assert prep["total_tasks"] == 11
-        assert prep["tasks_generated"] == 11
-        bid = prep["batch_id"]
-        locked = prep["locked_models"]
-        locked_ids = [m["model_id"] for m in locked]
-        assert "gemini-3-flash-preview" in locked_ids
-        assert "heuristic-baseline" in locked_ids
-        assert len(prep["manifest"]["tasks"]) == 11
-        assert len({t["family"] for t in prep["manifest"]["tasks"]}) == 11
-
-        r_status = client.get("/api/autonomous/status")
-        assert r_status.status_code == 200
-        assert r_status.json()["batch_id"] == bid
-        assert r_status.json()["evaluated_count"] == 0
-
-        # Phase 2 Step 1: evaluate first 6 tasks simultaneously across ALL locked models
-        r_step1 = client.post(
-            "/api/autonomous/eval-step",
-            json={"batch_id": bid, "chunk_size": 6},
-        )
-        assert r_step1.status_code == 200
-        step1 = r_step1.json()
-        assert len(step1["chunk_evaluated"]) == 6
-        assert step1["evaluated_count"] == 6
-        assert step1["remaining_count"] == 5
-        assert step1["is_complete"] is False
-        # Strict equal-denominator invariant across all locked models
-        summaries_1 = {s["model"]: s for s in step1["benchmark_summary"]["model_summaries"]}
-        assert set(summaries_1.keys()) == set(locked_ids)
-        for m in locked_ids:
-            assert summaries_1[m]["total_count"] == 6
-
-        # Phase 2 Step 2: evaluate remaining 5 tasks -> completes 11/11 equal denominator
-        r_step2 = client.post(
-            "/api/autonomous/eval-step",
-            json={"batch_id": bid, "chunk_size": 6},
-        )
-        assert r_step2.status_code == 200
-        step2 = r_step2.json()
-        assert len(step2["chunk_evaluated"]) == 5
-        assert step2["evaluated_count"] == 11
-        assert step2["remaining_count"] == 0
-        assert step2["is_complete"] is True
-        summaries_2 = {s["model"]: s for s in step2["benchmark_summary"]["model_summaries"]}
-        for m in locked_ids:
-            assert summaries_2[m]["total_count"] == 11
-
-        # Verify Bot Q&A routes to the 4 updated tab IDs (inspector, hub, results, ranking)
-        assert client.post("/api/bot/ask", json={"question": "How many tasks passed validation?", "active_batch_id": bid}).json()["suggested_tab"] == "inspector"
-        assert client.post("/api/bot/ask", json={"question": "Which family is hardest?", "active_batch_id": bid}).json()["suggested_tab"] == "results"
-        assert client.post("/api/bot/ask", json={"question": "Who is #1 on the leaderboard?", "active_batch_id": bid}).json()["suggested_tab"] == "ranking"
-        assert client.post("/api/bot/ask", json={"question": "What is OpenRouter's rank?", "active_batch_id": bid}).json()["suggested_tab"] == "hub"
-    finally:
-        with app_module._AUTONOMOUS_LOCK:
-            app_module._AUTONOMOUS_STATE.clear()
-            app_module._AUTONOMOUS_STATE.update(orig_state)
-        ev_mod._DISCOVERED_MODELS_CACHE.clear()
+    for name in ("discover_live_models", "run_batch_pipeline", "dispatch_upload_all_models", "evaluate_batch"):
+        monkeypatch.setattr(app_module, name, _forbidden)
+    with TestClient(app_module.app) as client:
+        for url in ("/", "/api/config", "/api/models", "/api/batches", "/api/manual/status"):
+            assert client.get(url).status_code == 200
+        assert client.post("/api/config/keys", json={"api_keys": {"gemini": "k1"}}).status_code == 200
+        assert client.get("/api/batches").json() == []
+        assert client.get("/api/manual/status").json()["busy"] is None
 
 
-def test_three_stage_autonomous_cycle_persistent_phase_and_manual_creator(tmp_path: Path, monkeypatch) -> None:
-    """Verify 3-stage cycle (Generate -> Upload 50/50 -> Collect & Rank), persistent Phase #N, Cycle N-1 ONLY, manual task creators, extra keys & cycle export."""
-    import copy
+def test_manual_steps_refuse_wrong_order_and_double_start(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setenv("VISFORGE_DB_PATH", str(tmp_path / "order.db"))
+    monkeypatch.setattr(app_module, "OUTPUT_ROOT", tmp_path / "batches")
+    client = TestClient(app_module.app)
+    model = {"provider": "offline", "model_id": "heuristic-baseline"}
+    assert client.post("/api/manual/rank").status_code == 400
+    assert client.post("/api/manual/upload", json={"batch_id": "none", "models": [model]}).status_code == 404
+    client.post("/api/manual/generate", json={"count": 2, "background": False})
+    bid = client.get("/api/batches").json()[0]["batch_id"]
+    assert client.post("/api/manual/upload", json={"batch_id": bid, "models": []}).status_code == 400
+    monkeypatch.setitem(app_module._JOB, "busy", "upload")
+    assert client.post("/api/manual/generate", json={"count": 2}).status_code == 409
+    monkeypatch.setitem(app_module._JOB, "busy", None)
+
+    # A failed step is reported and leaves the next one usable
+    def _broken(**_kwargs):
+        raise RuntimeError("no network")
+
+    real = app_module.dispatch_upload_all_models
+    monkeypatch.setattr(app_module, "dispatch_upload_all_models", _broken)
+    failed = client.post("/api/manual/upload", json={"batch_id": bid, "models": [model], "background": False}).json()
+    assert "no network" in failed["error"] and failed["busy"] is None and failed["last_upload"] is None
+    monkeypatch.setattr(app_module, "dispatch_upload_all_models", real)
+    assert client.post("/api/manual/upload", json={"batch_id": bid, "models": [model], "background": False}).json()["error"] is None
+
+
+def test_manual_steps_creators_and_exports(tmp_path: Path, monkeypatch) -> None:
+    """Generate -> Upload -> Collect & Rank by hand, manual task creators, extra keys and exports."""
     import csv
     from PIL import Image
     from factory import evaluator as ev_mod
-    from factory.db import get_cycle_counter
+    from factory.db import get_cycle_counter, get_skill_rows
     from factory.pipeline import MANUAL_BATCH_ID
 
     db_file = tmp_path / "visforge_3stage.db"
@@ -1052,7 +969,6 @@ def test_three_stage_autonomous_cycle_persistent_phase_and_manual_creator(tmp_pa
     for k in ("GEMINI_API_KEY", "OPENROUTER_API_KEY", "NVIDIA_API_KEY", "SILICONFLOW_API_KEY", "ZHIPU_API_KEY"):
         monkeypatch.delenv(k, raising=False)
 
-    orig_state = copy.deepcopy(app_module._AUTONOMOUS_STATE)
     ev_mod._DISCOVERED_MODELS_CACHE.clear()
 
     try:
@@ -1089,48 +1005,44 @@ def test_three_stage_autonomous_cycle_persistent_phase_and_manual_creator(tmp_pa
         assert mu["batch_id"] == MANUAL_BATCH_ID
         assert mu["task"]["qa"]["answer"] == "slate"
 
-        # 3 sequential autonomous cycles verifying persistent Phase #N + Cycle N-1 ONLY
-        # (use count=3 per cycle in test for speed; stage 1 default in production is 50)
+        # 3 runs, every step started by hand (3 tasks each for speed; the button makes 25)
         batch_ids = []
-        for expected_phase in (1, 2, 3):
-            r1 = client.post(
-                "/api/autonomous/prep",
-                json={"count": 3, "force_reprobe": False, "background": False},
-            )
-            assert r1.status_code == 200
-            d1 = r1.json()
-            assert d1["phase_number"] == expected_phase
-            assert get_cycle_counter(db_path=db_file) == expected_phase
-            bid = d1["batch_id"]
-            assert bid != MANUAL_BATCH_ID
+        for number in (1, 2, 3):
+            made = client.post("/api/manual/generate", json={"count": 3, "background": False}).json()
+            assert made["error"] is None and made["batch_number"] == number
+            assert len(made["runs"]) == number - 1  # generating ranks nothing
+            bid = client.get("/api/batches").json()[0]["batch_id"]
+            assert bid not in batch_ids
             batch_ids.append(bid)
 
-            # Stage 2: Upload 100% of batch tasks to every active model
-            r2 = client.post(
-                "/api/autonomous/upload",
-                json={"batch_id": bid, "background": False},
-            )
-            assert r2.status_code == 200
-            d2 = r2.json()
-            assert d2["upload_status"] == "done"
-            for m_id, p_info in d2["upload_progress"].items():
-                assert p_info["uploaded"] == 3
-                assert p_info["total"] == 3
+            sent = client.post(
+                "/api/manual/upload",
+                json={"batch_id": bid, "models": [{"provider": "offline", "model_id": "heuristic-baseline"}], "background": False},
+            ).json()
+            assert sent["error"] is None and sent["busy"] is None
+            assert sent["progress"]["heuristic-baseline"]["uploaded"] == 3
+            assert sent["last_upload"]["ranked"] is False
+            assert len(sent["runs"]) == number - 1  # uploading ranks nothing
 
-            # Stage 3: Collect & Rank
-            r3 = client.post(
-                "/api/autonomous/collect",
-                json={"batch_id": bid},
-            )
-            assert r3.status_code == 200
-            d3 = r3.json()
-            assert d3["current_cycle_ranking"]["phase_number"] == expected_phase
-            assert len(d3["cycle_trend_history"]) == expected_phase
-            if expected_phase == 1:
-                assert d3["previous_cycle_ranking"] is None
-            else:
-                # Previous Cycle Ranking strictly holds Cycle N-1 ONLY
-                assert d3["previous_cycle_ranking"]["phase_number"] == expected_phase - 1
+            # Ranking uses the stored answers only
+            with monkeypatch.context() as m:
+                m.setattr(ev_mod, "_eval_single", lambda *a, **k: (_ for _ in ()).throw(AssertionError("asked again")))
+                ranked = client.post("/api/manual/rank").json()
+            assert ranked["error"] is None and ranked["last_upload"]["ranked"] is True
+            assert [r["cycle"] for r in ranked["runs"]] == list(range(1, number + 1))
+            assert ranked["runs"][-1]["batch_id"] == bid and ranked["runs"][-1]["models"][0]["total_count"] == 3
+            assert client.post("/api/manual/rank").status_code == 400  # no double entry
+            assert not (tmp_path / "batches" / bid / "live_ranking_history.json").exists()
+        assert get_skill_rows(output_root=tmp_path / "batches", db_path=db_file)
+
+        # The one-click benchmark joins the same list, also when the list has to be rebuilt from older files
+        client.post("/api/evaluate", json={"batch_id": batch_ids[0], "models": [{"provider": "offline", "model_id": "heuristic-baseline"}], "max_tasks": None})
+        runs = client.get("/api/manual/status").json()["runs"]
+        assert [(r["cycle"], r["batch_id"]) for r in runs] == [(1, batch_ids[0]), (2, batch_ids[1]), (3, batch_ids[2]), (4, batch_ids[0])]
+        with sqlite3.connect(db_file) as conn:
+            conn.execute("DELETE FROM app_state WHERE key = 'manual_runs'")
+        assert [r["timestamp"] for r in client.get("/api/manual/status").json()["runs"]] == [r["timestamp"] for r in runs]
+        app_module.set_app_state("manual_runs", runs, output_root=tmp_path / "batches")
 
         # Unique batch seeds generated across cycles
         assert len(set(batch_ids)) == 3
@@ -1253,7 +1165,4 @@ def test_three_stage_autonomous_cycle_persistent_phase_and_manual_creator(tmp_pa
         assert r_sum.status_code == 200
         assert r_sum.json()["suggested_tab"] == "results"
     finally:
-        with app_module._AUTONOMOUS_LOCK:
-            app_module._AUTONOMOUS_STATE.clear()
-            app_module._AUTONOMOUS_STATE.update(orig_state)
         ev_mod._DISCOVERED_MODELS_CACHE.clear()

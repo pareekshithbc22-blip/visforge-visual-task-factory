@@ -22,13 +22,10 @@ import httpx
 from PIL import Image
 
 from factory.db import (
-    get_current_cycle_ranking,
-    get_previous_cycle_ranking,
     get_verified_models,
     record_eval_results,
     record_ranking_snapshot,
     save_verified_models,
-    set_app_state,
 )
 from factory.pipeline import DEFAULT_OUTPUT_ROOT, load_batch_manifest, load_task_package
 from factory.schemas import (
@@ -1588,99 +1585,6 @@ def evaluate_single_task_models(
     return task_results, updated_summary
 
 
-def evaluate_task_chunk(
-    batch_id: str,
-    task_ids: list[str],
-    models: list[str | ModelSpec | dict[str, Any]] | None = None,
-    output_root: Path | str = DEFAULT_OUTPUT_ROOT,
-    api_keys: dict[str, str] | None = None,
-    openai_base_url: str | None = None,
-    openai_model: str = "openrouter/free",
-    trigger: str = "phase2_equal_eval",
-) -> tuple[list[EvalResult], BenchmarkSummary]:
-    """Evaluate ALL locked models on the exact same `task_ids` slice for equal-denominator live ranking."""
-    o_base = (openai_base_url or os.getenv("OPENAI_BASE_URL", "")).strip() or None
-    if models is None or len(models) == 0:
-        specs = get_active_ready_models()
-    else:
-        specs = _resolve_model_specs(models, openai_model=openai_model, openai_base_url=o_base)
-    keys = _collect_runtime_keys(api_keys=api_keys)
-
-    manifest = load_batch_manifest(batch_id, output_root=output_root)
-    packages = [load_task_package(batch_id, t.task_id, output_root=output_root) for t in manifest.tasks]
-    target_set = set(task_ids)
-    target_pkgs = [p for p in packages if p.task_id in target_set]
-
-    indexed: dict[tuple[int, int], EvalResult] = {}
-    if specs and target_pkgs:
-        worker_count = min(64, max(16, len(specs) * 10))
-        with ThreadPoolExecutor(max_workers=worker_count) as pool:
-            future_map = {
-                pool.submit(_eval_single, spec, pkg, keys, o_base, 25.0, 1, True): (m_idx, t_idx)
-                for t_idx, pkg in enumerate(target_pkgs)
-                for m_idx, spec in enumerate(specs)
-            }
-            for fut in as_completed(future_map):
-                idx_pair = future_map[fut]
-                try:
-                    indexed[idx_pair] = fut.result()
-                except Exception as exc:
-                    m_idx, t_idx = idx_pair
-                    spec = specs[m_idx]
-                    pkg = target_pkgs[t_idx]
-                    indexed[idx_pair] = EvalResult(
-                        task_id=pkg.task_id,
-                        model=spec.model_id,
-                        provider=spec.provider,
-                        family=pkg.family,
-                        difficulty=pkg.difficulty,
-                        question_type=pkg.qa.question_type,
-                        question=pkg.qa.question,
-                        expected_answer=pkg.qa.answer,
-                        model_answer=f"ERROR: {exc}",
-                        normalized_expected=normalize_answer(pkg.qa.answer, pkg.qa.answer_type),
-                        normalized_model="",
-                        is_correct=False,
-                        is_adversarial_failure=False,
-                        status="error",
-                        latency_ms=0.0,
-                        reasoning_steps=pkg.qa.reasoning_steps,
-                        raw_response="",
-                        error=str(exc),
-                    )
-
-    chunk_results: list[EvalResult] = [
-        indexed[(m_idx, t_idx)]
-        for m_idx in range(len(specs))
-        for t_idx in range(len(target_pkgs))
-        if (m_idx, t_idx) in indexed
-    ]
-
-    active_ids = {s.model_id for s in specs}
-    report_path = Path(output_root) / batch_id / "live_benchmark_report.json"
-    existing_results: list[EvalResult] = []
-    if report_path.exists():
-        prev = BenchmarkSummary.model_validate_json(report_path.read_text(encoding="utf-8"))
-        existing_results = [
-            r for r in prev.results
-            if r.model in active_ids and r.task_id not in target_set
-        ]
-
-    all_results = [*existing_results, *chunk_results]
-    evaluated_task_ids = {r.task_id for r in all_results}
-    eval_packages = [p for p in packages if p.task_id in evaluated_task_ids] or packages
-    updated_summary = _build_and_save_benchmark_summary(
-        batch_id=batch_id,
-        specs=specs,
-        packages=eval_packages,
-        results=all_results,
-        output_root=output_root,
-        trigger=trigger,
-        mode="live",
-    )
-    return chunk_results, updated_summary
-
-
 def dispatch_upload_all_models(
     batch_id: str,
     models: list[str | ModelSpec | dict[str, Any]] | None = None,
@@ -1690,7 +1594,7 @@ def dispatch_upload_all_models(
     openai_model: str = "openrouter/free",
     progress_cb: Callable[[str, int, int, str], None] | None = None,
 ) -> list[EvalResult]:
-    """Stage 2 (3m Question Upload): Dispatch ALL batch questions to EVERY active Ready model with live per-model progress."""
+    """Send every question of the batch to the given models, with per-model progress. The answers are kept for ranking."""
     o_base = (openai_base_url or os.getenv("OPENAI_BASE_URL", "")).strip() or None
     if models is None or len(models) == 0:
         specs = get_active_ready_models()
@@ -1766,118 +1670,29 @@ def dispatch_upload_all_models(
     return staged_results
 
 
-def collect_and_rank_cycle(
+def rank_uploaded_answers(
     batch_id: str,
-    models: list[str | ModelSpec | dict[str, Any]] | None = None,
-    cycle_number: int = 1,
+    models: list[str | ModelSpec | dict[str, Any]],
     output_root: Path | str = DEFAULT_OUTPUT_ROOT,
-    api_keys: dict[str, str] | None = None,
-    openai_base_url: str | None = None,
-    openai_model: str = "openrouter/free",
-) -> tuple[BenchmarkSummary, dict[str, Any], dict[str, Any] | None]:
-    """Stage 3 (7m Collect & Rank): Finalize grading on ALL 25 questions and update Cycle N vs Cycle N-1 ONLY."""
-    o_base = (openai_base_url or os.getenv("OPENAI_BASE_URL", "")).strip() or None
-    if models is None or len(models) == 0:
-        specs = get_active_ready_models()
-    else:
-        specs = _resolve_model_specs(models, openai_model=openai_model, openai_base_url=o_base)
-    keys = _collect_runtime_keys(api_keys=api_keys)
-
-    manifest = load_batch_manifest(batch_id, output_root=output_root)
-    packages = [load_task_package(batch_id, t.task_id, output_root=output_root) for t in manifest.tasks]
-    active_ids = {s.model_id for s in specs}
-
-    # Re-use Stage 2 uploaded responses if already dispatched
+) -> BenchmarkSummary:
+    """Grade the answers saved by `dispatch_upload_all_models` as one manual run. No model is contacted."""
     staged_path = Path(output_root) / batch_id / "staged_upload_results.json"
-    existing_map: dict[tuple[str, str], EvalResult] = {}
-    if staged_path.exists():
-        try:
-            raw_list = json.loads(staged_path.read_text(encoding="utf-8"))
-            if isinstance(raw_list, list):
-                for row in raw_list:
-                    r = EvalResult.model_validate(row)
-                    if r.model in active_ids:
-                        existing_map[(r.model, r.task_id)] = r
-        except Exception:
-            existing_map = {}
-
-    missing_pairs = [
-        (spec, pkg)
-        for spec in specs
-        for pkg in packages
-        if (spec.model_id, pkg.task_id) not in existing_map
+    if not staged_path.exists():
+        raise FileNotFoundError("the uploaded answers are no longer stored. Upload the questions again")
+    results = [EvalResult.model_validate(row) for row in json.loads(staged_path.read_text(encoding="utf-8"))]
+    manifest = load_batch_manifest(batch_id, output_root=output_root)
+    answered = {r.task_id for r in results}
+    packages = [
+        load_task_package(batch_id, t.task_id, output_root=output_root) for t in manifest.tasks if t.task_id in answered
     ]
-    if missing_pairs:
-        with ThreadPoolExecutor(max_workers=16) as pool:
-            futs = {
-                pool.submit(_eval_single, spec, pkg, keys, o_base): (spec, pkg)
-                for spec, pkg in missing_pairs
-            }
-            for fut in as_completed(futs):
-                spec, pkg = futs[fut]
-                try:
-                    existing_map[(spec.model_id, pkg.task_id)] = fut.result()
-                except Exception as exc:
-                    existing_map[(spec.model_id, pkg.task_id)] = EvalResult(
-                        task_id=pkg.task_id,
-                        model=spec.model_id,
-                        provider=spec.provider,
-                        family=pkg.family,
-                        difficulty=pkg.difficulty,
-                        question_type=pkg.qa.question_type,
-                        question=pkg.qa.question,
-                        expected_answer=pkg.qa.answer,
-                        model_answer=f"ERROR: {exc}",
-                        normalized_expected=normalize_answer(pkg.qa.answer, pkg.qa.answer_type),
-                        normalized_model="",
-                        is_correct=False,
-                        is_adversarial_failure=False,
-                        status="error",
-                        latency_ms=0.0,
-                        reasoning_steps=pkg.qa.reasoning_steps,
-                        raw_response="",
-                        error=str(exc),
-                    )
-
-    all_results: list[EvalResult] = [
-        existing_map[(spec.model_id, pkg.task_id)]
-        for spec in specs
-        for pkg in packages
-        if (spec.model_id, pkg.task_id) in existing_map
-    ]
-
-    summary = _build_and_save_benchmark_summary(
+    return _build_and_save_benchmark_summary(
         batch_id=batch_id,
-        specs=specs,
+        specs=_resolve_model_specs(models),
         packages=packages,
-        results=all_results,
+        results=results,
         output_root=output_root,
-        trigger=f"cycle_{cycle_number}",
-        mode="live",
+        trigger="manual_upload",
     )
-
-    # Shift previous completed cycle into previous_cycle_ranking (Cycle N-1 ONLY)
-    prev_current = get_current_cycle_ranking(output_root=output_root)
-    latest_snap = summary.ranking_history[-1] if summary.ranking_history else {
-        "cycle": cycle_number,
-        "timestamp": summary.evaluated_at,
-        "trigger": f"cycle_{cycle_number}",
-        "total_tasks": summary.total_tasks,
-        "models": [],
-    }
-    current_snap = {
-        **latest_snap,
-        "phase_number": cycle_number,
-        "batch_id": batch_id,
-    }
-    prev_snapshot_out = get_previous_cycle_ranking(output_root=output_root)
-    if prev_current and (
-        prev_current.get("batch_id") != batch_id or prev_current.get("phase_number") != cycle_number
-    ):
-        prev_snapshot_out = prev_current
-        set_app_state("previous_cycle_ranking", prev_snapshot_out, output_root=output_root)
-    set_app_state("current_cycle_ranking", current_snap, output_root=output_root)
-    return summary, current_snap, prev_snapshot_out
 
 
 def _select_packages(packages: list[TaskPackage], max_tasks: int | None) -> list[TaskPackage]:

@@ -6,7 +6,7 @@ VisForge enforces a strict separation between **semantic state generation**, **v
 
 1. **Seeded / Live-Timestamped World State (`ground_truth.json` first)**
    - Batch tasks use isolated `random.Random(task_seed)` instances derived deterministically from the root `seed` (`seed * 10007 + idx * 97 + 13`).
-   - Continuous Live Factory cycles (`/api/batches/{batch_id}/stream-eval`) derive unique real-time seeds from current UTC millisecond timestamps (`int(time.time() * 1000) % 2_000_000_000 + len(tasks) * 7919`) so streamed visuals never repeat.
+   - Tasks added through the optional stream call (`/api/batches/{batch_id}/stream-eval`) derive unique real-time seeds from current UTC millisecond timestamps (`int(time.time() * 1000) % 2_000_000_000 + len(tasks) * 7919`) so streamed visuals never repeat.
    - Stratified round-robin scheduling (`build_stratified_schedule`) across the Cartesian product `families × difficulties` guarantees balanced coverage across all 33 `(11 families × 3 difficulties)` combinations (`33` tasks = `1` per pair on startup).
 
 2. **Programmatic Rendering Across 11 Visual Domains (Zero LLM/Diffusion Drawing)**

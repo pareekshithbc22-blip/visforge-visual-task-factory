@@ -48,9 +48,9 @@ flowchart LR
 
 ## Key Capabilities
 
-- **Balanced Stratified Generation & Dense/Adversarial Mode**: Stratified round-robin across `families × difficulties` guarantees uniform coverage across all 33 `(11 families × 3 difficulties)` combinations on startup (`batch_s42_n33_*`). Toggle **Dense / Adversarial Mode** (`--dense`) to increase series, DAG layers, grid density, 3D bars, and card/shelf complexity.
+- **Balanced Stratified Generation & Dense/Adversarial Mode**: Stratified round-robin across `families × difficulties` guarantees uniform coverage across all 33 `(11 families × 3 difficulties)` combinations. Toggle **Dense / Adversarial Mode** (`--dense`) to increase series, DAG layers, grid density, 3D bars, and card/shelf complexity.
 - **20 External AI Providers + Built-in Offline Baseline (32+ Models)**: Supports **Google Gemini**, **OpenAI**, **Anthropic**, **OpenRouter**, **Groq**, **Mistral AI**, **Together AI**, **Fireworks AI**, **xAI Grok**, **DeepSeek**, **Hugging Face**, **NVIDIA NIM**, **Cerebras**, **SambaNova**, **DeepInfra**, **Hyperbolic**, **Replicate**, **Cohere**, **Perplexity**, **Azure OpenAI / Custom**, custom `provider + model_id` entries, and `heuristic-baseline`.
-- **Simultaneous 5-Minute Continuous Live Factory & Live Model Ranking (Tab 5)**: Runs real-time unique task generation → validation → parallel multi-model evaluation (`POST /api/batches/{batch_id}/stream-eval`) updating `ranking_history.json`, Gold/Silver/Bronze 3D Podium cards, cumulative leaderboard, and Chart.js accuracy trend charts automatically.
+- **Manual studio**: nothing runs by itself. Four buttons do the work: **Generate 25 Tasks** (`POST /api/manual/generate`), **Find Models** (`GET /api/models/discover`), **Upload Questions** to the models you ticked (`POST /api/manual/upload`) and **Collect & Rank** (`POST /api/manual/rank`). *Run Selected Models Benchmark* uploads and ranks in one click. The ranking shows manual runs only.
 - **Live 5-Case Validator Mutation Audit (`POST /api/validator/mutation-test`)**: Deliberately injects (1) overlapping label bounding boxes, (2) off-canvas clipped bounding box (`x1 > image_width`), (3) uniform blank low-contrast render, (4) ungrounded Q&A entity, and (5) empty ground-truth answer, proving `validator.py` catches **5/5 (100%)**.
 - **Green/Red Per-Question Matrix, Human Audit & Automated Insights**: Interactive matrix, Adversarial Failure Spotlight, `evaluation_findings.md`, and Tab 2 **Mark Human Verified** (`human_audit.json`) exported inside the batch ZIP.
 
@@ -59,10 +59,9 @@ flowchart LR
 ## Red-Team Agent and other additions
 
 - **Red-Team Agent (agentic AI)**: give it a goal and a model. It runs an observe, plan, act, learn loop on its own: it recalls earlier results from SQLite, a planner chooses the next tool (`probe`, `recheck` or `finish`), new images are drawn from code, the model is questioned, and the graded answers steer the next decision. The planner is a connected LLM when an API key is set, with strict JSON validation, and falls back to built-in rules otherwise. The planner only chooses *what* to test: images, answers, grading and all report numbers stay deterministic. Reports download as Markdown. Code: `factory/agent.py`.
-- **Skill Map**: accuracy per model and visual family across all cycles, with 95% Wilson ranges. Click a cell to send the agent to investigate it.
+- **Skill Map**: accuracy per model and visual family across all runs, with 95% Wilson ranges. Click a cell to send the agent to investigate it.
 - **Beat the AI**: a person answers the same questions under the same grading rules and is compared with the models.
 - **Honest rankings**: the leaderboard shows the likely accuracy range and says when a model may tie with #1. `heuristic-baseline` is labelled **Simulated**: it knows the answers and errs at fixed rates, so it is for testing without API keys, not a real model.
-- **Cycle control**: pause and resume (`POST /api/autonomous/pause`), automatic recovery after a failed stage or a server restart.
 - **Reproducible baseline**: the simulator now gives the same answers in every process.
 
 ---

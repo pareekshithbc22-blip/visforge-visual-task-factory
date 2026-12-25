@@ -154,7 +154,7 @@
     .console-notes span { color: #E4EFE9; font-weight: 650; margin-left: 12px; }
     .phase-num { font-size: 27px; line-height: 1.1; white-space: nowrap; color: #fff; }
     #header-phase-dot { background: var(--lamp) !important; width: 11px; height: 11px; box-shadow: 0 0 0 4px rgba(240, 171, 31, .25); }
-    .track { display: grid; grid-template-columns: 3fr 3fr 7fr 3fr; gap: 5px; }
+    .track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
     .pipeline-step { min-width: 0; color: #B0CABF; }
     .pipeline-step::before {
       content: ''; display: block; height: 9px; margin-bottom: 9px; background: #2A5B52; transition: background-color .3s;
@@ -163,7 +163,10 @@
     .pipeline-step:last-child::before { border-radius: 0 5px 5px 0; }
     .pipeline-step .step-title { font-size: 13.5px; font-weight: 650; line-height: 1.3; }
     .pipeline-step .step-sub { font-size: 12.5px; line-height: 1.35; }
-    .pipeline-step .pipe-dot { display: none; }
+    .pipeline-step .btn-console { margin-top: 9px; }
+    .btn-console:disabled { opacity: .5; cursor: not-allowed; }
+    .console:not(.is-busy) .pipeline-step.stage-active::before { background: var(--lamp); animation: none; }
+    .console:not(.is-busy) .dial-arc { stroke: #3DBB7B; }
     .pipeline-step.stage-done { color: #CFE3D9; }
     .pipeline-step.stage-done::before { background: #3DBB7B; }
     .pipeline-step.stage-active { color: #fff; }
@@ -252,11 +255,9 @@
     .zoom-bar p b { display: block; font-size: 13px; font-weight: 600; color: #4F6860; }
     @media (max-width: 640px) { .zoom img { height: 50vh; } .zoom-bar { flex-wrap: wrap; } .zoom-bar p { flex-basis: 100%; } }
 
-    /* Cycle controls, agent, skill map, human challenge */
+    /* Step buttons, agent, skill map, human challenge */
     .btn-console { min-height: 32px; padding: 0 14px; border-radius: 4px; background: #F4F9F6; color: #14302B; font-size: 13px; font-weight: 650; box-shadow: 0 2px 0 #7DA79C; }
     .btn-console:active { transform: translateY(2px); box-shadow: none; }
-    .btn-console[aria-pressed="true"] { background: var(--lamp); box-shadow: 0 2px 0 #B97C08; }
-    .is-paused .pipeline-step.stage-active::before, .is-paused #header-phase-dot, .is-paused .cube, .is-paused .console-floor i { animation-play-state: paused; }
     .cycle-alert { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; padding: 9px 12px; border-radius: 5px; background: #FBE6BC; color: #573400; font-size: 13.5px; font-weight: 600; }
     .sim-tag { display: inline-block; padding: 0 6px; border-radius: 3px; background: #E3ECE7; color: #33504A; font: 650 11.5px/18px Archivo, 'Segoe UI', sans-serif; white-space: nowrap; vertical-align: 1px; }
     .field { width: 100%; min-height: 38px; padding: 7px 10px; border: 1px solid #A9BDB3; border-radius: 4px; background: #fff; color: var(--ink); font-size: 14px; }
@@ -419,8 +420,8 @@
           </div>
           <ul class="facts">
             <li>11 Visual Worlds</li>
-            <li>25-Task Autonomous Cycles</li>
-            <li>Live VLM Ranking</li>
+            <li>25 Tasks per Batch</li>
+            <li>Manual VLM Ranking</li>
           </ul>
 
           <!-- Nova Text-Only Cover Welcome (No Auto-Speech) -->
@@ -440,7 +441,7 @@
             <div>
               <div class="text-sm font-bold">Nova • VisForge AI Guide</div>
               <p class="text-sm text-slate-300">
-                "Welcome to VisForge! Click Enter Studio to explore live visual task generation &amp; AI rankings."
+                "Welcome to VisForge! Click Enter Studio to generate visual tasks &amp; rank AI models."
               </p>
             </div>
           </div>
@@ -449,7 +450,7 @@
 
       <!-- Production line: tasks are made, pass the gate, go to the models, get ranked -->
       <div class="cover-line">
-        <svg viewBox="0 18 1200 214" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VisForge visual pipeline: 25 tasks, 4-gate check, VLM stream, live rank">
+        <svg viewBox="0 18 1200 214" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VisForge visual pipeline: 25 tasks, 4-gate check, VLM stream, rank">
           <defs>
             <g id="cvSheet"><rect width="92" height="68" rx="3" fill="#fff" stroke="#14302B" stroke-width="2"/></g>
             <g id="cvTick"><circle cx="92" cy="2" r="11" fill="#22915A" stroke="#DCE8E1" stroke-width="2"/><path d="M87 2l4 4 7-8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
@@ -484,7 +485,7 @@
           <path d="M950 206h52" stroke="#14302B" stroke-width="8"/>
           <rect x="1002" y="146" width="56" height="78" fill="#7DA79C"/><rect x="1058" y="104" width="56" height="120" fill="#F0AB1F"/><rect x="1114" y="168" width="56" height="56" fill="#C9824B"/>
           <text x="1030" y="180" text-anchor="middle" fill="#14302B" font-size="22" font-weight="800">2</text><text x="1086" y="140" text-anchor="middle" fill="#14302B" font-size="22" font-weight="800">1</text><text x="1142" y="202" text-anchor="middle" fill="#14302B" font-size="22" font-weight="800">3</text>
-          <text x="1086" y="86" text-anchor="middle" fill="#14302B" font-size="17" font-weight="700">LIVE RANK</text>
+          <text x="1086" y="86" text-anchor="middle" fill="#14302B" font-size="17" font-weight="700">RANK</text>
         </svg>
       </div>
     </div>
@@ -517,7 +518,6 @@
       <button data-tab="ranking" class="tab-btn text-slate-300">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17v-6h5v6M7.5 17V4h5v13M12.5 17V8.5h5V17z"/></svg>
         <span>Ranking the Model</span>
-        <span class="live-tag">LIVE</span>
       </button>
       <button data-tab="agent" class="tab-btn text-slate-300">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="2.6"/><path d="M10 1v4M10 15v4M1 10h4M15 10h4"/></svg>
@@ -537,55 +537,54 @@
 
   <div class="work">
   <div class="work-inner">
-    <!-- Control console: headline, countdown, stage progress -->
+    <!-- Control console: headline, progress, one button per step -->
     <div class="console">
       <div class="console-floor" aria-hidden="true"><i></i></div>
       <div class="console-top">
         <div class="min-w-0">
           <h2 class="headline"><span>Adversarial Visual Reasoning Factory</span> <span>&amp; Live VLM Arena</span></h2>
-          <p class="console-lead">Autonomous 3m Generation (25 Tasks) → 3m Equal Upload (25/25 per Model) → 7m Verdict Collection &amp; Ranking across 11 visual sectors.</p>
+          <p class="console-lead">Generate 25 tasks → choose models → upload the questions → collect and rank, across 11 visual sectors. Each step starts only when you click its button.</p>
         </div>
         <div class="console-side">
           <div class="cube-stage" aria-hidden="true"><div class="cube"><div><svg viewBox="0 0 92 68" aria-hidden="true"><use href="#w-chart"/></svg></div><div><svg viewBox="0 0 92 68" aria-hidden="true"><use href="#w-graph"/></svg></div><div><svg viewBox="0 0 92 68" aria-hidden="true"><use href="#w-three"/></svg></div><div><svg viewBox="0 0 92 68" aria-hidden="true"><use href="#w-ecg"/></svg></div><div><svg viewBox="0 0 92 68" aria-hidden="true"><use href="#w-plan"/></svg></div><div><svg viewBox="0 0 92 68" aria-hidden="true"><use href="#w-grid"/></svg></div></div></div>
-          <div class="dial" role="timer" aria-label="Time left in this stage">
+          <div class="dial" role="img" aria-label="Progress of the current step">
             <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="51" class="dial-back"/><circle cx="60" cy="60" r="51" class="dial-ticks"/><circle id="dial-arc" cx="60" cy="60" r="51" pathLength="100" class="dial-arc"/></svg>
-            <div><strong id="dial-time">03:00</strong><span id="dial-label">Stage 1</span></div>
+            <div><strong id="dial-value">0</strong><span id="dial-label">tasks</span></div>
           </div>
         </div>
       </div>
       <div class="console-status">
-        <div id="header-phase-num-badge" class="display phase-num">Phase #1</div>
+        <div id="header-phase-num-badge" class="display phase-num">No batch yet</div>
         <div id="header-phase-pill" class="flex items-center gap-3 text-base font-semibold font-mono">
-          <span id="header-phase-dot" class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-          <span id="header-phase-text">Stage 1: Generate 25 Tasks (0/25) • 03:00</span>
+          <span id="header-phase-dot" class="w-2 h-2 rounded-full"></span>
+          <span id="header-phase-text" role="status">Loading...</span>
         </div>
-        <button id="btn-pause-cycle" type="button" class="btn-console" aria-pressed="false">Pause cycle</button>
         <div class="console-notes">
-          <span>AI VISUAL STUDIO</span> <span id="autopilot-badge">3-Stage Autonomous Cycle</span>
-          <div>Zero-Hallucination Ground Truth • 25-Task Stratified Cycles • Equal-Denominator VLM Benchmarking</div>
+          <span>AI VISUAL STUDIO</span> <span>Manual Mode</span>
+          <div>Zero-Hallucination Ground Truth • 25-Task Stratified Batches • Equal-Denominator VLM Benchmarking</div>
         </div>
       </div>
-      <div id="cycle-alert" class="hidden cycle-alert" role="status"><span id="cycle-alert-text"></span><button id="btn-cycle-retry" type="button" class="btn-console">Try again now</button></div>
+      <div id="step-error" class="hidden cycle-alert" role="alert"></div>
       <div class="track">
         <div id="pipe-step-1" class="pipeline-step">
-          <div class="step-title">Stage 1: 3m Generate</div>
-          <div class="step-sub">25 stratified tasks + Ready discovery</div>
-          <span class="pipe-dot bg-slate-600"></span>
+          <div class="step-title">Step 1: Generate</div>
+          <div class="step-sub">25 new tasks across all visual types</div>
+          <button id="btn-step-generate" type="button" class="btn-console">Generate 25 Tasks</button>
         </div>
         <div id="pipe-step-2" class="pipeline-step">
-          <div class="step-title">Stage 2: 3m Upload 25/25</div>
-          <div class="step-sub">All 25 sent to every Ready model</div>
-          <span class="pipe-dot bg-slate-600"></span>
+          <div class="step-title">Step 2: Choose Models</div>
+          <div id="step-models-note" class="step-sub">No models selected</div>
+          <button id="btn-step-models" type="button" class="btn-console">Find Models</button>
         </div>
         <div id="pipe-step-3" class="pipeline-step">
-          <div class="step-title">Stage 3: 7m Collect &amp; Rank</div>
-          <div class="step-sub">Grade all 25 &amp; compare vs Cycle N-1</div>
-          <span class="pipe-dot bg-slate-600"></span>
+          <div class="step-title">Step 3: Upload</div>
+          <div id="step-upload-note" class="step-sub">Send the questions to the selected models</div>
+          <button id="btn-step-upload" type="button" class="btn-console">Upload Questions</button>
         </div>
         <div id="pipe-step-4" class="pipeline-step">
-          <div class="step-title">Persistent Phase Archive</div>
-          <div class="step-sub">Continuous rankings &amp; verdicts</div>
-          <span class="pipe-dot bg-slate-600"></span>
+          <div class="step-title">Step 4: Collect &amp; Rank</div>
+          <div id="step-rank-note" class="step-sub">Grade the answers and update the ranking</div>
+          <button id="btn-step-rank" type="button" class="btn-console">Collect &amp; Rank</button>
         </div>
       </div>
     </div>
@@ -599,12 +598,12 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         <!-- Left Column: Manual Task Creator + 25-Task List & Filters -->
         <div class="lg:col-span-5 surface rounded-2xl p-4 flex flex-col gap-3 bench">
-          <!-- Manual Task Creator (Manual-Only, Never Triggered by Auto Cycle) -->
+          <!-- Manual Task Creator -->
           <div class="bg-slate-900 rounded-xl p-3.5 space-y-3 shrink-0">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-base font-bold text-ink">Manual Task Creator</h2>
-                <p class="text-2xs text-slate-400">Manual-only task testing (isolated from autonomous cycle)</p>
+                <p class="text-2xs text-slate-400">Your own tasks, kept apart from the generated ones</p>
               </div>
               <div class="seg">
                 <button id="btn-mode-upload" type="button" onclick="setManualCreatorMode('upload')" class="seg-btn seg-on">Upload Image</button>
@@ -662,7 +661,7 @@
           <div class="shrink-0 space-y-2 border-b border-slate-800/80 pb-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-2xs">
               <div class="seg">
-                <button id="btn-view-cycle-tasks" type="button" onclick="switchInspectorSource('cycle')" class="seg-btn seg-on">Cycle Tasks (25)</button>
+                <button id="btn-view-cycle-tasks" type="button" onclick="switchInspectorSource('cycle')" class="seg-btn seg-on">Generated Tasks</button>
                 <button id="btn-view-manual-tasks" type="button" onclick="switchInspectorSource('manual')" class="seg-btn">Manual Tasks</button>
               </div>
               <div class="flex items-center gap-2">
@@ -722,11 +721,11 @@
         </div>
         <div class="flex-1 min-w-[260px] max-w-2xl space-y-1">
           <h2 class="text-sm font-bold text-ink">Persistent Database Archive</h2>
-          <p class="text-xs text-slate-400">Generated visuals, mathematical proofs, API keys, Cycle rankings, and permanent <code>Phase #N</code> state are saved in <code>outputs/visforge.db</code>.</p>
+          <p class="text-xs text-slate-400">Generated visuals, mathematical proofs, API keys and rankings are saved in <code>outputs/visforge.db</code>.</p>
         </div>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <!-- Left Column: Persistent API Key Manager + Extra API Key Form + Cycle Model Selection Log -->
+        <!-- Left Column: Persistent API Key Manager + Extra API Key Form + Model Selection Log -->
         <div class="lg:col-span-5 surface rounded-2xl p-5 flex flex-col gap-3.5 bench-hub">
           <div class="flex items-center justify-between gap-2 shrink-0">
             <div>
@@ -757,17 +756,16 @@
             <button id="btn-save-keys-db" type="button" onclick="saveKeysToDb()" class="ml-auto px-4 py-1.5 rounded-lg btn-primary text-xs font-semibold shrink-0">Save API Keys</button>
           </div>
 
-          <!-- Cycle Model Selection Log -->
+          <!-- Model Selection Log -->
           <div class="flex-1 min-h-0 flex flex-col border-t border-slate-800 pt-3.5 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
               <div>
-                <h3 class="text-sm font-bold text-ink">Cycle Model Selection Log</h3>
-                <p class="text-2xs text-slate-400">Active Ready models locked for equal 25/25 cycle grading.</p>
+                <h3 class="text-sm font-bold text-ink">Model Selection Log</h3>
+                <p class="text-2xs text-slate-400">The models you ticked. All of them get the same questions.</p>
               </div>
-              <span id="hub-phase-badge" class="shrink-0 whitespace-nowrap text-2xs font-mono px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-400/40">Phase #1</span>
-            </div>
+                          </div>
             <div id="cycle-model-log" class="flex-1 min-h-0 overflow-y-auto scrollbar-thin pr-1 space-y-2 text-xs">
-              <div class="text-slate-500 text-2xs">Awaiting active Ready model lock...</div>
+              <div class="text-slate-500 text-2xs">No models selected yet.</div>
             </div>
           </div>
         </div>
@@ -780,9 +778,6 @@
               <p id="model-catalog-count" class="text-xs text-slate-400 mt-0.5">Loading eligible Ready vision models...</p>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-2xs">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-950/90 border border-violet-500/35 font-mono text-violet-200">
-                Next Model Discovery: <strong id="hub-discovery-countdown" class="text-ink">03:00</strong>
-              </span>
               <button id="btn-refresh-live-models" type="button" onclick="refreshLiveModels(false, true)" class="btn-quiet">Refresh Live Models</button>
               <button id="btn-refresh-model-now" type="button" onclick="refreshLiveModels(false, true)" class="btn-quiet">Refresh Model Now</button>
             </div>
@@ -800,7 +795,7 @@
           <div id="model-discovery-status" class="hidden shrink-0 text-2xs font-mono rounded-lg px-2.5 py-1.5 border bg-cyan-950/40 border-cyan-500/35 text-cyan-200"></div>
 
           <div id="model-catalog-groups" class="flex-1 min-h-0 space-y-3 overflow-y-auto scrollbar-thin pr-1">
-            <div class="text-xs text-slate-500 py-8 text-center">Probing configured providers...</div>
+            <div class="text-xs text-slate-500 py-8 text-center">Loading models...</div>
           </div>
 
           <div class="shrink-0 pt-3 border-t border-slate-800/80 space-y-2.5">
@@ -838,23 +833,23 @@
             <span id="upload-box-dot" class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
             <h3 class="text-sm font-bold text-ink">Uploading Questions to AI Models</h3>
           </div>
-          <span id="upload-box-summary" class="text-2xs font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-400/35">0 / 25 queued</span>
+          <span id="upload-box-summary" class="text-2xs font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-400/35">No upload yet</span>
         </div>
         <div id="upload-progress-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-          <div class="text-xs text-slate-400 col-span-full">Awaiting Stage 2 question upload dispatch (25 / 25 per active Ready model)...</div>
+          <div class="text-xs text-slate-400 col-span-full">Nothing uploaded yet.</div>
         </div>
       </div>
 
       <!-- Empty State when no graded results yet -->
       <div id="arena-empty-state" class="hidden surface rounded-2xl p-8 text-center space-y-3">
-        <h3 class="text-base font-bold text-ink">Evaluation Results Will Populate Automatically</h3>
+        <h3 class="text-base font-bold text-ink">No Evaluation Results Yet</h3>
         <p class="text-xs text-slate-400 max-w-lg mx-auto">
-          Stage 3 Collect &amp; Rank grades all 25 responses per model, or you can open <strong>Model &amp; API Hub</strong> and click <strong>Run Selected Models Benchmark</strong>.
+          Select models in <strong>Model &amp; API Hub</strong>, click <strong>Upload Questions</strong>, then <strong>Collect &amp; Rank</strong>. <strong>Run Selected Models Benchmark</strong> does both in one click.
         </p>
         <button type="button" onclick="activateTab('hub')" class="px-4 py-2 rounded-xl btn-primary text-xs font-semibold">Open Model &amp; API Hub</button>
       </div>
 
-      <!-- Equal-Height 2 Columns: 3 Clean Charts (Left) + Cycle Questions & Model Verdicts List (Right) -->
+      <!-- Equal-Height 2 Columns: 3 Clean Charts (Left) + Questions & Model Verdicts List (Right) -->
       <div id="results-grid-wrap" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         <!-- Left Column: 3 Clean Chart.js Charts (Bottom Legends, Non-Squished) -->
         <div class="lg:col-span-6 surface rounded-2xl p-5 flex flex-col bench">
@@ -881,8 +876,8 @@
 
             <div class="chart-block space-y-2 pb-4 border-b border-slate-800 last:border-b-0">
               <div class="flex items-center justify-between gap-2">
-                <h3 class="text-sm font-bold text-ink">Continuous Accuracy Over Cycles</h3>
-                <span id="ranking-history-points" class="text-2xs font-mono text-cyan-300">0 cycle(s)</span>
+                <h3 class="text-sm font-bold text-ink">Accuracy Over Manual Runs</h3>
+                <span id="ranking-history-points" class="text-2xs font-mono text-cyan-300">0 runs</span>
               </div>
               <div class="h-56">
                 <canvas id="chart-ranking-trend"></canvas>
@@ -891,12 +886,12 @@
           </div>
         </div>
 
-        <!-- Right Column: Cycle Questions & Model Verdicts List + Download Button -->
+        <!-- Right Column: Questions & Model Verdicts List + Download Button -->
         <div class="lg:col-span-6 surface rounded-2xl p-5 flex flex-col gap-3 bench">
           <div class="shrink-0 space-y-2.5 border-b border-slate-800/80 pb-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 class="text-sm font-bold text-ink">Cycle Questions &amp; Model Verdicts</h3>
+                <h3 class="text-sm font-bold text-ink">Questions &amp; Model Verdicts</h3>
                 <p class="text-2xs text-slate-400">Image, Question, Ground-Truth Answer &amp; Correct vs Incorrect model badges</p>
               </div>
               <div class="flex items-center gap-1.5">
@@ -921,110 +916,9 @@
       </div>
     </section>
 
-    <!-- TAB 4: RANKING THE MODEL (Current Live + Previous Cycle N-1 ONLY + Manual Comparison) -->
+    <!-- TAB 4: RANKING THE MODEL -->
     <section id="tab-ranking" class="tab-panel hidden space-y-6">
-      <!-- TOP SECTION: CURRENT LIVE RANKING -->
-      <div class="surface rounded-2xl p-5 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 text-2xs font-mono font-bold">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                CURRENT LIVE RANKING
-              </span>
-              <h2 class="display text-ink order-first text-[20px] leading-7">Current Live Model Ranking</h2>
-              <span id="ranking-cycle-badge" class="text-2xs font-mono px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-200 border border-violet-400/40">Phase #1</span>
-            </div>
-            <p class="text-xs text-slate-400">
-              All active <code class="text-emerald-300">Ready</code> models evaluated equally on all 25 questions of the active cycle.
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2.5">
-            <div id="ranking-phase-countdown" class="px-3 py-1.5 rounded-xl bg-slate-950/90 border border-cyan-500/35 text-xs font-mono text-cyan-200">
-              Phase #1 • Stage 1 • 03:00
-            </div>
-            <button id="btn-ranking-reset-eval" type="button" onclick="resetAllRankings(false, 'live')" class="btn-danger">
-              Reset Live Rankings
-            </button>
-          </div>
-        </div>
-
-        <div id="ranking-podium-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-          <div class="col-span-3 text-center py-6 text-xs text-slate-400 bg-slate-900 rounded-xl">
-            Waiting for Stage 3 Collect &amp; Rank to populate Current Live Podium...
-          </div>
-        </div>
-
-        <div id="ranking-api-errors" class="hidden surface rounded-xl p-4 border-amber-500/40 bg-amber-950/20 space-y-2.5"></div>
-
-        <div class="rounded-xl overflow-hidden border border-slate-800">
-          <div class="px-4 py-3 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-semibold text-ink">Current Live Leaderboard</h3>
-              <p class="text-2xs text-slate-400">Ranked by accuracy across all 25 cycle questions (correct / total), breaking ties by latency.</p>
-            </div>
-            <span id="ranking-last-updated" class="text-2xs font-mono text-slate-400">--</span>
-          </div>
-          <div class="overflow-x-auto max-h-[320px] overflow-y-auto scrollbar-thin">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-slate-900 text-slate-300 border-b border-slate-800 sticky top-0 z-10">
-                <tr>
-                  <th class="px-4 py-2.5">Rank</th>
-                  <th class="px-4 py-2.5">Model &amp; Provider</th>
-                  <th class="px-4 py-2.5">Overall Accuracy %</th>
-                  <th class="px-4 py-2.5">Correct / Total</th>
-                  <th class="px-4 py-2.5">Avg Latency</th>
-                  <th class="px-4 py-2.5">Delta vs Cycle N-1</th>
-                </tr>
-              </thead>
-              <tbody id="ranking-leaderboard-tbody" class="divide-y divide-slate-800/70">
-                <tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">No live cycle completed yet.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- MIDDLE SECTION: PREVIOUS CYCLE RANKING (CYCLE N-1 ONLY) -->
-      <div class="surface rounded-2xl p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-3">
-          <div class="space-y-0.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/45 text-2xs font-mono font-bold">
-                CYCLE N-1 ONLY
-              </span>
-              <h2 class="display text-ink order-first text-[20px] leading-7">Previous Cycle Ranking</h2>
-              <span id="prev-cycle-badge" class="text-2xs font-mono px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">None yet</span>
-            </div>
-            <p class="text-xs text-slate-400">
-              Single immediately preceding cycle snapshot.
-            </p>
-          </div>
-          <span id="prev-cycle-timestamp" class="text-2xs font-mono text-slate-400">--</span>
-        </div>
-
-        <div class="rounded-xl overflow-hidden border border-slate-800">
-          <div class="overflow-x-auto max-h-[260px] overflow-y-auto scrollbar-thin">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-slate-900 text-slate-300 border-b border-slate-800 sticky top-0 z-10">
-                <tr>
-                  <th class="px-4 py-2">Rank</th>
-                  <th class="px-4 py-2">Model &amp; Provider</th>
-                  <th class="px-4 py-2">Accuracy %</th>
-                  <th class="px-4 py-2">Correct / Total</th>
-                  <th class="px-4 py-2">Avg Latency</th>
-                </tr>
-              </thead>
-              <tbody id="prev-cycle-tbody" class="divide-y divide-slate-800/70">
-                <tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">Previous Cycle Ranking will appear after a second cycle completes.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- BOTTOM SECTION: MANUAL COMPARISON RANKING -->
+      <!-- MANUAL COMPARISON RANKING -->
       <div class="surface rounded-2xl p-5 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
           <div class="space-y-1">
@@ -1036,7 +930,7 @@
               <span id="manual-ranking-run-badge" class="text-2xs font-mono px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/40">Run #0</span>
             </div>
             <p class="text-xs text-slate-400">
-              Dedicated Podium &amp; Leaderboard for manual benchmarks triggered from <strong>Model &amp; API Hub</strong>.
+              The latest run you started with <strong>Collect &amp; Rank</strong> or <strong>Run Selected Models Benchmark</strong>.
             </p>
           </div>
 
@@ -1052,7 +946,7 @@
 
         <div id="manual-ranking-podium-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
           <div class="col-span-3 text-center py-6 text-xs text-slate-400 bg-slate-900 rounded-xl">
-            No manual benchmark run yet. Open <strong>Model &amp; API Hub</strong> and click <strong>Run Selected Models Benchmark</strong>.
+            No manual run yet.
           </div>
         </div>
 
@@ -1142,7 +1036,7 @@
       <div class="surface rounded-2xl p-5 space-y-4">
         <div>
           <h2 class="display text-ink text-[20px] leading-7">Skill Map</h2>
-          <p class="text-xs text-slate-400 mt-1 max-w-3xl">Accuracy for each model and visual type, over every cycle so far. Darker red means more wrong answers. Click a cell to send the agent to investigate it.</p>
+          <p class="text-xs text-slate-400 mt-1 max-w-3xl">Accuracy for each model and visual type, over every run so far. Darker red means more wrong answers. Click a cell to send the agent to investigate it.</p>
         </div>
         <div id="skills-insight" class="text-sm text-ink space-y-1"></div>
         <div id="skills-map" class="overflow-x-auto scrollbar-thin"></div>
@@ -1168,7 +1062,6 @@
   </div>
 
   <script>
-    const STAGE_DURATIONS = { generate: 180, upload: 180, collect: 420 };
 
     const state = {
       batches: [],
@@ -1179,13 +1072,8 @@
       manualTasksManifest: null,
       benchmark: null,
       resultsSourceLabel: 'Awaiting Eval',
-      liveBenchmark: null,
-      liveRankingHistory: [],
-      manualBenchmark: null,
-      manualRankingHistory: [],
-      previousCycleRanking: null,
-      currentCycleRanking: null,
-      cycleTrendHistory: [],
+      job: { busy: null, done: 0, total: 0, progress: {}, last_upload: null, batch_number: 0, runs: [], error: null },
+      jobPoller: null,
       humanAudit: {},
       catalog: null,
       providerConfig: null,
@@ -1196,23 +1084,6 @@
       accChart: null,
       latencyChart: null,
       rankingTrendChart: null,
-      // 3-Stage Persistent Autonomous State
-      stage: 'generate',
-      phaseNumber: 1,
-      stageCountdownSec: STAGE_DURATIONS.generate,
-      prepStatus: 'idle',
-      uploadStatus: 'idle',
-      collectStatus: 'idle',
-      tasksGenerated: 0,
-      totalPrepTasks: 25,
-      lockedModels: [],
-      prevCycleModels: [],
-      uploadProgress: {},
-      ticker: null,
-      stagePoller: null,
-      stageTransitionBusy: false,
-      paused: false,
-      idleSeconds: 0,
     };
 
     function escapeHtml(str) {
@@ -1224,33 +1095,11 @@
         .replace(/'/g, '&#39;');
     }
 
-    function formatMMSS(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      const mm = String(Math.floor(s / 60)).padStart(2, '0');
-      const ss = String(s % 60).padStart(2, '0');
-      return `${mm}:${ss}`;
-    }
-
-    function setPipelineStage(activeStage, isBusy = false) {
+    function setPipelineStage(active, done) {
       for (let i = 1; i <= 4; i++) {
         const el = document.getElementById(`pipe-step-${i}`);
-        if (!el) continue;
-        const dot = el.querySelector('.pipe-dot');
-        el.classList.remove('stage-active', 'stage-done');
-        if (dot) dot.classList.remove('bg-sky-400', 'bg-emerald-400', 'bg-slate-600', 'animate-pulse');
-
-        if (i < activeStage) {
-          el.classList.add('stage-done');
-          if (dot) dot.classList.add('bg-emerald-400');
-        } else if (i === activeStage) {
-          el.classList.add('stage-active');
-          if (dot) {
-            dot.classList.add('bg-sky-400');
-            if (isBusy) dot.classList.add('animate-pulse');
-          }
-        } else if (dot) {
-          dot.classList.add('bg-slate-600');
-        }
+        el.classList.toggle('stage-active', i === active);
+        el.classList.toggle('stage-done', i !== active && done[i - 1]);
       }
     }
 
@@ -1280,8 +1129,6 @@
         renderArena();
       }
       if (target === 'ranking') {
-        renderLiveRankings();
-        renderPreviousCycleRanking();
         renderManualRankings();
       }
       document.dispatchEvent(new CustomEvent('visforge:tab', { detail: target }));
@@ -1479,7 +1326,7 @@
       if (res.ok) {
         state.providerConfig = await res.json();
         renderApiKeyManager();
-        await refreshLiveModels(true, false);
+        await loadModelCatalog();
         const st = document.getElementById('keys-save-status');
         if (st) {
           st.textContent = `✓ Removed ${providerKey} key from database.`;
@@ -1504,10 +1351,10 @@
         if (res.ok) {
           state.providerConfig = await res.json();
           renderApiKeyManager();
-          await refreshLiveModels(true, false);
+          await loadModelCatalog();
           if (status) {
             const cnt = state.providerConfig.external_configured || 0;
-            status.textContent = `✓ Saved ${cnt} provider key(s) & probed Ready models.`;
+            status.textContent = `✓ Saved ${cnt} provider key(s). Click Refresh Live Models to find their models.`;
             status.classList.remove('hidden');
           }
         }
@@ -1521,7 +1368,6 @@
         const res = await fetch('/api/config');
         if (!res.ok) return;
         state.providerConfig = await res.json();
-        if (state.providerConfig.cycle_counter) state.phaseNumber = state.providerConfig.cycle_counter;
         renderApiKeyManager();
         renderHeroEcosystem();
       } catch (_) {}
@@ -1531,8 +1377,10 @@
       try {
         const res = await fetch('/api/models');
         if (!res.ok) return;
+        const boxes = checkedModels();
         state.catalog = await res.json();
-        renderModelCatalog();
+        renderModelCatalog(new Set(boxes.map(m => `${m.provider}::${m.model_id}`)));
+        modelsChanged();
       } catch (_) {}
     }
 
@@ -1540,8 +1388,7 @@
       const btnA = document.getElementById('btn-refresh-live-models');
       const btnB = document.getElementById('btn-refresh-model-now');
       const status = document.getElementById('model-discovery-status');
-      const prevChecked = new Set([...document.querySelectorAll('.eval-model-cb:checked')].map(cb => `${cb.dataset.provider}::${cb.dataset.model}`));
-      const hadCheckboxes = document.querySelectorAll('.eval-model-cb').length > 0;
+      const prevChecked = new Set(checkedModels().map(m => `${m.provider}::${m.model_id}`));
       if (btnA && !silent) { btnA.disabled = true; btnA.textContent = 'Probing...'; }
       if (btnB && !silent) { btnB.disabled = true; btnB.textContent = 'Probing...'; }
       if (status && !silent) {
@@ -1554,8 +1401,8 @@
         const data = await res.json();
         if (data.catalog) {
           state.catalog = data.catalog;
-          renderModelCatalog(hadCheckboxes ? prevChecked : null);
-          renderCycleModelLog();
+          renderModelCatalog(prevChecked);
+          modelsChanged();
         }
         const s = data.sources || {};
         const readyCnt = data.ready_count ?? data.catalog?.ready_count ?? 0;
@@ -1571,7 +1418,7 @@
       }
     };
 
-    function renderModelCatalog(preserveChecked = null) {
+    function renderModelCatalog(checkedKeys) {
       if (!state.catalog) return;
       const container = document.getElementById('model-catalog-groups');
       if (!container) return;
@@ -1609,10 +1456,7 @@
           if (isFirstReady) assignedFirstReady = true;
 
           const keyStr = `${m.provider}::${m.model_id}`;
-          const isChecked = preserveChecked
-            ? preserveChecked.has(keyStr)
-            : (isOffline || isFirstReady || m.ready === true);
-          const checked = isChecked ? 'checked' : '';
+          const checked = checkedKeys.has(keyStr) ? 'checked' : '';
           const badgeLabel = isOffline ? 'Ready • Offline' : 'Ready';
 
           return `
@@ -1651,37 +1495,34 @@
       container.innerHTML = groups.join('') + hiddenNoteHtml;
     }
 
+    function checkedModels() {
+      return [...document.querySelectorAll('.eval-model-cb:checked')].map(cb => ({ provider: cb.dataset.provider, model_id: cb.dataset.model }));
+    }
+
+    function modelsChanged() {
+      if (checkedModels().length) showStepError('');
+      renderCycleModelLog();
+      updateConsole();
+    }
+    document.getElementById('model-catalog-groups').addEventListener('change', modelsChanged);
+
     function renderCycleModelLog() {
       const box = document.getElementById('cycle-model-log');
-      if (!box) return;
-      const catalogReady = (state.catalog?.models || []).filter(m => m.ready).map(m => ({ provider: m.provider, model_id: m.model_id }));
-      const activeList = state.lockedModels.length ? state.lockedModels : catalogReady;
-      const prevList = state.prevCycleModels || [];
-
       const pillHtml = (list, cls) => list.length
         ? list.map(m => `<span class="px-2 py-0.5 rounded font-mono text-2xs border ${cls}">${escapeHtml(m.model_id)}</span>`).join('')
-        : '<span class="text-2xs text-slate-500">None recorded yet</span>';
-
-      box.innerHTML = `
+        : '<span class="text-2xs text-slate-500">None yet</span>';
+      const section = (title, list, cls) => `
         <div class="space-y-1.5 pb-2">
-          <div class="flex items-center justify-between text-2xs font-mono text-emerald-300">
-            <span>Active Ready Models (Phase #${state.phaseNumber || 1})</span>
-            <span>${activeList.length} Ready</span>
-          </div>
-          <div class="flex flex-wrap gap-1">${pillHtml(activeList, 'bg-emerald-500/15 text-emerald-200 border-emerald-500/35')}</div>
-        </div>
-        <div class="space-y-1.5 pb-2">
-          <div class="flex items-center justify-between text-2xs font-mono text-slate-400">
-            <span>Previous Cycle Models</span>
-            <span>${prevList.length} model(s)</span>
-          </div>
-          <div class="flex flex-wrap gap-1">${pillHtml(prevList, 'bg-violet-500/15 text-violet-200 border-violet-500/35')}</div>
-        </div>
-      `;
+          <div class="flex items-center justify-between text-2xs font-mono text-slate-400"><span>${title}</span><span>${list.length} model(s)</span></div>
+          <div class="flex flex-wrap gap-1">${pillHtml(list, cls)}</div>
+        </div>`;
+      box.innerHTML = section('Selected now', checkedModels(), 'bg-emerald-500/15 text-emerald-200 border-emerald-500/35')
+        + section('Last upload', state.job.last_upload?.models || [], 'bg-violet-500/15 text-violet-200 border-violet-500/35');
     }
 
     document.getElementById('btn-select-configured').addEventListener('click', () => {
       document.querySelectorAll('.eval-model-cb').forEach(cb => { cb.checked = cb.dataset.ready === 'true'; });
+      modelsChanged();
     });
     document.getElementById('btn-select-top5').addEventListener('click', () => {
       const top5 = new Set([
@@ -1692,9 +1533,11 @@
         'heuristic-baseline',
       ]);
       document.querySelectorAll('.eval-model-cb').forEach(cb => { cb.checked = top5.has(cb.dataset.model); });
+      modelsChanged();
     });
     document.getElementById('btn-select-clear').addEventListener('click', () => {
       document.querySelectorAll('.eval-model-cb').forEach(cb => { cb.checked = false; });
+      modelsChanged();
     });
 
     // Manual Task Creator Mode Switch + Handlers
@@ -1731,12 +1574,14 @@
           state.activeBatchId = data.batch_id;
           state.selectedTaskId = null;
           renderInspectorGallery(true);
+          updateConsole();
         }
       } else {
         if (btnManual) btnManual.className = 'seg-btn';
         if (btnCycle) btnCycle.className = 'seg-btn seg-on';
         const target = state.cycleBatchId || (state.batches.find(b => b.batch_id !== 'manual_custom_tasks') || {}).batch_id;
         if (target) await loadBatch(target);
+        else { state.manifest = null; state.activeBatchId = null; renderInspectorGallery(true); updateConsole(); }
       }
     };
 
@@ -1823,7 +1668,7 @@
       } catch (_) {
         state.batches = [];
       }
-      if (!state.batches.length) return;
+      if (!state.batches.length) { renderInspectorGallery(true); return; }
       const targetId = selectId || state.cycleBatchId || state.batches[0].batch_id;
       if (targetId && targetId !== 'manual_custom_tasks') state.cycleBatchId = targetId;
       await loadBatch(targetId);
@@ -1838,29 +1683,25 @@
       if (!res.ok) return;
       const data = await res.json();
       state.manifest = data.manifest;
-      state.manualBenchmark = data.manual_benchmark || null;
-      state.manualRankingHistory = data.manual_ranking_history || [];
-      state.liveBenchmark = data.live_benchmark || null;
-      state.liveRankingHistory = data.live_ranking_history || [];
-      if (data.previous_cycle_ranking) state.previousCycleRanking = data.previous_cycle_ranking;
-      if (data.current_cycle_ranking) state.currentCycleRanking = data.current_cycle_ranking;
-      if (Array.isArray(data.cycle_trend_history) && data.cycle_trend_history.length) {
-        state.cycleTrendHistory = data.cycle_trend_history;
-      }
-      if (data.cycle_counter) state.phaseNumber = data.cycle_counter;
-
-      state.benchmark = state.liveBenchmark || state.manualBenchmark || data.benchmark || null;
-      state.resultsSourceLabel = state.liveBenchmark
-        ? `Live Cycle Phase #${state.phaseNumber || 1}`
-        : (state.manualBenchmark ? `Manual Run (${batchId})` : 'Awaiting Eval');
       state.humanAudit = data.human_audit || {};
 
       renderInspectorGallery(true);
-      renderUploadProgressBox();
+      updateConsole();
+      await showResults(data);
+    }
+
+    // Results always show the latest run, the same one as the ranking. Before the first run: what this batch already has.
+    async function showResults(batchData) {
+      const runs = state.job.runs;
+      const last = runs[runs.length - 1];
+      let data = batchData;
+      if (last && last.batch_id !== batchData?.manifest?.batch_id) {
+        const res = await fetch(`/api/batches/${encodeURIComponent(last.batch_id)}`);
+        if (res.ok) data = await res.json();
+      }
+      state.benchmark = data?.benchmark || null;
+      state.resultsSourceLabel = !state.benchmark ? 'Awaiting Eval' : last ? `Manual Run #${last.cycle}` : 'Earlier Result';
       renderArena();
-      renderLiveRankings();
-      renderPreviousCycleRanking();
-      renderManualRankings();
     }
 
     window.resetInspectorFilters = () => {
@@ -1876,7 +1717,7 @@
       if (!gallery || !detailBox) return;
       if (!m || !m.tasks || !m.tasks.length) {
         document.getElementById('inspector-count').textContent = '0 tasks';
-        gallery.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">${state.inspectorSource === 'manual' ? 'No manual tasks created yet. Use Upload Image or Prompt-to-Visual above.' : 'Stage 1 is generating 25 tasks...'}</div>`;
+        gallery.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">${state.inspectorSource === 'manual' ? 'No manual tasks created yet. Use Upload Image or Prompt-to-Visual above.' : 'No tasks yet. Click Generate 25 Tasks above.'}</div>`;
         return;
       }
       const fFam = (document.getElementById('filter-family').value || 'all').toLowerCase().trim();
@@ -2025,42 +1866,20 @@
       const dot = document.getElementById('upload-box-dot');
       if (!list || !summary) return;
 
-      const entries = Object.values(state.uploadProgress || {});
+      const entries = Object.values(state.job.progress || {});
+      const uploading = state.job.busy === 'upload';
+      dot.className = `w-2.5 h-2.5 rounded-full ${uploading ? 'bg-cyan-400 animate-pulse' : entries.length ? 'bg-emerald-400' : 'bg-slate-500'}`;
       if (!entries.length) {
-        const models = state.lockedModels.length ? state.lockedModels : [];
-        if (!models.length) {
-          summary.textContent = '0 / 25 awaiting Stage 2';
-          if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-500';
-          list.innerHTML = `<div class="text-xs text-slate-400 col-span-full">Stage 2 will send all 25 questions simultaneously to every active Ready model.</div>`;
-          return;
-        }
-        summary.textContent = `0 / 25 queued (${models.length} models)`;
-        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse';
-        list.innerHTML = models.map(m => `
-          <div class="bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2 space-y-1">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="font-mono text-ink truncate">${escapeHtml(m.model_id)}</span>
-              <span class="font-mono text-slate-400 shrink-0">0 / ${state.totalPrepTasks || 25}</span>
-            </div>
-            <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-cyan-400/50" style="width:0%"></div></div>
-          </div>
-        `).join('');
+        summary.textContent = uploading ? 'Starting...' : 'No upload yet';
+        list.innerHTML = `<div class="text-xs text-slate-400 col-span-full">${uploading ? 'Sending the first questions...' : 'Select models, then click Upload Questions. Progress shows here.'}</div>`;
         return;
       }
-
-      const totalModels = entries.length;
-      const doneModels = entries.filter(e => e.uploaded >= (e.total || 25)).length;
-      const sampleTotal = entries[0]?.total || 25;
-      summary.textContent = `${doneModels}/${totalModels} models at ${sampleTotal}/${sampleTotal}`;
-      if (dot) {
-        dot.className = doneModels === totalModels
-          ? 'w-2.5 h-2.5 rounded-full bg-emerald-400'
-          : 'w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse';
-      }
+      const doneModels = entries.filter(e => e.uploaded >= e.total).length;
+      summary.textContent = `${doneModels} of ${entries.length} models finished`;
 
       list.innerHTML = entries.map(e => {
-        const tot = e.total || 25;
-        const up = Math.min(tot, e.uploaded || 0);
+        const tot = e.total;
+        const up = e.uploaded;
         const pct = tot ? Math.round((up / tot) * 100) : 0;
         const isDone = up >= tot;
         return `
@@ -2072,6 +1891,7 @@
             <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden">
               <div class="h-full transition-all duration-300 ${isDone ? 'bg-emerald-400' : 'bg-cyan-400'}" style="width:${pct}%"></div>
             </div>
+            ${e.failed ? `<div class="text-2xs text-rose-300">${e.failed} question(s) got no answer from this model</div>` : ''}
           </div>
         `;
       }).join('');
@@ -2091,7 +1911,7 @@
         if (emptyBox) emptyBox.classList.remove('hidden');
         if (gridWrap) gridWrap.classList.add('hidden');
         renderCycleVerdicts();
-        renderLiveTrendChart();
+        renderTrendChart();
         return;
       }
 
@@ -2178,18 +1998,16 @@
         },
       });
 
-      // Chart 3: Continuous Accuracy Over Cycles
-      renderLiveTrendChart();
+      // Chart 3: Accuracy Over Manual Runs
+      renderTrendChart();
       renderCycleVerdicts();
     }
 
-    function renderLiveTrendChart() {
+    function renderTrendChart() {
       const pointsEl = document.getElementById('ranking-history-points');
       const ctx = document.getElementById('chart-ranking-trend');
-      const history = state.cycleTrendHistory && state.cycleTrendHistory.length
-        ? state.cycleTrendHistory
-        : (state.liveRankingHistory && state.liveRankingHistory.length ? state.liveRankingHistory : []);
-      if (pointsEl) pointsEl.textContent = `${history.length} cycle(s)`;
+      const history = state.job.runs;
+      if (pointsEl) pointsEl.textContent = `${history.length} run(s)`;
       if (!ctx) return;
 
       if (state.rankingTrendChart) {
@@ -2211,7 +2029,7 @@
       state.rankingTrendChart = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: history.map(h => `Phase #${h.phase_number || h.cycle}`),
+          labels: history.map(h => `Run #${h.cycle}`),
           datasets: validNames.map((mName, idx) => ({
             label: mName,
             data: history.map(h => {
@@ -2372,14 +2190,15 @@
 
     // Manual Selected Models Benchmark from Model & API Hub (no sample-size dropdown)
     async function executeEvaluation() {
-      const targetBatch = state.activeBatchId || state.cycleBatchId;
-      if (!targetBatch) return;
+      const targetBatch = state.activeBatchId;
       const btn = document.getElementById('btn-evaluate');
       const status = document.getElementById('eval-status');
-      const models = [...document.querySelectorAll('.eval-model-cb:checked')].map(cb => ({
-        provider: cb.dataset.provider,
-        model_id: cb.dataset.model,
-      }));
+      if (!targetBatch) {
+        status.className = 'text-xs rounded-lg p-2.5 border bg-rose-500/10 border-rose-500/30 text-rose-300';
+        status.textContent = 'Click Generate 25 Tasks first.';
+        return;
+      }
+      const models = checkedModels();
       if (!models.length) {
         status.className = 'text-xs rounded-lg p-2.5 border bg-rose-500/10 border-rose-500/30 text-rose-300';
         status.textContent = 'Select at least one model.';
@@ -2406,12 +2225,8 @@
         });
         if (!res.ok) throw new Error(await res.text());
         const manualBench = await res.json();
-        state.manualBenchmark = manualBench;
-        state.manualRankingHistory = manualBench.ranking_history || [];
-        state.benchmark = manualBench;
-        state.resultsSourceLabel = `Manual Run (${targetBatch})`;
-        renderArena();
-        renderManualRankings();
+        await readJob();
+        await showResults();
         status.className = 'text-xs rounded-lg p-2.5 border bg-emerald-500/10 border-emerald-500/30 text-emerald-300';
         status.textContent = `✓ Evaluated ${manualBench.models.length} model(s) across ${manualBench.total_tasks} tasks. Open Evaluation Results or Ranking the Model.`;
       } catch (err) {
@@ -2426,7 +2241,8 @@
     document.getElementById('btn-evaluate').addEventListener('click', executeEvaluation);
 
     window.resetAllRankings = async (createFresh = false, scope = 'all') => {
-      const targetBatch = state.cycleBatchId || state.activeBatchId;
+      const runs = state.job.runs;
+      const targetBatch = runs.length ? runs[runs.length - 1].batch_id : state.activeBatchId;
       if (!targetBatch) return;
       const res = await fetch(`/api/batches/${encodeURIComponent(targetBatch)}/reset-eval`, {
         method: 'POST',
@@ -2434,19 +2250,8 @@
         body: JSON.stringify({ create_fresh_11: Boolean(createFresh), scope }),
       });
       if (!res.ok) return;
-      if (scope === 'live' || scope === 'all') {
-        state.liveBenchmark = null;
-        state.liveRankingHistory = [];
-        state.currentCycleRanking = null;
-      }
-      if (scope === 'manual' || scope === 'all') {
-        state.manualBenchmark = null;
-        state.manualRankingHistory = [];
-      }
-      state.benchmark = state.liveBenchmark || state.manualBenchmark || null;
-      renderArena();
-      renderLiveRankings();
-      renderManualRankings();
+      await readJob();
+      if (state.activeBatchId) await loadBatch(state.activeBatchId);
     };
 
     // Marks the built-in simulator wherever a model name is shown
@@ -2488,21 +2293,11 @@
       const lastUpdated = document.getElementById(cfg.lastUpdatedId);
       if (!podiumBox || !tbody || !cycleBadge) return;
 
-      let latest = cfg.latestOverride || null;
-      let history = cfg.history && cfg.history.length ? cfg.history : [];
-      if (!latest && !history.length && cfg.fallbackBenchmark && cfg.fallbackBenchmark.model_summaries?.length) {
-        latest = {
-          cycle: cfg.phaseFallback || 1,
-          timestamp: cfg.fallbackBenchmark.evaluated_at || '',
-          total_tasks: cfg.fallbackBenchmark.total_tasks || 0,
-          models: [...cfg.fallbackBenchmark.model_summaries]
-            .sort((a, c) => (a.status === 'OK' ? 0 : 1) - (c.status === 'OK' ? 0 : 1) || c.accuracy - a.accuracy || a.avg_latency_ms - c.avg_latency_ms),
-        };
-      }
-      if (!latest && history.length) latest = history[history.length - 1];
+      const history = cfg.history;
+      const latest = history[history.length - 1];
 
       if (!latest) {
-        cycleBadge.textContent = `${cfg.labelPrefix} #${cfg.phaseFallback || 0}`;
+        cycleBadge.textContent = `${cfg.labelPrefix} #0`;
         if (lastUpdated) lastUpdated.textContent = `Awaiting ${cfg.unitSingular} data`;
         podiumBox.innerHTML = `<div class="col-span-3 text-center py-6 text-xs text-slate-400 bg-slate-900 rounded-xl">${cfg.emptyHtml}</div>`;
         if (errBox) { errBox.classList.add('hidden'); errBox.innerHTML = ''; }
@@ -2510,7 +2305,7 @@
         return;
       }
 
-      const prev = cfg.prevOverride || (history.length > 1 ? history[history.length - 2] : null);
+      const prev = history[history.length - 2];
       const prevMap = new Map((prev?.models || []).map(m => [m.model, m]));
 
       const normalized = (latest.models || []).map(m => {
@@ -2521,8 +2316,7 @@
       const ranked = normalized.filter(m => m.answered_count > 0 && m.status !== 'API_ERROR').sort((a, c) => c.accuracy - a.accuracy || a.avg_latency_ms - c.avg_latency_ms);
       const apiErrors = normalized.filter(m => m.answered_count === 0 || m.status === 'API_ERROR');
 
-      const shownCycle = latest.phase_number || latest.cycle || cfg.phaseFallback || 1;
-      cycleBadge.textContent = `${cfg.labelPrefix} #${shownCycle} (${latest.total_tasks || 0} tasks)`;
+      cycleBadge.textContent = `${cfg.labelPrefix} #${latest.cycle} (${latest.total_tasks || 0} tasks)`;
       if (lastUpdated) lastUpdated.textContent = latest.timestamp ? `Last snapshot: ${new Date(latest.timestamp).toLocaleTimeString()}` : '--';
 
       const podiumMeta = [
@@ -2624,77 +2418,9 @@
         : `<tr><td colspan="6" class="px-4 py-6 text-center text-amber-300">No valid model responses yet.</td></tr>`;
     }
 
-    function renderLiveRankings() {
-      renderRankingView({
-        latestOverride: state.currentCycleRanking,
-        prevOverride: state.previousCycleRanking,
-        history: state.liveRankingHistory,
-        fallbackBenchmark: state.liveBenchmark,
-        phaseFallback: state.phaseNumber || 1,
-        podiumId: 'ranking-podium-grid',
-        errBoxId: 'ranking-api-errors',
-        tbodyId: 'ranking-leaderboard-tbody',
-        cycleBadgeId: 'ranking-cycle-badge',
-        lastUpdatedId: 'ranking-last-updated',
-        labelPrefix: 'Phase',
-        unitSingular: 'live cycle',
-        emptyHtml: 'Current cycle is generating/uploading 25 questions. Results appear automatically once Stage 3 Collect &amp; Rank finishes.',
-      });
-    }
-
-    function renderPreviousCycleRanking() {
-      const badge = document.getElementById('prev-cycle-badge');
-      const ts = document.getElementById('prev-cycle-timestamp');
-      const tbody = document.getElementById('prev-cycle-tbody');
-      if (!badge || !tbody) return;
-
-      const prev = state.previousCycleRanking;
-      if (!prev || !Array.isArray(prev.models) || !prev.models.length) {
-        badge.textContent = 'None yet';
-        if (ts) ts.textContent = '--';
-        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">Previous Cycle Ranking will populate once a prior cycle has been superseded.</td></tr>`;
-        return;
-      }
-
-      const pNum = prev.phase_number || prev.cycle || '?';
-      badge.textContent = `Phase #${pNum} (${prev.total_tasks || 0} tasks)`;
-      if (ts) ts.textContent = prev.timestamp ? new Date(prev.timestamp).toLocaleTimeString() : '--';
-
-      const ranked = prev.models
-        .filter(m => (m.answered_count ?? (m.total_count - (m.error_count || 0))) > 0 && m.status !== 'API_ERROR')
-        .sort((a, c) => c.accuracy - a.accuracy || a.avg_latency_ms - c.avg_latency_ms);
-
-      tbody.innerHTML = ranked.length
-        ? ranked.map((m, idx) => {
-            const totalCnt = Number(m.total_count ?? m.answered_count ?? 0);
-            const ans = Number(m.answered_count ?? Math.max(0, totalCnt - (m.error_count || 0)));
-            const errCnt = Math.max(0, totalCnt - ans);
-            const wrongCnt = m.wrong_count !== undefined ? Number(m.wrong_count) : Math.max(0, ans - (m.correct_count || 0));
-            const accuracyPct = totalCnt > 0 ? Math.round((m.correct_count / totalCnt) * 10000) / 100 : m.accuracy;
-            const breakdown = `<div class="text-2xs font-mono text-emerald-300/80">${m.correct_count} Correct • <span class="text-rose-300">${wrongCnt} Wrong</span> • <span class="text-slate-400">${errCnt} Err</span></div>`;
-            return `
-              <tr class="hover:bg-amber-500/10 transition-colors">
-                <td class="px-4 py-2 font-mono font-bold text-amber-200">#${idx + 1}</td>
-                <td class="px-4 py-2">
-                  <div class="flex items-center gap-2">
-                    ${providerBadgeSvg('', '#2B4ACB', m.provider, m.model, 20)}
-                    <span class="font-mono text-ink">${escapeHtml(m.model)}${simTag(m.model, m.provider)}</span>
-                  </div>
-                </td>
-                <td class="px-4 py-2 font-mono font-bold text-amber-300">${accuracyPct}%</td>
-                <td class="px-4 py-2 font-mono text-slate-300"><div>${m.correct_count} / ${totalCnt}</div>${breakdown}</td>
-                <td class="px-4 py-2 font-mono text-slate-400">${m.avg_latency_ms}ms</td>
-              </tr>
-            `;
-          }).join('')
-        : `<tr><td colspan="5" class="px-4 py-5 text-center text-slate-400">No valid responses in Cycle N-1.</td></tr>`;
-    }
-
     function renderManualRankings() {
       renderRankingView({
-        history: state.manualRankingHistory,
-        fallbackBenchmark: state.manualBenchmark,
-        phaseFallback: state.manualRankingHistory.length || 0,
+        history: state.job.runs,
         podiumId: 'manual-ranking-podium-grid',
         errBoxId: 'manual-ranking-api-errors',
         tbodyId: 'manual-ranking-leaderboard-tbody',
@@ -2702,215 +2428,127 @@
         lastUpdatedId: null,
         labelPrefix: 'Run',
         unitSingular: 'manual run',
-        emptyHtml: 'No manual comparison run yet. Open <strong>Model &amp; API Hub</strong> and click <strong>Run Selected Models Benchmark</strong>.',
+        emptyHtml: 'No manual run yet. Upload questions to your selected models, then click <strong>Collect &amp; Rank</strong>.',
       });
     }
 
-    // Persistent 3-Stage Autonomous Cycle Scheduler (3m Generate -> 3m Upload 25/25 -> 7m Collect & Rank)
-    function updatePhaseCountdownUI() {
-      const mmss = formatMMSS(state.stageCountdownSec);
-      const pNum = state.phaseNumber || 1;
-      const numBadge = document.getElementById('header-phase-num-badge');
-      const headerText = document.getElementById('header-phase-text');
-      const headerDot = document.getElementById('header-phase-dot');
-      const rankPill = document.getElementById('ranking-phase-countdown');
-      const hubCd = document.getElementById('hub-discovery-countdown');
-      const hubPhase = document.getElementById('hub-phase-badge');
+    // Manual steps: each one starts only from its button. The page asks for progress only while a step runs.
+    function updateConsole() {
+      const job = state.job;
+      const byId = (id) => document.getElementById(id);
+      const models = checkedModels().length;
+      const tasks = state.manifest?.tasks?.length || 0;
+      const upload = job.last_upload;
+      const canRank = Boolean(upload) && !upload.ranked;
+      const uploaded = Boolean(upload) && upload.batch_id === state.activeBatchId;
+      const finished = uploaded && upload.ranked;
+      const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-      if (numBadge) numBadge.textContent = `Phase #${pNum}`;
+      document.querySelector('.console').classList.toggle('is-busy', Boolean(job.busy));
+      byId('header-phase-num-badge').textContent = job.batch_number ? `Batch #${job.batch_number}` : (tasks ? 'Tasks ready' : 'No batch yet');
 
-      let label = '';
-      if (state.stage === 'generate' || state.stage === 'idle') {
-        const genProg = `${state.tasksGenerated}/${state.totalPrepTasks || 25}`;
-        label = `Stage 1: Generate 25 Tasks (${genProg}) • ${mmss}`;
-        if (headerDot) headerDot.className = 'w-2 h-2 rounded-full bg-cyan-400 animate-ping';
-        if (hubCd) hubCd.textContent = mmss;
-        if (hubPhase) hubPhase.textContent = `Phase #${pNum} • Stage 1 (${genProg})`;
-        setPipelineStage(1, true);
-      } else if (state.stage === 'upload') {
-        const entries = Object.values(state.uploadProgress || {});
-        const doneModels = entries.filter(e => e.uploaded >= (e.total || 25)).length;
-        label = `Stage 2: Upload 25/25 (${doneModels}/${entries.length || state.lockedModels.length || 1} models) • ${mmss}`;
-        if (headerDot) headerDot.className = 'w-2 h-2 rounded-full bg-fuchsia-400 animate-ping';
-        const secUntilNext = state.stageCountdownSec + STAGE_DURATIONS.collect + STAGE_DURATIONS.generate;
-        if (hubCd) hubCd.textContent = formatMMSS(secUntilNext);
-        if (hubPhase) hubPhase.textContent = `Phase #${pNum} • Stage 2 Upload`;
-        setPipelineStage(2, true);
-      } else {
-        label = `Stage 3: Collect & Rank (All 25) • ${mmss}`;
-        if (headerDot) headerDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
-        const secUntilNext = state.stageCountdownSec + STAGE_DURATIONS.generate;
-        if (hubCd) hubCd.textContent = formatMMSS(secUntilNext);
-        if (hubPhase) hubPhase.textContent = `Phase #${pNum} • Stage 3 Ranked`;
-        setPipelineStage(3, state.collectStatus !== 'done');
-      }
+      const next = !tasks ? 1 : canRank ? 4 : finished ? 5 : models ? 3 : 2;
+      byId('header-phase-text').textContent = {
+        generate: `Generating tasks (${job.done}/${job.total})`,
+        upload: `Uploading questions (${job.done}/${job.total})`,
+        rank: 'Grading the answers',
+      }[job.busy] || {
+        1: 'Click Generate 25 Tasks to start',
+        2: 'Tasks are ready. Choose your models',
+        3: `Ready to upload ${plural(tasks, 'question')} to ${plural(models, 'model')}`,
+        4: 'Answers are in. Click Collect & Rank',
+        5: 'Finished and ranked. Generate new tasks, or upload again',
+      }[next];
+      byId('header-phase-dot').className = `w-2 h-2 rounded-full ${job.busy ? 'animate-ping' : ''}`;
+      const shown = job.busy ? { generate: 1, upload: 3, rank: 4 }[job.busy] : next;
+      setPipelineStage(shown, [tasks > 0, models > 0, uploaded, finished]);
 
-      if (headerText) headerText.textContent = label;
-      if (rankPill) rankPill.textContent = `Phase #${pNum} • ${label}`;
+      byId('step-models-note').textContent = models ? `${plural(models, 'model')} selected` : 'No models selected';
+      byId('step-upload-note').textContent = upload ? `Last upload: ${plural(upload.models.length, 'model')}, ${plural(upload.total_tasks, 'question')}` : 'Send the questions to the selected models';
+      byId('step-rank-note').textContent = canRank ? 'Answers are waiting to be ranked' : upload ? 'Last upload is already ranked' : 'Grade the answers and update the ranking';
+      byId('btn-step-generate').disabled = Boolean(job.busy);
+      byId('btn-step-upload').disabled = Boolean(job.busy);
+      byId('btn-step-rank').disabled = Boolean(job.busy) || !canRank;
+
+      const running = job.busy && job.total;
+      byId('dial-value').textContent = running ? `${Math.round((job.done / job.total) * 100)}%` : tasks;
+      byId('dial-label').textContent = running ? { generate: 'generated', upload: 'uploaded', rank: 'ranked' }[job.busy] : (tasks === 1 ? 'task' : 'tasks');
+      byId('dial-arc').style.strokeDashoffset = String(running ? 100 - (job.done / job.total) * 100 : (tasks ? 0 : 100));
+      if (job.error) showStepError(job.error);
     }
 
-    function applyAutonomousStatus(data) {
-      if (!data) return;
-      if (data.stage) state.stage = data.stage;
-      if (typeof data.paused === 'boolean') state.paused = data.paused;
-      state.cycleError = data.error || null;
-      if (data.phase_number) state.phaseNumber = data.phase_number;
-      if (data.prep_status) state.prepStatus = data.prep_status;
-      if (data.upload_status) state.uploadStatus = data.upload_status;
-      if (data.collect_status) state.collectStatus = data.collect_status;
-      if (data.tasks_generated !== undefined) state.tasksGenerated = data.tasks_generated;
-      if (data.total_tasks) state.totalPrepTasks = data.total_tasks;
-      if (data.batch_id) state.cycleBatchId = data.batch_id;
-      if (typeof data.stage_countdown_sec === 'number') state.stageCountdownSec = data.stage_countdown_sec;
-      if (Array.isArray(data.locked_models) && data.locked_models.length) state.lockedModels = data.locked_models;
-      if (Array.isArray(data.prev_cycle_models)) state.prevCycleModels = data.prev_cycle_models;
-      if (data.upload_progress) state.uploadProgress = data.upload_progress;
-      if (data.current_cycle_ranking) state.currentCycleRanking = data.current_cycle_ranking;
-      if (data.previous_cycle_ranking) state.previousCycleRanking = data.previous_cycle_ranking;
-      if (Array.isArray(data.cycle_trend_history) && data.cycle_trend_history.length) state.cycleTrendHistory = data.cycle_trend_history;
-      if (data.previous_summary) {
-        state.liveBenchmark = data.previous_summary;
-        if (!state.manualBenchmark) {
-          state.benchmark = data.previous_summary;
-          state.resultsSourceLabel = `Live Cycle Phase #${state.phaseNumber}`;
-        }
-      }
+    function showStepError(text) {
+      const box = document.getElementById('step-error');
+      box.textContent = text;
+      box.classList.toggle('hidden', !text);
+    }
+
+    function applyJob(job) {
+      state.job = job;
       renderCycleModelLog();
       renderUploadProgressBox();
-      updatePhaseCountdownUI();
+      renderManualRankings();
+      updateConsole();
     }
 
-    async function pollAutonomousStatus() {
-      try {
-        const res = await fetch('/api/autonomous/status');
-        if (!res.ok) return null;
-        const data = await res.json();
-        applyAutonomousStatus(data);
-        return data;
-      } catch (_) { return null; }
+    async function readJob() {
+      const res = await fetch('/api/manual/status');
+      if (res.ok) applyJob(await res.json());
     }
 
-    function startStagePoller(intervalMs = 1500) {
-      if (state.stagePoller) clearInterval(state.stagePoller);
-      state.stagePoller = setInterval(async () => {
-        const d = await pollAutonomousStatus();
-        if (!d) return;
-        if (state.stage === 'generate' && d.prep_status === 'ready') {
-          if (state.cycleBatchId && state.inspectorSource === 'cycle' && state.activeBatchId !== state.cycleBatchId) {
-            await refreshBatches(state.cycleBatchId);
-          }
-          await loadModelCatalog();
-        }
-      }, intervalMs);
-    }
-
-    async function enterStage1Generate() {
-      if (state.stageTransitionBusy) return;
-      state.stageTransitionBusy = true;
-      try {
-        state.stage = 'generate';
-        state.stageCountdownSec = STAGE_DURATIONS.generate;
-        state.prepStatus = 'running';
-        state.tasksGenerated = 0;
-        state.totalPrepTasks = 25;
-        updatePhaseCountdownUI();
-
-        const res = await fetch('/api/autonomous/prep', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ count: 25, force_reprobe: true, background: true }),
-        });
-        if (res.ok) applyAutonomousStatus(await res.json());
-        startStagePoller(1500);
-      } finally {
-        state.stageTransitionBusy = false;
-      }
-    }
-
-    async function enterStage2Upload() {
-      if (state.stageTransitionBusy) return;
-      state.stageTransitionBusy = true;
-      try {
-        if (state.cycleBatchId && state.inspectorSource === 'cycle') {
-          await refreshBatches(state.cycleBatchId);
-        }
-        state.stage = 'upload';
-        state.stageCountdownSec = STAGE_DURATIONS.upload;
-        state.uploadStatus = 'running';
-        updatePhaseCountdownUI();
-
-        const res = await fetch('/api/autonomous/upload', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ batch_id: state.cycleBatchId, api_keys: state.runtimeApiKeys, background: true }),
-        });
-        if (res.ok) applyAutonomousStatus(await res.json());
-        startStagePoller(1500);
-      } finally {
-        state.stageTransitionBusy = false;
-      }
-    }
-
-    async function enterStage3Collect() {
-      if (state.stageTransitionBusy) return;
-      state.stageTransitionBusy = true;
-      try {
-        state.stage = 'collect';
-        state.stageCountdownSec = STAGE_DURATIONS.collect;
-        state.collectStatus = 'running';
-        updatePhaseCountdownUI();
-
-        const res = await fetch('/api/autonomous/collect', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ batch_id: state.cycleBatchId, api_keys: state.runtimeApiKeys }),
-        });
-        if (res.ok) {
-          const data = await res.json();
-          applyAutonomousStatus(data);
-          if (data.benchmark_summary) {
-            state.liveBenchmark = data.benchmark_summary;
-            state.benchmark = data.benchmark_summary;
-            state.resultsSourceLabel = `Live Cycle Phase #${state.phaseNumber}`;
-            renderArena();
-            renderLiveRankings();
-            renderPreviousCycleRanking();
-          }
-        }
-      } finally {
-        state.stageTransitionBusy = false;
-      }
-    }
-
-    function startAutonomousTicker() {
-      if (state.ticker) clearInterval(state.ticker);
-      state.ticker = setInterval(async () => {
-        if (state.paused) { updatePhaseCountdownUI(); return; }
-        // The server was restarted while this page stayed open: begin a new cycle instead of waiting forever
-        state.idleSeconds = state.stage === 'idle' ? state.idleSeconds + 1 : 0;
-        if (state.idleSeconds >= 5 && !state.stageTransitionBusy) { state.idleSeconds = 0; await enterStage1Generate(); return; }
-        if (state.stageCountdownSec > 0) state.stageCountdownSec -= 1;
-        updatePhaseCountdownUI();
-        if (state.stageCountdownSec > 0 || state.stageTransitionBusy) return;
-
-        if (state.stage === 'generate') {
-          const st = await pollAutonomousStatus();
-          if (st?.prep_status === 'ready' || state.prepStatus === 'ready') {
-            await enterStage2Upload();
-          } else if (st?.prep_status === 'error') {
-            await enterStage1Generate(); // generation failed: start again with fresh images
-          }
-        } else if (state.stage === 'upload') {
-          const st = await pollAutonomousStatus();
-          // After an upload error, collecting asks only the questions that are still missing
-          if (st?.upload_status === 'done' || state.uploadStatus === 'done' || st?.upload_status === 'error') {
-            await enterStage3Collect();
-          }
-        } else if (state.stage === 'collect') {
-          await enterStage1Generate();
+    // Follow a running step until it ends, then show its result
+    function followJob() {
+      clearInterval(state.jobPoller);
+      const step = state.job.busy;
+      state.jobPoller = setInterval(async () => {
+        try { await readJob(); } catch (_) { return; }
+        if (state.job.busy) return;
+        clearInterval(state.jobPoller);
+        if (step === 'generate' && !state.job.error) {
+          state.cycleBatchId = null;
+          if (state.inspectorSource === 'manual') await switchInspectorSource('cycle');
+          await refreshBatches();
         }
       }, 1000);
     }
+
+    async function startStep(name, body) {
+      showStepError('');
+      try {
+        const res = await fetch(`/api/manual/${name}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : `The server answered with error ${res.status}.`);
+        applyJob(data);
+        if (data.busy) followJob();
+        return !data.error;
+      } catch (err) {
+        showStepError(err.message);
+        return false;
+      }
+    }
+
+    document.getElementById('btn-step-generate').addEventListener('click', async () => {
+      if (await startStep('generate')) activateTab('inspector');
+    });
+    document.getElementById('btn-step-models').addEventListener('click', () => {
+      activateTab('hub');
+      refreshLiveModels(false, true);
+    });
+    document.getElementById('btn-step-upload').addEventListener('click', async () => {
+      const models = checkedModels();
+      if (!state.activeBatchId) { showStepError('Click Generate 25 Tasks first.'); return; }
+      if (!models.length) {
+        activateTab('hub');
+        showStepError('Tick at least one model in Model & API Hub, then click Upload Questions again.');
+        return;
+      }
+      if (await startStep('upload', { batch_id: state.activeBatchId, models, api_keys: state.runtimeApiKeys })) activateTab('results');
+    });
+    document.getElementById('btn-step-rank').addEventListener('click', async () => {
+      if (!await startStep('rank')) return;
+      activateTab('ranking');
+      await showResults();
+    });
 
     async function init() {
       try {
@@ -2945,17 +2583,9 @@
           }
         } catch (_) {}
 
+        await readJob();
         await Promise.all([loadEnvConfig(), loadModelCatalog(), refreshBatches()]);
-        const st = await pollAutonomousStatus();
-        if (!st || st.stage === 'idle') {
-          await enterStage1Generate();
-        } else {
-          if (st.batch_id && state.inspectorSource === 'cycle' && state.activeBatchId !== st.batch_id) {
-            await refreshBatches(st.batch_id);
-          }
-          startStagePoller(1500);
-        }
-        startAutonomousTicker();
+        if (state.job.busy) followJob();
       } catch (_) {}
     }
 
@@ -3198,21 +2828,9 @@
   </dialog>
 
   <script>
-    /* Interface extras: countdown dial, image viewer, keyboard shortcuts. They read page state and call no API of their own. */
+    /* Interface extras: image viewer, keyboard shortcuts. They read page state and call no API of their own. */
     (() => {
       const $ = (id) => document.getElementById(id);
-
-      // Countdown dial
-      const stageNo = { idle: 1, generate: 1, upload: 2, collect: 3 };
-      function drawDial() {
-        const total = STAGE_DURATIONS[state.stage] || STAGE_DURATIONS.generate;
-        const left = Math.min(total, Math.max(0, state.stageCountdownSec));
-        $('dial-time').textContent = formatMMSS(left);
-        $('dial-label').textContent = `Stage ${stageNo[state.stage] || 1}`;
-        $('dial-arc').style.strokeDashoffset = String(100 - (left / total) * 100);
-      }
-      drawDial();
-      setInterval(drawDial, 500);
 
       // Full-size viewer + previous / next task
       const viewer = $('zoom-viewer');
@@ -3281,7 +2899,7 @@
   </dialog>
 
   <script>
-    /* Red-Team Agent, Skill Map, Beat the AI, and cycle pause / retry */
+    /* Red-Team Agent, Skill Map, Beat the AI */
     (() => {
       const $ = (id) => document.getElementById(id);
       const esc = escapeHtml;
@@ -3292,29 +2910,6 @@
         if (!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : `The server answered with error ${res.status}.`);
         return data;
       };
-
-      // ------------------------------------------------ pause and retry
-      function drawPause() {
-        const btn = $('btn-pause-cycle');
-        btn.textContent = state.paused ? 'Resume cycle' : 'Pause cycle';
-        btn.setAttribute('aria-pressed', String(state.paused));
-        document.querySelector('.console').classList.toggle('is-paused', state.paused);
-        const failed = state.prepStatus === 'error' && state.stage === 'generate';
-        const uploadFailed = state.uploadStatus === 'error' && state.stage === 'upload';
-        $('cycle-alert').classList.toggle('hidden', !failed && !uploadFailed);
-        if (failed) $('cycle-alert-text').textContent = 'Generating tasks failed. It starts again by itself when the countdown ends.';
-        if (uploadFailed) $('cycle-alert-text').textContent = 'Sending questions failed. Missing questions are asked again in Stage 3.';
-        $('btn-cycle-retry').classList.toggle('hidden', !failed);
-      }
-      $('btn-pause-cycle').addEventListener('click', async () => {
-        const btn = $('btn-pause-cycle');
-        btn.disabled = true;
-        try { applyAutonomousStatus(await api('/api/autonomous/pause', { paused: !state.paused })); } catch (_) {}
-        btn.disabled = false;
-        drawPause();
-      });
-      $('btn-cycle-retry').addEventListener('click', () => enterStage1Generate());
-      setInterval(drawPause, 700);
 
       // ------------------------------------------------ agent
       let mission = null;
@@ -3498,7 +3093,7 @@
         try { data = await api('/api/insights/skills'); } catch (ex) { box.innerHTML = `<p class="text-sm text-slate-400">${esc(ex.message)}</p>`; return; }
         if (!data.models.length) {
           $('skills-insight').innerHTML = '';
-          box.innerHTML = '<p class="text-sm text-slate-400 py-8 text-center">The map fills in after the first cycle is graded, or after you run a benchmark in Model &amp; API Hub.</p>';
+          box.innerHTML = '<p class="text-sm text-slate-400 py-8 text-center">The map fills in after your first Collect &amp; Rank, or after you run a benchmark in Model &amp; API Hub.</p>';
           return;
         }
         box.innerHTML = `<table class="map"><thead><tr><th scope="col">Model</th><th scope="col">All</th>${data.families.map(f => `<th scope="col">${esc(nice(f))}</th>`).join('')}</tr></thead><tbody>${
@@ -3514,7 +3109,7 @@
           if (totals.length > 1) {
             const lo = totals[0], hi = totals[totals.length - 1];
             notes.push(`Hardest for the real models: <strong>${esc(nice(lo.f))}</strong> (${lo.ok} of ${lo.n} correct). Easiest: <strong>${esc(nice(hi.f))}</strong> (${hi.ok} of ${hi.n}).`);
-          } else notes.push('More cycles are needed before one skill can be called the hardest.');
+          } else notes.push('More runs are needed before one skill can be called the hardest.');
         }
         $('skills-insight').innerHTML = notes.map(n => `<p>${n}</p>`).join('');
       }

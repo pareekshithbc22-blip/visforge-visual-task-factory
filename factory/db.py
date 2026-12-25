@@ -658,7 +658,7 @@ def get_cycle_counter(
     output_root: Path | str | None = None,
     db_path: Path | str | None = None,
 ) -> int:
-    """Return the persistent autonomous Phase #N counter (defaults to 0)."""
+    """Return how many task batches were generated with the button (defaults to 0)."""
     raw = get_app_state("cycle_counter", default="0", output_root=output_root, db_path=db_path)
     try:
         return max(0, int(raw or 0))
@@ -691,43 +691,13 @@ def increment_cycle_counter(
     return nxt
 
 
-def get_previous_cycle_ranking(
-    output_root: Path | str | None = None,
-    db_path: Path | str | None = None,
-) -> dict[str, Any] | None:
-    """Return the single immediately preceding cycle's ranking snapshot (Cycle N-1 ONLY)."""
-    raw = get_app_state("previous_cycle_ranking", default=None, output_root=output_root, db_path=db_path)
-    if not raw:
-        return None
-    try:
-        parsed = json.loads(raw)
-        return parsed if isinstance(parsed, dict) else None
-    except Exception:
-        return None
-
-
-def get_current_cycle_ranking(
-    output_root: Path | str | None = None,
-    db_path: Path | str | None = None,
-) -> dict[str, Any] | None:
-    """Return the most recent completed current cycle ranking snapshot stored in app_state."""
-    raw = get_app_state("current_cycle_ranking", default=None, output_root=output_root, db_path=db_path)
-    if not raw:
-        return None
-    try:
-        parsed = json.loads(raw)
-        return parsed if isinstance(parsed, dict) else None
-    except Exception:
-        return None
-
-
 def get_skill_rows(
     output_root: Path | str | None = None,
     db_path: Path | str | None = None,
     model_id: str | None = None,
     include_agent: bool = False,
 ) -> list[dict[str, Any]]:
-    """Answered questions per model x family x difficulty across all cycles (validated images only).
+    """Answered questions per model x family x difficulty across all runs (validated images only).
 
     Agent missions aim at weak spots on purpose, so they are left out unless asked for.
     """
